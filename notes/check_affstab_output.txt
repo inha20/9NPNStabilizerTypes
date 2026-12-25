@@ -1,0 +1,10 @@
+# scripts/check_affstab.g 의 출력 (GAP 4.12.1, 2026-12-26). scripts/affstab.c(점 색칠을 보존하는 AGL(m,2)의 원소를 되짚기로 세는 C 도구)를 GAP 의 집합 안정자(색 부류마다 Stabilizer(·, ·, OnSets))와 견준다. Claude가 쓴 코드이고 저자 검토 전이다.
+# 명령 (저장소 맨 위 폴더에서; 먼저 gcc -O2 -o affstab scripts/affstab.c; typedata_*.g 는 notes/check_D_independent_output.txt 머리줄의 명령으로 만든다):
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m4.g"; CBIN := "./affstab"; CTMP := "./tmp_va"; STEP := 7; NREP := 4; Read("scripts/check_affstab.g"); QUIT;' < /dev/null
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m5_n7.g"; CBIN := "./affstab"; CTMP := "./tmp_va"; STEP := 1; NREP := 4; Read("scripts/check_affstab.g"); QUIT;' < /dev/null
+# 시간: 둘을 합쳐 40초. 유형마다 K-궤도의 무작위 색칠(색 2~4개) 4개를 만들고 두 방법으로 안정화군의 위수를 센다(시드 99). 첫째는 유형 번호 0, 7, ..., 700(101개), 둘째는 32개 전부이다.
+# 결과: 색칠 404개(369개는 안정화군이 K 보다 크다)와 128개(127개), 불일치 0개, Γ 가 AGL(m,2) 안에 안 드는 유형 0개.
+### typedata_m4.g  STEP=7 NREP=4
+검증: 색칠 404개(그 가운데 안정화군 > K 인 것 369개), 불일치 0개; Γ 가 AGL(m,2) 안에 안 드는 유형 0개
+### typedata_m5_n7.g  STEP=1 NREP=4
+검증: 색칠 128개(그 가운데 안정화군 > K 인 것 127개), 불일치 0개; Γ 가 AGL(m,2) 안에 안 드는 유형 0개
