@@ -93,7 +93,9 @@ def read_dump(paths):
 
 def pack_keys(arr):
     n = arr.shape[1]
-    assert n <= 16
+    if n > 16:                                      # 점이 17개 이상(m = 5: 32개)이면 행 전체를 바이트 열쇠(void)로 쓴다
+        assert n <= 255
+        return np.ascontiguousarray(arr.astype(np.uint8)).view(np.dtype((np.void, n))).ravel()
     keys = np.zeros(arr.shape[0], dtype=np.uint64)
     for i in range(n):
         keys |= arr[:, i].astype(np.uint64) << np.uint64(4 * i)
