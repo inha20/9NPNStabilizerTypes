@@ -3,8 +3,9 @@ r"""
 check_value_count_small_n.py
 ============================
 B_n (n = 3, 4) 에서 닫힌 부분군 켤레류마다, 그 군을 안정화군으로 갖는 함수 {0,1}^n -> {0, ..., c-1} 이 있는 가장 작은 c 를 전수로 센다.
-c = 2 이면 부울 함수로 나타나는 군이다. 노트 3절 "일반 n (7)"의 "필요한 값의 수"가 B_n 안에서도 같은 일을 하는지 보는 독립 점검이다
+c <= 2 이면 부울 함수로 나타나는 군이다. 노트 3절 "일반 n (7)"의 "필요한 값의 수"가 B_n 안에서도 같은 일을 하는지 보는 독립 점검이다
 (유형 쪽 계산은 scripts/analyze_local_cover.py).
+c = 1 은 상수 함수의 안정화군인 B_n 자신뿐이다(꼭짓점 궤도가 하나인 닫힌 군; 아래 main 의 단언). 나머지 닫힌 류는 c = 2 부터 훑는다.
 
 입력: scripts/export_bn_small_classes.g 의 출력(n = 3 과 n = 4 의 파일).
 사용:  python3 -I scripts/check_value_count_small_n.py 내보낸파일_n3.txt 내보낸파일_n4.txt
@@ -64,7 +65,9 @@ def main():
         cmin = {}
         for cls in closed:
             if cls["k"] == 1:
-                cmin[cls["ci"]] = 2          # 상수 함수(군 전체). 값은 하나지만 부울 함수로 나타난다
+                # 꼭짓점 궤도가 하나이면 H-불변 함수는 상수뿐이므로 닫힌 H 는 B_n 자신이고, 값 하나(c = 1)로 나타난다.
+                assert cls["order"] == len(perms), "k = 1 인 닫힌 군은 군 전체여야 한다"
+                cmin[cls["ci"]] = 1
                 continue
             res = None
             for c in range(2, cls["k"] + 1):
@@ -85,7 +88,7 @@ def main():
         print("n=%d 닫힌 류의 최소 값의 수 분포 %s" % (n, ", ".join("%s: %d" % (k_, v) for k_, v in sorted(dist.items(), key=lambda kv: str(kv[0])))))
         print("n=%d 값 c 개 이하로 나타나는 닫힌 류의 수 %s" % (n, ", ".join("c <= %d: %d" % (k_, v) for k_, v in sorted(cum.items()))))
         for cls in closed:
-            if cmin[cls["ci"]] != 2:
+            if cmin[cls["ci"]] not in (1, 2):    # c = 1, 2 인 류는 줄이 많아 적지 않는다(분포와 누적 수에 든다)
                 print("n=%d 류 %d |H|=%d 꼭짓점 궤도 %d개 최소 값의 수 %s%s" % (
                     n, cls["ci"], cls["order"], cls["k"], cmin[cls["ci"]],
                     "  궤도 " + str(cls["orbs"]) if cmin[cls["ci"]] == 4 else ""))
