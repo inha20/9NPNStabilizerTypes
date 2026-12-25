@@ -1,0 +1,653 @@
+# scripts/name_lc_obstruction.g 의 출력 (GAP 4.12.1, 2026-12-25). 안 나타나는 유형 중 N~ 에 정칙 부분집합이 없는 633개(D >= 3)마다 국소 장애물군 X_Delta (lc_N 크기의 첫 최소 덮개 Delta 위)의 이름과 성질. Claude가 쓴 코드이고 저자 검토 전이다.
+# 명령 (저장소 맨 위 폴더에서; 입력 파일은 먼저 파이썬이 만든다. 몇 초):
+#   python3 -I scripts/analyze_lc_obstruction.py --dump notes/dump_absent_types_output.txt.gz --parts notes/compare_c_distinguishing_parts.jsonl.gz --gap-out /tmp/obstruct.g > /dev/null
+#   gap -q -o 4g -c 'Read("/tmp/obstruct.g"); Read("scripts/name_lc_obstruction.g"); NameObstructions(OBSTRUCT); QUIT;' < /dev/null
+# 줄 형식: X m ci |A| kk d |X| [Delta 위 궤도 길이] 이행적 원시성 가해 2군 "이름" 정칙부분집합이없다 ID_위수_번호
+#   정칙부분집합이없다 = GAP 이 Delta 의 모든 부분집합을 X 의 궤도로 훑어 길이 |X| 인 궤도가 없음을 확인한 것(633개 모두 true).
+#   이름은 StructureDescription 이라 같은 군에도 실행마다 다른 표기를 낸다(위수 64 한 군이 두 표기로, 위수 256 한 군이 세 표기로 나왔다). 군은 ID 로 센다. ID_none 은 이 위수의 IdGroup 이 없는 것이다(위수 1344 등).
+#   "#I" 줄은 점이 14개 이상일 때 GAP 이 내는 알림이다(Orbits 의 씨앗 집합이 크다는 것).
+X 2 2 2 1 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 2 4 6 1 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 3 5 4 3 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 5 4 5 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 5 4 7 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 7 6 1 8 48 [ 8 ] true false true false "C2 x S4" true ID_48_48
+X 3 9 8 1 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 3 9 8 4 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 9 8 7 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 9 8 8 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 9 8 9 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 13 24 1 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 3 13 24 2 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 13 24 5 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 13 24 7 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 3 13 24 8 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 14 24 1 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 3 14 24 2 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 14 24 7 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 3 14 24 9 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 14 24 10 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 15 168 1 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 3 15 168 2 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 15 168 5 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 3 15 168 7 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 3 15 168 9 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 21 8 32 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 33 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 36 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 37 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 39 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 41 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 43 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 45 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 47 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 48 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 51 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 52 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 55 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 57 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 59 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 61 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 64 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 65 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 68 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 69 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 71 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 73 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 75 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 77 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 79 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 80 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 83 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 21 8 84 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 29 8 15 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 29 8 19 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 30 8 3 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 30 8 15 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 30 8 19 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 49 16 118 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 119 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 126 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 162 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 164 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 167 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 187 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 188 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 49 16 190 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 51 16 5 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 51 16 6 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 51 16 13 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 51 16 16 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 51 16 26 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 29 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 32 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 35 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 37 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 39 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 41 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 43 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 45 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 47 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 49 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 66 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 68 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 76 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 77 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 84 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 88 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 90 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 102 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 105 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 107 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 120 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 124 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 51 16 126 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 54 16 16 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 54 16 120 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 54 16 121 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 54 16 123 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 54 16 211 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 54 16 213 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 54 16 269 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 54 16 323 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 67 24 3 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 67 24 17 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 67 24 25 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 71 24 7 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 72 24 5 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 72 24 18 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 72 24 20 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 8 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 80 32 18 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 80 32 21 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 80 32 28 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 31 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 35 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 80 32 36 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 72 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 80 32 73 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 93 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 80 32 94 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 119 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 157 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 159 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 161 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 163 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 167 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 184 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 192 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 201 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 208 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 209 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 212 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 217 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 222 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 275 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 288 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 295 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 303 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 312 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 328 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 349 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 365 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 371 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 381 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 390 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 406 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 466 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 509 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 80 32 523 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 28 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 59 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 113 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 170 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 81 32 171 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 81 32 180 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 81 32 185 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 186 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 192 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 284 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 287 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 297 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 299 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 324 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 327 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 361 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 364 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 369 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 370 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 393 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 81 32 404 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 5 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 82 32 18 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 82 32 21 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 82 32 28 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 84 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 86 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 91 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 95 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 98 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 104 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 107 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 108 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 109 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 114 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 82 32 120 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 125 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 126 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 128 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 135 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 136 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 141 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 142 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 144 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 147 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 82 32 151 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 152 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 82 32 153 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 82 32 158 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 161 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 173 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 188 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 191 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 194 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 281 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 315 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 319 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 321 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 349 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 352 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 355 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 82 32 358 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 90 36 7 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 96 48 9 12 192 [ 4, 8 ] false intrans true false "C2 x ((C2 x C2) : S4)" true ID_192_1538
+X 4 96 48 13 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 96 48 16 8 48 [ 8 ] true false true false "C2 x S4" true ID_48_48
+X 4 96 48 27 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 96 48 28 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 96 48 32 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 96 48 153 8 48 [ 8 ] true false true false "C2 x S4" true ID_48_48
+X 4 96 48 154 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 96 48 155 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 96 48 189 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 96 48 199 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 3 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 97 48 4 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 97 48 10 12 192 [ 4, 8 ] false intrans true false "(C2 x C2 x C2) : S4" true ID_192_1493
+X 4 97 48 11 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 97 48 14 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 97 48 18 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 27 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 31 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 35 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 53 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 54 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 58 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 59 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 63 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 77 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 81 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 83 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 114 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 117 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 97 48 141 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 10 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 104 64 12 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 104 64 17 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 104 64 19 12 256 [ 4, 8 ] false intrans true true "(C2 x C2) : ((C4 x C2) : D8)" true ID_256_25886
+X 4 104 64 26 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 104 64 33 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 104 64 34 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 35 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 48 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 59 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 104 64 66 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 104 64 67 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 104 64 69 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 72 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 104 64 77 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 81 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 104 64 89 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 109 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 112 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 104 64 114 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 152 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 153 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 176 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 190 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 191 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 204 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 226 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 233 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 241 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 245 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 104 64 250 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 257 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 275 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 276 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 278 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 288 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 324 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 346 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 349 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 352 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 356 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 400 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 403 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 414 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 418 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 455 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 509 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 547 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 548 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 577 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 104 64 580 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 105 72 6 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 105 72 16 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 107 96 17 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 107 96 27 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 38 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 41 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 44 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 45 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 48 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 57 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 107 96 60 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 107 96 200 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 201 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 218 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 220 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 235 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 256 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 276 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 280 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 289 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 292 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 300 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 302 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 107 96 349 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 108 96 4 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 108 96 7 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 108 96 10 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 108 96 20 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 33 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 108 96 37 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 108 96 46 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 108 96 48 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 108 96 49 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 108 96 52 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 54 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 108 96 55 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 56 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 108 96 60 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 108 96 62 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 108 96 65 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 68 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 73 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 74 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 79 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 81 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 86 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 87 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 94 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 95 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 107 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 110 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 113 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 136 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 139 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 142 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 149 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 161 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 173 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 208 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 211 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 214 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 108 96 224 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 116 120 6 3 6 [ 3 ] true true true false "S3" true ID_6_1
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+X 4 122 168 1 16 2688 [ 16 ] true false false false "C2 x ((C2 x C2 x C2) : PSL(3,2))" true ID_none
+X 4 122 168 5 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 122 168 16 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 122 168 19 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 2 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 124 192 6 12 256 [ 4, 8 ] false intrans true true "(C4 x C2) : ((C2 x C2 x C2 x C2) : C2)" true ID_256_25886
+X 4 124 192 13 12 192 [ 4, 8 ] false intrans true false "(C2 x C2 x C2) : S4" true ID_192_1493
+X 4 124 192 14 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 124 192 17 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 19 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 124 192 20 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 26 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 29 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 124 192 32 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 124 192 45 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 124 192 49 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 64 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 124 192 65 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 105 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 128 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 140 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 151 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 152 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 124 192 164 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 170 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 172 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 173 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 174 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 200 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 208 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 241 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 250 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 252 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 272 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 276 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 124 192 283 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 292 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 298 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 360 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 384 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 394 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 124 192 395 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 456 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 464 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 467 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 124 192 504 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 124 192 530 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 2 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 125 192 3 12 256 [ 4, 8 ] false intrans true true "(C2 x C2) : ((C4 x C2) : D8)" true ID_256_25886
+X 4 125 192 7 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 125 192 10 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 125 192 13 12 192 [ 4, 8 ] false intrans true false "C2 x ((C2 x C2) : S4)" true ID_192_1538
+X 4 125 192 16 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 125 192 19 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 125 192 21 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 25 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 125 192 29 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 125 192 30 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 32 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 125 192 36 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 125 192 48 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 53 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 54 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 68 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 125 192 70 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 77 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 93 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 100 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 125 192 101 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 103 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 105 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 125 192 136 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 147 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 153 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 155 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 166 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 184 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 187 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 201 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 208 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 211 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 214 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 225 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 231 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 238 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 260 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 353 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 363 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 377 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 125 192 378 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 125 192 413 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 125 192 415 4 8 [ 4 ] true false true true "D8" true ID_8_3
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+X 4 126 192 1 16 3072 [ 16 ] true false true false "order 3072" true ID_none
+X 4 126 192 2 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 126 192 3 10 96 [ 4, 6 ] false intrans true false "(C2 x C2) : S4" true ID_96_227
+X 4 126 192 10 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 126 192 23 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 126 192 24 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 28 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 33 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 126 192 41 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 45 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 126 192 49 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 59 8 48 [ 8 ] true false true false "C2 x S4" true ID_48_48
+X 4 126 192 71 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 73 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 126 192 74 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 126 192 75 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 76 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 126 192 87 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 126 192 98 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 126 192 100 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 113 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 116 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 126 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 130 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 126 192 136 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 158 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 159 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 173 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 204 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 126 192 205 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 126 192 206 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 207 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 211 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 126 192 240 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 261 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 262 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 333 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 334 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 357 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 434 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 445 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 126 192 471 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 126 192 475 4 8 [ 4 ] true false true true "D8" true ID_8_3
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+X 4 132 576 1 16 9216 [ 16 ] true false true false "order 9216" true ID_none
+X 4 132 576 2 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 132 576 3 12 256 [ 4, 8 ] false intrans true true "(C2 x C2) : ((C2 x C2 x C2) : D8)" true ID_256_25886
+X 4 132 576 7 12 192 [ 4, 8 ] false intrans true false "(C2 x C2 x C2) : S4" true ID_192_1493
+X 4 132 576 8 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 132 576 9 12 192 [ 4, 8 ] false intrans true false "C2 x ((C2 x C2) : S4)" true ID_192_1538
+X 4 132 576 12 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 132 576 14 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 132 576 25 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 39 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 132 576 42 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 132 576 45 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 52 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 132 576 53 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 66 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 86 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 100 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 112 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 115 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 132 576 119 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 121 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 132 576 123 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 138 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 154 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 155 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 161 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 165 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 171 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 184 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 132 576 193 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 231 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 245 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 132 576 248 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 308 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 342 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 351 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 132 576 382 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 132 576 384 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 132 576 422 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 132 576 424 3 6 [ 3 ] true true true false "S3" true ID_6_1
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+X 4 134 1344 1 15 1344 [ 7, 8 ] false intrans false false "(C2 x C2 x C2) : PSL(3,2)" true ID_none
+X 4 134 1344 2 10 96 [ 4, 6 ] false intrans true false "(C2 x C2) : S4" true ID_96_227
+X 4 134 1344 4 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 134 1344 6 8 64 [ 8 ] true false true true "(C4 x C2) : D8" true ID_64_138
+X 4 134 1344 9 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 134 1344 11 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 15 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 134 1344 16 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 134 1344 20 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 24 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 26 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 134 1344 30 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 134 1344 33 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 38 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 134 1344 43 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 134 1344 52 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 60 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 134 1344 61 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 134 1344 68 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 134 1344 69 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 134 1344 79 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 82 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 101 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 109 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 122 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 128 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 151 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 156 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 169 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 134 1344 170 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 182 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 271 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 282 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 134 1344 283 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 134 1344 292 3 6 [ 3 ] true true true false "S3" true ID_6_1
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+X 4 135 1344 1 14 1344 [ 14 ] true false false false "(C2 x C2 x C2) : PSL(3,2)" true ID_none
+X 4 135 1344 2 10 96 [ 4, 6 ] false intrans true false "(C2 x C2) : S4" true ID_96_227
+X 4 135 1344 4 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 135 1344 9 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 135 1344 12 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 135 1344 17 8 64 [ 8 ] true false true true "(C2 x C2 x C2) : D8" true ID_64_138
+X 4 135 1344 20 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 22 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 28 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 30 8 48 [ 8 ] true false true false "C2 x S4" true ID_48_48
+X 4 135 1344 40 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 135 1344 44 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 135 1344 48 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 64 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 135 1344 66 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 135 1344 68 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 135 1344 70 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 79 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 86 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 135 1344 99 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 103 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 119 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 135 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 142 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 147 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 190 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 135 1344 191 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 227 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 302 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 317 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 135 1344 322 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 135 1344 336 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 339 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 135 1344 390 4 8 [ 4 ] true false true true "D8" true ID_8_3
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+X 4 137 20160 1 14 1344 [ 14 ] true false false false "(C2 x C2 x C2) : PSL(3,2)" true ID_none
+X 4 137 20160 2 10 96 [ 4, 6 ] false intrans true false "(C2 x C2) : S4" true ID_96_227
+X 4 137 20160 4 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 137 20160 5 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 9 7 24 [ 3, 4 ] false intrans true false "S4" true ID_24_12
+X 4 137 20160 12 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 15 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 137 20160 19 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 21 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 25 8 32 [ 4, 4 ] false intrans true true "(C2 x C2 x C2 x C2) : C2" true ID_32_27
+X 4 137 20160 32 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 37 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 137 20160 39 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 44 6 24 [ 6 ] true false true false "S4" true ID_24_12
+X 4 137 20160 47 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 52 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 58 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 63 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 76 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 100 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 116 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 120 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 123 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 196 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 215 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 217 4 8 [ 4 ] true false true true "D8" true ID_8_3
+X 4 137 20160 225 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 229 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 296 3 6 [ 3 ] true true true false "S3" true ID_6_1
+X 4 137 20160 298 3 6 [ 3 ] true true true false "S3" true ID_6_1

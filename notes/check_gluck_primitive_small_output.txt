@@ -1,0 +1,92 @@
+# scripts/check_gluck_primitive_small.g 의 출력 (GAP 4.12.1, 2026-12-25). 차수 16 이하의 원시군 103개에서 멱집합 위에 정칙 궤도가 없는 군을 가린다. 노트 4절의 "Gluck(1983)" 항목이 쓴다.
+# 명령: gap -q scripts/check_gluck_primitive_small.g < /dev/null   (9초; GAP 4.12.1 에서는 -A 를 쓰지 않는다)
+degree 2 done (1 primitive groups)
+degree 3 done (2 primitive groups)
+degree 4 done (2 primitive groups)
+degree 5 done (5 primitive groups)
+degree 6 done (4 primitive groups)
+degree 7 done (7 primitive groups)
+degree 8 done (7 primitive groups)
+degree 9 done (11 primitive groups)
+degree 10 done (9 primitive groups)
+degree 11 done (8 primitive groups)
+degree 12 done (6 primitive groups)
+degree 13 done (9 primitive groups)
+degree 14 done (4 primitive groups)
+degree 15 done (6 primitive groups)
+degree 16 done (22 primitive groups)
+
+primitive groups tested (degree 2..16): 103
+groups with NO subset of trivial set-stabilizer: 62
+
+solvable ones (degree, number in library, |G|, |point stabilizer M|, structure):
+  deg 3 #2  |G|=6  |M|=2  S3
+  deg 4 #1  |G|=12  |M|=3  A4
+  deg 4 #2  |G|=24  |M|=6  S4
+  deg 5 #2  |G|=10  |M|=2  D10
+  deg 5 #3  |G|=20  |M|=4  C5 : C4
+  deg 7 #4  |G|=42  |M|=6  C7 : C6
+  deg 8 #2  |G|=168  |M|=21  (C2 x C2 x C2) : (C7 : C3)
+  deg 9 #2  |G|=72  |M|=8  (S3 x S3) : C2
+  deg 9 #5  |G|=144  |M|=16  (C3 x C3) : QD16
+  deg 9 #6  |G|=216  |M|=24  (C3 x C3) : SL(2,3)
+  deg 9 #7  |G|=432  |M|=48  (C3 x C3) : GL(2,3)
+number of solvable ones: 11
+
+non-solvable ones:
+  deg 5 #4  |G|=60  |M|=12  A5
+  deg 5 #5  |G|=120  |M|=24  S5
+  deg 6 #1  |G|=60  |M|=10  A5
+  deg 6 #2  |G|=120  |M|=20  S5
+  deg 6 #3  |G|=360  |M|=60  A6
+  deg 6 #4  |G|=720  |M|=120  S6
+  deg 7 #5  |G|=168  |M|=24  PSL(3,2)
+  deg 7 #6  |G|=2520  |M|=360  A7
+  deg 7 #7  |G|=5040  |M|=720  S7
+  deg 8 #3  |G|=1344  |M|=168  (C2 x C2 x C2) : PSL(3,2)
+  deg 8 #4  |G|=168  |M|=21  PSL(3,2)
+  deg 8 #5  |G|=336  |M|=42  PSL(3,2) : C2
+  deg 8 #6  |G|=20160  |M|=2520  A8
+  deg 8 #7  |G|=40320  |M|=5040  S8
+  deg 9 #8  |G|=504  |M|=56  PSL(2,8)
+  deg 9 #9  |G|=1512  |M|=168  PSL(2,8) : C3
+  deg 9 #10  |G|=181440  |M|=20160  A9
+  deg 9 #11  |G|=362880  |M|=40320  S9
+  deg 10 #2  |G|=120  |M|=12  S5
+  deg 10 #3  |G|=360  |M|=36  A6
+  deg 10 #4  |G|=720  |M|=72  A6 : C2
+  deg 10 #5  |G|=720  |M|=72  S6
+  deg 10 #6  |G|=720  |M|=72  A6 . C2
+  deg 10 #7  |G|=1440  |M|=144  (A6 : C2) : C2
+  deg 10 #8  |G|=1814400  |M|=181440  A10
+  deg 10 #9  |G|=3628800  |M|=362880  S10
+  deg 11 #5  |G|=660  |M|=60  PSL(2,11)
+  deg 11 #6  |G|=7920  |M|=720  M11
+  deg 11 #7  |G|=19958400  |M|=1814400  A11
+  deg 11 #8  |G|=39916800  |M|=3628800  S11
+  deg 12 #1  |G|=7920  |M|=660  M11
+  deg 12 #2  |G|=95040  |M|=7920  M12
+  deg 12 #4  |G|=1320  |M|=110  PSL(2,11) : C2
+  deg 12 #5  |G|=239500800  |M|=19958400  A12
+  deg 12 #6  |G|=479001600  |M|=39916800  S12
+  deg 13 #7  |G|=5616  |M|=432  PSL(3,3)
+  deg 13 #8  |G|=3113510400  |M|=239500800  A13
+  deg 13 #9  |G|=6227020800  |M|=479001600  S13
+  deg 14 #2  |G|=2184  |M|=156  PSL(2,13) : C2
+  deg 14 #3  |G|=43589145600  |M|=3113510400  A14
+  deg 14 #4  |G|=87178291200  |M|=6227020800  S14
+  deg 15 #4  |G|=20160  |M|=1344  A8
+  deg 15 #5  |G|=653837184000  |M|=43589145600  A15
+  deg 15 #6  |G|=1307674368000  |M|=87178291200  S15
+  deg 16 #11  |G|=322560  |M|=20160  (C2 x C2 x C2 x C2) : A8
+  deg 16 #12  |G|=5760  |M|=360  (C2 x C2 x C2 x C2) : (A5 : S3)
+  deg 16 #16  |G|=11520  |M|=720  (C2 x C2 x C2 x C2) : S6
+  deg 16 #17  |G|=5760  |M|=360  (C2 x C2 x C2 x C2) : A6
+  deg 16 #20  |G|=40320  |M|=2520  (C2 x C2 x C2 x C2) : A7
+  deg 16 #21  |G|=10461394944000  |M|=653837184000  A16
+  deg 16 #22  |G|=20922789888000  |M|=1307674368000  S16
+number of non-solvable ones: 51
+
+largest degree with a solvable exception: 9
+exceptions that are A_n or S_n: 27
+exceptions that are neither A_n nor S_n: 35, smallest degree among them: 5
