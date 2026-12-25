@@ -1,0 +1,16 @@
+# scripts/analyze_c4_aplus.g 의 출력 (GAP 4.12.1, 2026-12-26). A⊕I 표본(m = 5)에서 D >= 4 (곧 c = 4)인 네 유형의 K 가 AGL(5,2) 안에서 서로 켤레인지 본다. Claude가 쓴 코드이고 저자 검토 전이다.
+# 명령 (저장소 맨 위 폴더에서; 자료 파일은 check_D_independent_output.txt 머리 참고):
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m5_aplus.g"; DMIN := 4; Read("scripts/analyze_c4_aplus.g"); QUIT;' < /dev/null
+# 줄: K<j>: i(자료 파일의 번호) |A| |K| IdGroup(K) K-궤도 크기 D c.   K<a> ~ K<b>: 두 K 가 AGL(5,2) = N_Sym(32)(V) 안에서 켤레인가.
+# D >= 4 인 유형 4개
+# AGL(5,2) := N_Sym(32)(V), 위수 319979520 (0초)
+K1: i=119 |A|=192 |K|=32 IdGroup=[ 32, 27 ] K-궤도 크기 [ 2, 2, 2, 2, 8, 8, 8 ] D=4 c=4
+K2: i=274 |A|=576 |K|=32 IdGroup=[ 32, 27 ] K-궤도 크기 [ 2, 2, 2, 2, 8, 8, 8 ] D=4 c=4
+K3: i=342 |A|=1344 |K|=32 IdGroup=[ 32, 27 ] K-궤도 크기 [ 2, 2, 2, 2, 8, 8, 8 ] D=4 c=4
+K4: i=471 |A|=20160 |K|=32 IdGroup=[ 32, 27 ] K-궤도 크기 [ 2, 2, 2, 2, 8, 8, 8 ] D=4 c=4
+K1 ~ K2 (AGL 안): true (0초)
+K1 ~ K3 (AGL 안): true (0초)
+K1 ~ K4 (AGL 안): true (0초)
+K2 ~ K3 (AGL 안): true (0초)
+K2 ~ K4 (AGL 안): true (0초)
+K3 ~ K4 (AGL 안): true (0초)

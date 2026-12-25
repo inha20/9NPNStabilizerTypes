@@ -14,6 +14,8 @@ N 쪽만 쓰면(lc_N) "X_Delta 가 Delta 위에 정칙 부분집합을 갖지 �
   - 유형마다 첫 번째 Delta 에서 |S_Delta|, |S_Delta ∩ N|, |X_Delta|, X_Delta 의 Delta 위 궤도 길이를 센다(점검: |S_Delta ∩ N| = |K| |X_Delta|),
   - D >= 3 인 유형은 X_Delta 의 생성원을 GAP 입력(--gap-out)으로 내보낸다. scripts/name_lc_obstruction.g 가 이 군의 이름과 성질을 센다.
   - --names 로 GAP 출력을 주면 (lc_N, 군 이름, Delta 위 궤도) 별 개수 표를 만든다.
+  - --cover-iso-out 파일.g 를 주면 D >= 3 이고 N 쪽 최소 덮개가 둘 이상인 유형마다 모든 최소 덮개의 X_Delta 생성원을 내보낸다.
+    scripts/check_cover_isomorphism.g 가 이 군들이 점 위 순열군으로 서로 켤레인지(안 되면 군으로 동형인지) 가린다(기본 출력의 "(|X|, 궤도 길이)가 같음"을 동형으로 올리는 점검).
 
 사용:
   python3 -I scripts/analyze_lc_obstruction.py --dump notes/dump_absent_types_output.txt.gz --parts notes/compare_c_distinguishing_parts.jsonl.gz --gap-out 파일.g
@@ -194,6 +196,7 @@ def main():
     ap.add_argument("--parts", required=True)
     ap.add_argument("--gap-out")
     ap.add_argument("--names")
+    ap.add_argument("--cover-iso-out", help="N 쪽 최소 덮개가 둘 이상인 D >= 3 유형의 모든 최소 덮개의 X_Delta 생성원(GAP 입력)")
     ap.add_argument("--only-m", type=int)
     args = ap.parse_args()
     types = cmpm.read_dump(args.dump)
@@ -207,6 +210,9 @@ def main():
         recs[(r["m"], r["ci"], r["A"], r["kk"])] = r
     names = parse_names(args.names) if args.names else {}
     gapf = open(args.gap_out, "w", encoding="utf-8") if args.gap_out else None
+    isof = open(args.cover_iso_out, "w", encoding="utf-8") if args.cover_iso_out else None
+    if isof:
+        isof.write("# analyze_lc_obstruction.py --cover-iso-out 가 낸 GAP 입력: D >= 3 이고 N 쪽 최소 덮개가 둘 이상인 유형마다 [m, ci, |A|, kk, 덮개 수, [[d, |X|, 생성원], ...]]. 점은 1..d.\nCOVERISO := [\n")
     if gapf:
         gapf.write("# analyze_lc_obstruction.py 가 낸 GAP 입력: D >= 3 인 유형마다 X_Delta(lc_N 크기의 첫 Delta 위)의 생성원. 점은 1..d.\nOBSTRUCT := [\n")
     rows = []
@@ -240,9 +246,16 @@ def main():
         dsz = [r["orbsz"][o] for o in nodes]
         # N 쪽 최소 덮개 전부에서 (|X|, X 의 궤도 길이)가 같은가
         variants = set()
+        isolist = []
         for dm in coversN:
-            _, Xd = x_group(Ntil, k, dm)
+            nodes_d, Xd = x_group(Ntil, k, dm)
             variants.add((Xd.shape[0], orbit_lengths(Xd, popcount(dm))))
+            if isof and r["D"] >= 3 and len(coversN) > 1:
+                gd = generators_of(Xd, len(nodes_d))
+                isolist.append("[ %d, %d, [ %s ] ]" % (len(nodes_d), Xd.shape[0],
+                                                       ", ".join("[ " + ", ".join(str(v + 1) for v in g) + " ]" for g in gd)))
+        if isof and isolist:
+            isof.write("  [ %d, %d, %d, %d, %d, [ %s ] ],\n" % (t["m"], t["ci"], t["A"], t["kk"], len(coversN), ", ".join(isolist)))
         print("O", t["m"], t["ci"], t["A"], t["kk"], t["Ksz"], k, sorted(r["orbsz"]), r["is2"], r["D"], r["c"], lcA, lcN if lcN else "-",
               len(coversA), len(coversN), size, dsz, sd, sdn, X.shape[0], list(orbs), insideA, insideN, flush=True)
         rows.append(dict(key=key, t=t, r=r, lc=lcA, lcN=lcN, nA=len(coversA), nN=len(coversN), size=size, sd=sd, sdn=sdn, nX=X.shape[0], orbs=orbs,
@@ -255,6 +268,9 @@ def main():
     if gapf:
         gapf.write("];\n")
         gapf.close()
+    if isof:
+        isof.write("];\n")
+        isof.close()
     print("\n# ===== 요약")
     print("# 유형 수:", len(rows))
     d3 = [x for x in rows if x["r"]["D"] >= 3]
