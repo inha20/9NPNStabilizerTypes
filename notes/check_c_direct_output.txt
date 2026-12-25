@@ -1,0 +1,21 @@
+# scripts/check_c_direct.py 의 출력 (2026-12-25). 필요한 값의 수 c 를 분할과 따로(정의 그대로) 구한 값과 분할 쪽의 값(notes/analyze_local_cover_output.txt 의 LC 줄: 가장 고운 분할에서 SAT 와 전수로 구한 c)을 견준다.
+# 입력 notes/c_direct_data.txt.gz 는 scripts/export_cover_dump.g 가 DUMP_DIRECT := true 로 낸 출력에서 '# DUMP' 줄과 'Y ' 줄만 남긴 것(grep -E '^(# DUMP|Y )')이다. Y 줄 하나가 닫힌 K 하나이다:
+#   Y 류번호 K번호 |K| k [K-궤도 크기] c 하한전수 훑은색칠수 chi=[K-궤도의 색] t(ms)
+#   c = K-궤도의 색칠 chi 가운데 점 위의 함수 g_chi 의 안정화군(GAP 의 Stabilizer; Gamma = F_2^m x| A)이 정확히 K 인 것이 있는 가장 작은 색의 수, chi 는 그 증인이다.
+#   하한전수 = 1 이면 c-1 색 이하의 색칠을 색 이름 바꿈을 뺀 모든 색칠(제한 성장 문자열)로 훑어 그런 색칠이 없음을 확인한 것이다. 이 점검의 Y 줄은 모두 1 이다.
+# 직접 값을 낸 명령은 `gap -q -o 3g 구동파일.g < /dev/null > 출력.txt` (GAP 4.12.1; -A 는 쓰지 않는다)이고 구동파일.g 는 다음과 같다. c 색 이하의 제한 성장 문자열이 60000개 이하이면 전수로 증인을 찾고, 그보다 많으면(K = 1 이고 k = 16 이면 c = 3 에서 700만 개) 고정된 난수원(20261225)으로 무작위 색칠 3000개만 시험해 증인을 찾는다(못 찾으면 c 를 늘리고 하한전수를 0 으로 적는다; export_cover_dump.g 의 DirectC). 증인은 늘 정의대로 안정화군의 위수가 |K| 인지로 확인한다. 이 점검에서는 낮은 c 가 전수로 배제되지 않은 K 가 없다.
+#   Read("scripts/type_driven_absent.g"); Read("scripts/export_cover_data.g"); Read("scripts/export_cover_dump.g"); COVER_PAIR_ABOVE := 0; DUMP_DIRECT := true;   (COVER_PAIR_ABOVE := 0 은 닫힌 K 전부에 직접 점검을 하라는 뜻이다)
+#   m = 2, 3:  DumpCoverM(2, "all", "big"); DumpCoverM(3, "all", "big");   (8초; 6 + 69 줄)
+#   m = 4 (코어 둘에 류 번호를 둘로 나누어 동시에 돌렸다; 류 번호는 이 GAP 세션의 것이고 아래 점검은 류 번호를 쓰지 않는다):
+#     DumpCoverM(4, [1,2,7,8,10,11,15,29,49,51,54,71,72,81,90,96,97,105,116,122,126,134,135,137], "big");   (약 40분; 1,020줄. 다른 계산과 겹쳐 느렸다. 류 137 의 K = 1 이 44초)
+#     DumpCoverM(4, [3,4,16,21,22,30,35,37,46,47,67,80,82,104,107,108,124,125,132], "big");   (약 34분; 1,058줄)
+# 견주는 것(류 번호는 세션마다 달라지므로 각 m 안에서 |A| 가 같은 류들을 한 묶음으로 본다): (가) 묶음마다 Y 줄의 수가 내보내기 파일의 닫힌 K 의 수와 같다. (나) 묶음마다 직접 구한 c >= 3 인 K 들의 (|K|, k, K-궤도 크기, c) 다중집합이 LC 줄(안 나타나는 유형)의 다중집합과 같다(c = 2 는 나타나는 K). (다) 하한전수가 모두 1 이다. (라) c 를 못 찾은 K 가 없다.
+# 어긋나면 '점검 어긋남 N개' 줄 아래에 이유를 적고 종료 코드 1 이다. 명령은 저장소 맨 위 폴더에서 돌린다.
+
+$ python3 -I scripts/check_c_direct.py --analysis notes/analyze_local_cover_output.txt --direct notes/c_direct_data.txt.gz --export notes/cover_export_m2.txt.gz notes/cover_export_m3.txt.gz notes/cover_export_m4.txt.gz
+m=2: |A| 묶음 3개, 닫힌 K 6개(직접 점검), 직접 구한 c 의 분포 {2: 3, 3: 2, 4: 1}, 분할 쪽 안 나타나는 유형 3개
+m=3: |A| 묶음 7개, 닫힌 K 69개(직접 점검), 직접 구한 c 의 분포 {2: 39, 3: 26, 4: 4}, 분할 쪽 안 나타나는 유형 30개
+m=4: |A| 묶음 22개, 닫힌 K 2078개(직접 점검), 직접 구한 c 의 분포 {2: 1407, 3: 640, 4: 30, 5: 1}, 분할 쪽 안 나타나는 유형 671개
+합계: 직접 구한 c >= 3 인 K 704개가 분할 쪽의 안 나타나는 유형 704개와 (|K|, k, K-궤도 크기, c) 다중집합이 |A| 묶음마다 같은지 견줌
+점검 어긋남 0개
+(종료 코드 0, 0.2초)

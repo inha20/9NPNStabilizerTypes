@@ -17,7 +17,8 @@ K 밖의 Gamma 의 원소 gamma 마다 "궤도 orb(x) 와 orb(gamma x) 를 이�
 사용:
   python3 -I scripts/check_cover_sat.py --export 내보낸파일.txt[.gz] [--export 더.txt] [--gap type_driven_absent_출력.txt ...] [--brute-max-k 20] [--propf-m 5]
   --gap 을 주면 같은 번호 ci 의 A 줄 (nK, 닫힌 K 수, 안 나타나는 K 수)과 K 줄의 다중집합 (|K|, k, 궤도 크기, 닫힘, 안 나타남)을 견준다.
-  (류 번호 ci 와 kk 는 세션마다 다를 수 있어, A 를 (위수, 궤도 크기, K 의 수)로 알아보고 K 는 다중집합으로 견준다. 분할을 만들지 않은 줄(skip; |Gamma|/|K| 가 큼)이 있는 A 는 안 나타남 쪽을 견주지 않는다.)
+  (류 번호 ci 와 kk 는 세션마다 다를 수 있어, A 를 (위수, 궤도 크기, K 의 수)로 알아보고 K 는 다중집합으로 견준다. 닫힌 K 의 분할을 만들지 않은 줄(skip)이 있는 A 는
+   안 나타남 쪽을 견주지 않는다. 닫히지 않은 K 의 skip 줄은 안 나타남이 아니므로 견줄 수 있다: 2026-12-25 이후의 내보내기는 닫히지 않은 K 만 건너뛴다.)
   --propf-m M : 안 나타나는 K 가운데 노트 명제 F 의 꼴(위수 2^(M-2), 궤도 4개, 모두 길이 2^(M-2))의 수를 센다.
 
 2026-11-27. Claude가 쓴 코드이고 저자 검토 전이다.
@@ -159,6 +160,8 @@ def main():
         for r in b["rows"]:
             r["absent"] = None
             if r["skip"]:
+                if not r["closed"]:
+                    r["absent"] = 0      # 닫히지 않은 K 는 분할 없이도 안 나타남이 아니다
                 continue
             closed_py = 1 if r["nDiscrete"] == 0 else 0
             if closed_py != r["closed"]:
@@ -186,10 +189,13 @@ def main():
         nCl = sum(1 for r in rs if r["closed"])
         nAbs = sum(1 for r in rs if r["absent"] == 1)
         nSkip = sum(1 for r in rs if r["skip"])
-        b["nK"], b["nCl"], b["nAbs"], b["skip"] = nK, nCl, nAbs, nSkip > 0
-        tot["nK"] += nK; tot["nCl"] += nCl; tot["nAbs"] += nAbs
+        nSkipClosed = sum(1 for r in rs if r["skip"] and r["closed"])
+        b["nK"], b["nCl"], b["nAbs"], b["skip"] = nK, nCl, nAbs, nSkipClosed > 0     # skip = 닫힌 K 를 건너뛴 A
+        tot["nK"] += nK; tot["nCl"] += nCl; tot["nAbs"] += nAbs; tot["skipClosed"] += nSkipClosed
         print("  ci=%-4d |A|=%-6d nK=%-5d 닫힌 K=%-5d 안 나타나는 K=%-5d%s" % (b["ci"], b["order"], nK, nCl, nAbs, ("  (건너뜀 %d)" % nSkip) if nSkip else ""))
     print("합계: K %d개, 닫힌 %d개, 안 나타남 %d개" % (tot["nK"], tot["nCl"], tot["nAbs"]))
+    if tot["skipClosed"]:
+        print("분할 없이 건너뛴 줄 가운데 닫힌 K: %d개 (이 줄들은 안 나타남을 판정하지 못했다)" % tot["skipClosed"])
 
     if args.gap:
         recs = parse_gap(args.gap)

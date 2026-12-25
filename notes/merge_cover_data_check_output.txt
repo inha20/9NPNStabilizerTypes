@@ -1,0 +1,36 @@
+# scripts/merge_cover_data.py 의 점검 출력 (GAP 4.12.1, 2026-12-25). numpy 로 합친 줄이 같은 GAP 세션의 MergeData 줄과 줄 전체(닫힘, 이산수, 분할 수, 가장 고운 분할 전부와 그 순서)에서 같은지 본다.
+# 입력 notes/cover_dump_checked.txt.gz 는 scripts/export_cover_dump.g 의 출력 파일 넷(아래 (1)-(4); (1)에 m = 2, 3 의 덤프 12개가 들어 있다)을 이 순서로 이어 붙여 gzip 한 것이다. GAP 은 세션마다 부분군 류의 번호와 대표원이 달라질 수 있어(류 137 을 두 번 돌렸더니 K 줄 342개 가운데 21개가 달랐다)
+# 덤프를 저장했다. 저장소의 notes/cover_export_m4.txt.gz 에서 류 134, 135, 137 의 블록은 이 덤프를 아래 명령으로 합친 것과 K 줄이 줄 하나하나 같다(아래 마지막의 '내보내기와 견줌'; 같은 명령에 --compare-export 를 준 결과이다).
+# 덤프를 낸 명령은 `gap -q -o 3g 구동파일.g < /dev/null > 덤프.txt` 이다(-A 는 쓰지 않는다: GAP 4.12.1 에서는 TransitiveGroupsAvailable 오류가 난다). 구동파일.g 는 Read("scripts/type_driven_absent.g"); Read("scripts/export_cover_data.g"); Read("scripts/export_cover_dump.g"); 다음에 아래 줄을 적고 QUIT; 로 끝난다.
+#   (1) DUMP_CHECK_BELOW := 10^9; DumpCoverM(2, "all", "all"); DumpCoverM(3, "all", "all");   (K 목록과 X 줄 합쳐 1초 안팎)
+#   (2) DUMP_CHECK_BELOW := 25000; DumpCoverM(4, [135], "all");   (GAP 245초)
+#   (3) DUMP_CHECK_BELOW := 25000; DumpCoverM(4, [134], "all");   (GAP 274초)
+#   (4) DUMP_CHECK_BELOW := 170000; DumpCoverM(4, [137], "all");   (GAP 305초)
+# 덤프의 X 줄이 같은 GAP 세션에서 MergeData 가 낸 줄이다. DUMP_CHECK_BELOW 는 |Gamma|/|K| 가 그 값 이하이고 닫혔거나 |Gamma|/|K| <= COVER_PAIR_ABOVE(=20000)인 K 에만 X 줄을 내라는 뜻이다(GAP 으로는 잉여류가 많은 K 가 너무 느리다).
+# 합치는 명령은 저장소 맨 위 폴더에서 `python3 -I scripts/merge_cover_data.py notes/cover_dump_checked.txt.gz --quiet --skip-above 20000 --compare-export notes/cover_export_m4.txt.gz --out 합친.txt` 이다(97초). 아래는 그 표준오류 전부이다.
+# 어긋나는 K 가 하나라도 있으면 프로그램이 '# 같은 세션의 GAP 줄과 다름' 줄을 적고 멈추므로, '같은 세션의 GAP MergeData 와 줄 전체가 같은 K' 줄이 있다는 것이 곧 견준 줄이 모두 같다는 뜻이다. 내보내기와 다르면 마찬가지로 멈춘다.
+# 같은 세션의 GAP 줄과 견주지 못한 K 는 류 137 의 |K| = 1 인 닫힌 K 하나(오른쪽 잉여류 322,560개; GAP 으로는 몇 시간이 걸린다)와 닫히지 않았고 잉여류가 2만 개를 넘는 143개(분할이 필요 없어 'skip' 으로 쓴다)이다.
+# 같은 모양의 K = 1 은 류 134, 135(잉여류 21,504개)에서 견주었고 K = 1 인 유형의 값은 분할과 따로 구한 계산으로도 확인했다(노트 3절 "일반 n (7)", scripts/check_c_direct.py, scripts/check_new_m4_types.g).
+# 추가 확인(출력은 저장하지 않았다): 류 135 와 134 를 같은 명령으로 다른 GAP 세션에서 다시 덤프하면 대표원이 달라져 덤프 줄의 대부분이 다르다(류 135: 812줄 가운데 753줄, 류 134: 744줄 가운데 625줄; 류 137 도 K 줄 342개 가운데 21개). 그래도 다시 합친 결과는 같은 세션의 GAP 줄과 405개, 371개가 모두 같았고, 류 134, 135 의 블록을 그 둘째 세션의 것으로 바꾼 내보내기로 scripts/analyze_local_cover.py 를 돌려도 LC 줄 704개(ci 와 kk 를 뺀 다중집합)와 요약 줄이 notes/analyze_local_cover_output.txt 와 같았다. 이 추가 확인의 덤프는 저장소의 현재 판 scripts/export_cover_dump.g 로 냈다(저장한 덤프 (2), (3)은 DUMP_DIRECT 와 X 줄의 조건을 더하기 전의 앞 판으로 냈다).
+
+# m=2 ci=1 |A|=1 |Gamma|=4: K 줄 1개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 1개, 다른 것 0개
+# m=2 ci=2 |A|=2 |Gamma|=8: K 줄 2개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 2개, 다른 것 0개
+# m=2 ci=4 |A|=6 |Gamma|=24: K 줄 4개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 4개, 다른 것 0개
+# m=3 ci=1 |A|=1 |Gamma|=8: K 줄 1개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 1개, 다른 것 0개
+# m=3 ci=2 |A|=2 |Gamma|=16: K 줄 3개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 3개, 다른 것 0개
+# m=3 ci=4 |A|=4 |Gamma|=32: K 줄 15개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 15개, 다른 것 0개
+# m=3 ci=5 |A|=4 |Gamma|=32: K 줄 9개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 9개, 다른 것 0개
+# m=3 ci=7 |A|=6 |Gamma|=48: K 줄 6개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 6개, 다른 것 0개
+# m=3 ci=9 |A|=8 |Gamma|=64: K 줄 21개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 21개, 다른 것 0개
+# m=3 ci=13 |A|=24 |Gamma|=192: K 줄 24개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 24개, 다른 것 0개
+# m=3 ci=14 |A|=24 |Gamma|=192: K 줄 28개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 28개, 다른 것 0개
+# m=3 ci=15 |A|=168 |Gamma|=1344: K 줄 32개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 32개, 다른 것 0개
+# m=4 ci=135 |A|=1344 |Gamma|=21504: K 줄 405개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 405개, 다른 것 0개
+# m=4 ci=134 |A|=1344 |Gamma|=21504: K 줄 371개(분할 없이 건너뜀 0개), 같은 세션의 GAP 줄과 견준 K 371개, 다른 것 0개
+# m=4 ci=137 |A|=20160 |Gamma|=322560: K 줄 342개(분할 없이 건너뜀 143개), 같은 세션의 GAP 줄과 견준 K 198개, 다른 것 0개
+# 같은 세션의 GAP MergeData 와 줄 전체가 같은 K: 1120개(어긋나면 멈춘다)
+# 내보내기의 블록과 K 줄 405개가 줄 하나하나 같음: m=4 ci=135 |A|=1344
+# 내보내기의 블록과 K 줄 371개가 줄 하나하나 같음: m=4 ci=134 |A|=1344
+# 내보내기의 블록과 K 줄 342개가 줄 하나하나 같음: m=4 ci=137 |A|=20160
+# 내보내기와 견줌: 같은 블록 3개, 다른 블록 0개, 머리줄이 같은 블록이 없어 견주지 않은 덤프 12개
+(종료 코드 0)
