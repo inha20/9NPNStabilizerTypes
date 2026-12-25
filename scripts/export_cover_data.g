@@ -20,7 +20,12 @@
 #   닫힘   : ClosedInGroup 의 결과 (1/0).
 #   이산수 : Gamma 의 K-오른쪽 잉여류 가운데 K 가 아니면서 모든 K-궤도를 제자리에 두는 것의 수 (닫힘 <=> 0).
 #   분할   : K-궤도 1..k 가운데 연결성분의 가장 작은 번호를 담은 길이 k 의 목록. 가장 고운 분할만.
-#   |Gamma|/|K| > COVER_PAIR_ABOVE 이면 분할을 만들지 않고 줄 끝에 skip 을 쓴다.
+#   K 가 닫히지 않았고 |Gamma|/|K| > COVER_PAIR_ABOVE 이면 분할을 만들지 않고 줄 끝에 skip 을 쓴다(닫히지 않은 K 의 분할은 안 나타남 판정에 쓰이지 않는다).
+#   닫힌 K 는 잉여류가 아무리 많아도 분할을 만든다(m = 4 의 A = GL(4,2) 의 K = 1 은 잉여류가 322,560 개). 2026-12-25 이전 판은 닫힌 K 도 건너뛰어
+#   m = 4 의 안 나타나는 유형 33개가 분할 없이 남았다(그 판의 notes/analyze_local_cover_output.txt 에 SKIPABS 줄로 모양만 있다).
+#   다만 이 파일의 MergeData 는 K 의 잉여류를 GAP 인터프리터로 하나씩 훑어서 m = 4 의 류 134, 135, 137(|A| = 1344, 1344, 20160)의 닫힌 K 에서는 너무 느리다
+#   (K = 1 은 잉여류가 2만~32만 개이고 15만 개까지 8분이 걸리며 갈수록 느려진다). notes/cover_export_m4.txt.gz 의 이 세 류는 scripts/export_cover_dump.g 가 낸 덤프를
+#   scripts/merge_cover_data.py 로 합쳐 냈다. 두 방법이 같은 GAP 세션의 줄과 줄 전체가 같음은 notes/merge_cover_data_check_output.txt 에 있다.
 # 번호 ci, kk 는 이 세션 안에서만 뜻이 있다. GAP 이 같은 위수의 류들을 나열하는 순서는 세션(읽은 파일, 스크립트 판본)에 따라 바뀔 수 있고
 # (m = 3 에서 위수 4 인 두 류의 번호가 서로 바뀌는 것을 확인했다), kk 도 같다. check_cover_sat.py 는 그래서 A 를 (위수, 궤도 크기, K 의 수)로 알아본다.
 #
@@ -93,7 +98,7 @@ ExportA := function(m, P, V, A, ci)
     isClosed := ClosedInGroup(Gamma, K, orbsK);
     sizes := SortedList(List(orbsK, Length));
     Print("C ", ci, " ", kk, " ", Size(K), " ", Length(orbsK), " ", sizes, " ", Length(Filtered([isClosed], x -> x)), " ");
-    if Size(Gamma) / Size(K) > COVER_PAIR_ABOVE then
+    if not isClosed and Size(Gamma) / Size(K) > COVER_PAIR_ABOVE then
       Print("skip\n");
       continue;
     fi;

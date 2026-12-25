@@ -28,7 +28,8 @@ Delta 의 최소성에서 Delta 는 어떤 분할들의 지지집합의 합집�
            notes/cover_export_m2.txt.gz notes/cover_export_m3.txt.gz notes/cover_export_m4.txt.gz
 (m 은 파일 머리의 '# m=..' 줄에서 읽는다.) 세 파일을 모두 합쳐 몇 초 걸린다. --tmax 는 국소 덮개로 시험할 Delta 의 최대 크기이고, k 의 최댓값(16) 이상이면 전수이다.
 --gap 은 같은 m 의 type_driven_absent.g 출력이다. 덮개 자료에 분할 없이 내보낸 줄(skip)이 있으면 그 줄들의 안 나타남 개수를 GAP 출력에서 빼서
-SKIPABS 줄로 모양만 쓴다(국소 덮개는 계산하지 않았다).
+SKIPABS 줄로 모양만 쓴다(국소 덮개는 계산하지 않았다). 지금의 `notes/cover_export_m4.txt.gz` 에는 skip 줄이 닫히지 않은 K(안 나타남 판정에 쓰이지 않는다)뿐이라
+SKIPABS 는 0 이다. 2026-12-25 이전의 내보내기에는 닫힌 K 33개도 skip 이어서 이 줄에 모양만 적혔고 lc 와 c 는 없었다.
 끝에 요약(SUM... 줄)을 쓴다: m 별 lc 의 분포, 더 줄일 수 없는 유형(lc = k)의 묶음(IRR 줄), 필요한 값의 수 c 의 분포(C 줄).
 
 필요한 값의 수 c. K-불변 함수 g: F_2^m -> {0, ..., c-1} 가운데 Stab_P(g) = K 인 것이 있는 가장 작은 c(c = 2 이면 나타남). g 는 O 의 색칠 chi 이고
