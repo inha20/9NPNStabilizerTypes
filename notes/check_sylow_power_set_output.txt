@@ -1,0 +1,8 @@
+# scripts/check_sylow_power_set.g 의 저장된 출력 (GAP 4.12.1, 2026-12-25). 2^j 점 위 대칭군의 Sylow 2-부분군 Y_j 가 부분집합 위에 하는 작용에서 안정화군의 최소 위수 delta_j.
+# 명령 (저장소 맨 위 폴더): gap -A -q -o 3g scripts/check_sylow_power_set.g < /dev/null   (약 70초; 같은 때 다른 GAP 두 개가 돌고 있었다)
+# Gluck(arXiv:2412.17976) 서두의 사실(요지: S_(2^n) 의 Sylow 2-부분군은 점의 멱집합 위에 정칙 궤도를 갖지 않는다)의 작은 경우를 센 것이다(증명이 아니다).
+j = 0: |Y_j| = 1, delta_j = 1, 안정화군 위수가 delta_j 인 부분집합 2개 / 2개, 정칙 부분집합이 있는가: true
+j = 1: |Y_j| = 2, delta_j = 1, 안정화군 위수가 delta_j 인 부분집합 2개 / 4개, 정칙 부분집합이 있는가: true
+j = 2: |Y_j| = 8, delta_j = 2, 안정화군 위수가 delta_j 인 부분집합 12개 / 16개, 정칙 부분집합이 있는가: false
+j = 3: |Y_j| = 128, delta_j = 4, 안정화군 위수가 delta_j 인 부분집합 96개 / 256개, 정칙 부분집합이 있는가: false
+j = 4: |Y_j| = 32768, delta_j = 16, 안정화군 위수가 delta_j 인 부분집합 6144개 / 65536개, 정칙 부분집합이 있는가: false
