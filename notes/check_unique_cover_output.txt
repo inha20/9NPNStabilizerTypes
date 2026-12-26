@@ -1,0 +1,123 @@
+# scripts/check_unique_cover.g 의 출력 (GAP 4.12.1, 2026-12-26). 정칙 D-색칠마다 K 위의 닫힌 덮개(노트 3절 (파)의 명제 Q(f)의 극소인 닫힌 군)를 모아 색칠을 S = K, 원자(덮개가 S 하나), 덮개가 하나뿐인 비원자(ucover), 덮개가 둘 이상(multi)으로 가르고 좋은 K-궤도가 있는지 센다. 입력은 m <= 4 의 안 나타나는 유형 704개, n = 7 의 m = 5 인 32개, 표본 480개 Claude가 쓴 코드이고 저자 검토 전이다.
+# 줄 형식: S > K 인 정칙 색칠이 있는 유형마다 한 줄 U <번호> m<m> |K| k D c nrep(색칠 수) exh(전수인가) S=K: S>K: atom: ucover: multi: ucoverBad:(좋은 궤도가 없는 ucover 색칠 수) multiGood: multiBad: skip: minS(최소 |S|) minCats minAnyGood, 좋은 궤도가 없는 multi 색칠은 아래 줄 bad(|S|, 최소 덮개 수, 덮개 크기, 닫힌 중간군 수)로 적는다. 구간 끝에 "# 요약" 줄.
+# 시간: 요약줄 끝에 있다(구간 1은 99초, 구간 2는 2초, 구간 3은 176초; 다른 계산과 코어를 나누어 썼다).
+# ==== 구간 1: m <= 4 (704개 유형) ====
+# 명령 (저장소 맨 위 폴더에서; 자료 파일 typedata_*.g 는 scripts/dump_to_gap_data.py 가 만드는 생성 파일이라 저장소에 없다; 만드는 명령은 notes/check_D_independent_output.txt 의 머리줄):
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m4.g"; Read("scripts/check_unique_cover.g");' < /dev/null
+U 2 m2 |K|=2 k=3 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 14 m3 |K|=2 k=6 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 18 m3 |K|=8 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 21 m3 |K|=2 k=6 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 26 m3 |K|=2 k=6 D3 c4 nrep=9 exh=true S=K:0 S>K:9 atom:9 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 30 m3 |K|=6 k=4 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:3 ucover:0 multi:3 ucoverBad:0 multiGood:2 multiBad:1 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 96, 2, [ 24 ], 2 ] ]
+U 31 m3 |K|=8 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:2 ucover:0 multi:2 ucoverBad:0 multiGood:2 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 32 m3 |K|=24 k=3 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=168 minCats=[ "atom" ] minAnyGood=true
+U 232 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 353 m4 |K|=8 k=8 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 357 m4 |K|=8 k=8 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 364 m4 |K|=8 k=8 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 369 m4 |K|=32 k=6 D2 c3 nrep=16 exh=true S=K:0 S>K:16 atom:16 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 401 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 415 m4 |K|=32 k=6 D3 c3 nrep=27 exh=true S=K:18 S>K:9 atom:9 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 448 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 452 m4 |K|=8 k=8 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 460 m4 |K|=16 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 461 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 468 m4 |K|=32 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 469 m4 |K|=64 k=5 D2 c3 nrep=8 exh=true S=K:0 S>K:8 atom:8 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+U 488 m4 |K|=4 k=9 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=12 minCats=[ "atom" ] minAnyGood=true
+U 510 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 511 m4 |K|=16 k=7 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 512 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 520 m4 |K|=2 k=12 D3 c3 nrep=60 exh=false S=K:56 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 522 m4 |K|=2 k=12 D3 c3 nrep=60 exh=false S=K:54 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 525 m4 |K|=4 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=12 minCats=[ "atom" ] minAnyGood=true
+U 533 m4 |K|=6 k=5 D2 c3 nrep=8 exh=true S=K:0 S>K:8 atom:6 ucover:2 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=36 minCats=[ "atom" ] minAnyGood=true
+U 534 m4 |K|=6 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 535 m4 |K|=6 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 544 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 551 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 556 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 557 m4 |K|=16 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 558 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 561 m4 |K|=32 k=6 D3 c3 nrep=9 exh=true S=K:3 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 562 m4 |K|=32 k=6 D4 c4 nrep=16 exh=true S=K:12 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 564 m4 |K|=64 k=5 D2 c3 nrep=8 exh=true S=K:0 S>K:8 atom:4 ucover:0 multi:4 ucoverBad:0 multiGood:0 multiBad:4 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 576, 2, [ 192 ], 2 ], [ 576, 2, [ 192 ], 2 ], [ 576, 2, [ 192 ], 2 ], [ 576, 2, [ 192 ], 2 ] ]
+U 566 m4 |K|=96 k=5 D3 c3 nrep=9 exh=true S=K:6 S>K:3 atom:0 ucover:3 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=768 minCats=[ "ucover" ] minAnyGood=true
+U 567 m4 |K|=192 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=576 minCats=[ "atom" ] minAnyGood=true
+U 571 m4 |K|=2 k=12 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 584 m4 |K|=4 k=9 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=12 minCats=[ "atom" ] minAnyGood=true
+U 595 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 597 m4 |K|=8 k=8 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:5 ucover:0 multi:1 ucoverBad:0 multiGood:1 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 602 m4 |K|=16 k=7 D3 c4 nrep=27 exh=true S=K:0 S>K:27 atom:27 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 603 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 604 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 605 m4 |K|=24 k=6 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=168 minCats=[ "atom" ] minAnyGood=true
+U 610 m4 |K|=32 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 611 m4 |K|=48 k=5 D2 c3 nrep=12 exh=true S=K:0 S>K:12 atom:6 ucover:0 multi:6 ucoverBad:0 multiGood:4 multiBad:2 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 768, 2, [ 192 ], 2 ], [ 768, 2, [ 192 ], 2 ] ]
+U 612 m4 |K|=64 k=5 D2 c3 nrep=8 exh=true S=K:0 S>K:8 atom:4 ucover:0 multi:4 ucoverBad:0 multiGood:4 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+U 613 m4 |K|=192 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=1344 minCats=[ "atom" ] minAnyGood=true
+U 617 m4 |K|=2 k=12 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 628 m4 |K|=4 k=9 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=12 minCats=[ "atom" ] minAnyGood=true
+U 638 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 644 m4 |K|=16 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 646 m4 |K|=16 k=7 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 647 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 648 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 652 m4 |K|=32 k=6 D3 c3 nrep=27 exh=true S=K:18 S>K:9 atom:9 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 656 m4 |K|=2 k=12 D3 c3 nrep=60 exh=false S=K:39 S>K:21 atom:21 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=6 minCats=[ "atom" ] minAnyGood=true
+U 657 m4 |K|=2 k=10 D3 c3 nrep=33 exh=true S=K:30 S>K:3 atom:3 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=10 minCats=[ "atom" ] minAnyGood=true
+U 663 m4 |K|=4 k=7 D3 c3 nrep=9 exh=true S=K:3 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=12 minCats=[ "atom" ] minAnyGood=true
+U 664 m4 |K|=4 k=9 D3 c3 nrep=50 exh=false S=K:15 S>K:35 atom:31 ucover:0 multi:4 ucoverBad:0 multiGood:4 multiBad:0 skip:0 minS=12 minCats=[ "atom" ] minAnyGood=true
+U 665 m4 |K|=6 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:0 ucover:0 multi:1 ucoverBad:0 multiGood:1 multiBad:0 skip:0 minS=168 minCats=[ "multi" ] minAnyGood=true
+U 666 m4 |K|=6 k=5 D3 c4 nrep=9 exh=true S=K:0 S>K:9 atom:9 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=36 minCats=[ "atom" ] minAnyGood=true
+U 675 m4 |K|=8 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:0 ucover:0 multi:1 ucoverBad:0 multiGood:1 multiBad:0 skip:0 minS=168 minCats=[ "multi" ] minAnyGood=true
+U 676 m4 |K|=8 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:2 ucover:2 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=72 minCats=[ "atom" ] minAnyGood=true
+U 678 m4 |K|=12 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:2 ucover:0 multi:2 ucoverBad:0 multiGood:2 multiBad:0 skip:0 minS=72 minCats=[ "atom" ] minAnyGood=true
+U 679 m4 |K|=12 k=6 D2 c3 nrep=24 exh=true S=K:0 S>K:24 atom:6 ucover:4 multi:14 ucoverBad:0 multiGood:6 multiBad:8 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 20160, 4, [ 36, 48, 120 ], 12 ], [ 2304, 3, [ 36, 48 ], 7 ], [ 1344, 2, [ 48 ], 4 ], [ 20160, 4, [ 36, 48, 120 ], 12 ], [ 2304, 3, [ 36, 48 ], 7 ], [ 192, 2, [ 48 ], 2 ], [ 192, 2, [ 48 ], 2 ], [ 1344, 2, [ 48 ], 4 ] ]
+U 682 m4 |K|=16 k=7 D3 c4 nrep=27 exh=true S=K:0 S>K:27 atom:27 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 683 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 684 m4 |K|=16 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 685 m4 |K|=16 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:0 ucover:0 multi:2 ucoverBad:0 multiGood:2 multiBad:0 skip:0 minS=720 minCats=[ "multi" ] minAnyGood=true
+U 686 m4 |K|=24 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=120 minCats=[ "atom" ] minAnyGood=true
+U 687 m4 |K|=24 k=6 D2 c3 nrep=6 exh=true S=K:0 S>K:6 atom:1 ucover:2 multi:3 ucoverBad:0 multiGood:2 multiBad:1 skip:0 minS=168 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 10752, 3, [ 96, 168 ], 10 ] ]
+U 688 m4 |K|=24 k=6 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=168 minCats=[ "atom" ] minAnyGood=true
+U 690 m4 |K|=32 k=6 D4 c4 nrep=16 exh=true S=K:12 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 693 m4 |K|=32 k=6 D3 c3 nrep=9 exh=true S=K:3 S>K:6 atom:6 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 694 m4 |K|=36 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:2 ucover:2 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=576 minCats=[ "atom" ] minAnyGood=true
+U 695 m4 |K|=48 k=3 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=720 minCats=[ "atom" ] minAnyGood=true
+U 696 m4 |K|=48 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+U 697 m4 |K|=48 k=5 D2 c3 nrep=12 exh=true S=K:0 S>K:12 atom:4 ucover:2 multi:6 ucoverBad:0 multiGood:4 multiBad:2 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 2304, 2, [ 192 ], 4 ], [ 2304, 2, [ 192 ], 4 ] ]
+U 698 m4 |K|=64 k=5 D2 c3 nrep=8 exh=true S=K:0 S>K:8 atom:2 ucover:0 multi:6 ucoverBad:0 multiGood:2 multiBad:4 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+  bad(|S|, #minCover, coverSizes, #closedInter): [ [ 20160, 3, [ 192 ], 6 ], [ 576, 2, [ 192 ], 2 ], [ 20160, 3, [ 192 ], 6 ], [ 576, 2, [ 192 ], 2 ] ]
+U 700 m4 |K|=96 k=5 D3 c3 nrep=9 exh=true S=K:6 S>K:3 atom:0 ucover:3 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=768 minCats=[ "ucover" ] minAnyGood=true
+U 701 m4 |K|=192 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:2 ucover:0 multi:2 ucoverBad:0 multiGood:2 multiBad:0 skip:0 minS=1344 minCats=[ "atom" ] minAnyGood=true
+U 702 m4 |K|=192 k=4 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:2 ucover:0 multi:2 ucoverBad:0 multiGood:2 multiBad:0 skip:0 minS=576 minCats=[ "atom" ] minAnyGood=true
+U 703 m4 |K|=1344 k=3 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=20160 minCats=[ "atom" ] minAnyGood=true
+# 요약: S>K 정칙 색칠이 있는 유형만 위에 적었다. 유형(D>=2) 704; S=K 인 정칙 색칠이 있는 유형 629; 원자 S 가 있는 유형 84; 원자는 아니지만 덮개가 하나뿐인(ucover) 색칠이 있는 유형 8; 덮개 둘 이상(multi) 색칠이 있는 유형 17; (S=K 또는 atom 또는 ucover) 색칠이 있는 유형 701; c=D+1 유형 75 가운데 atom 또는 ucover 로 설명되는 것 72, 안 되는 것 [ 665, 675, 685 ]; ucover 인데 좋은 o* 가 없는 색칠이 있는 유형(일반화 보조정리 위반) 0; multi 이면서 좋은 o* 가 없는 색칠이 있는 유형 [ 30, 564, 611, 679, 687, 697, 698 ]; 최소 |S| 색칠에 ucover 가 있는 유형 2, multi 가 있는 유형 3, 최소 |S| 색칠 모두에 좋은 o* 가 없는 유형 0; 판정 생략 있는 유형 0; 시간 99초
+# ==== 구간 2: n = 7, m = 5 (32개 유형) ====
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m5_n7.g"; Read("scripts/check_unique_cover.g");' < /dev/null
+U 28 m5 |K|=8 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 29 m5 |K|=8 k=4 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+# 요약: S>K 정칙 색칠이 있는 유형만 위에 적었다. 유형(D>=2) 32; S=K 인 정칙 색칠이 있는 유형 30; 원자 S 가 있는 유형 2; 원자는 아니지만 덮개가 하나뿐인(ucover) 색칠이 있는 유형 0; 덮개 둘 이상(multi) 색칠이 있는 유형 0; (S=K 또는 atom 또는 ucover) 색칠이 있는 유형 32; c=D+1 유형 2 가운데 atom 또는 ucover 로 설명되는 것 2, 안 되는 것 [  ]; ucover 인데 좋은 o* 가 없는 색칠이 있는 유형(일반화 보조정리 위반) 0; multi 이면서 좋은 o* 가 없는 색칠이 있는 유형 [  ]; 최소 |S| 색칠에 ucover 가 있는 유형 0, multi 가 있는 유형 0, 최소 |S| 색칠 모두에 좋은 o* 가 없는 유형 0; 판정 생략 있는 유형 0; 시간 2초
+# ==== 구간 3: 자명한 직합 인자가 있는 m = 5 의 표본 (480개 유형) ====
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m5_aplus.g"; Read("scripts/check_unique_cover.g");' < /dev/null
+U 101 m5 |K|=16 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 125 m5 |K|=64 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+U 233 m5 |K|=8 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 265 m5 |K|=16 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 273 m5 |K|=32 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 280 m5 |K|=64 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+U 334 m5 |K|=16 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 347 m5 |K|=64 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+U 456 m5 |K|=8 k=7 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=24 minCats=[ "atom" ] minAnyGood=true
+U 464 m5 |K|=16 k=8 D2 c3 nrep=1 exh=true S=K:0 S>K:1 atom:1 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=48 minCats=[ "atom" ] minAnyGood=true
+U 478 m5 |K|=32 k=5 D2 c3 nrep=2 exh=true S=K:0 S>K:2 atom:2 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=96 minCats=[ "atom" ] minAnyGood=true
+U 479 m5 |K|=64 k=6 D2 c3 nrep=4 exh=true S=K:0 S>K:4 atom:4 ucover:0 multi:0 ucoverBad:0 multiGood:0 multiBad:0 skip:0 minS=192 minCats=[ "atom" ] minAnyGood=true
+# 요약: S>K 정칙 색칠이 있는 유형만 위에 적었다. 유형(D>=2) 480; S=K 인 정칙 색칠이 있는 유형 468; 원자 S 가 있는 유형 12; 원자는 아니지만 덮개가 하나뿐인(ucover) 색칠이 있는 유형 0; 덮개 둘 이상(multi) 색칠이 있는 유형 0; (S=K 또는 atom 또는 ucover) 색칠이 있는 유형 480; c=D+1 유형 12 가운데 atom 또는 ucover 로 설명되는 것 12, 안 되는 것 [  ]; ucover 인데 좋은 o* 가 없는 색칠이 있는 유형(일반화 보조정리 위반) 0; multi 이면서 좋은 o* 가 없는 색칠이 있는 유형 [  ]; 최소 |S| 색칠에 ucover 가 있는 유형 0, multi 가 있는 유형 0, 최소 |S| 색칠 모두에 좋은 o* 가 없는 유형 0; 판정 생략 있는 유형 0; 시간 176초

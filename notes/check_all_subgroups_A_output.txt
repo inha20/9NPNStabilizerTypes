@@ -1,8 +1,10 @@
-# scripts/check_all_subgroups_A.g 의 출력 (GAP 4.12.1, 2026-12-26). GL(m,2) 의 부분군 류 전체(A 가 닫혔는지와 무관)에서 안 나타나는 닫힌 K 마다 D 를 구하고 c = D 이거나 좋은 K-궤도가 있어 c <= D + 1 인지 본다. Claude가 쓴 코드이고 저자 검토 전이다. 이 파일은 m = 3 (류 15개 전부)과 m = 4 (류 137개 가운데 끝난 72개; 위수 21 이하의 류 63개는 전부이고 그보다 큰 위수에서는 같은 위수의 류 일부만 끝났다; 나머지는 계산이 끝나지 않아 적지 않았다)를 차례로 붙였다. 류 번호와 K 번호는 GAP 세션마다 달라질 수 있다(같은 위수의 류가 나열되는 순서가 달라진다).
-# 명령 (저장소 맨 위 폴더에서):
-#   gap -q -o 4g -c 'M := 3; Read("scripts/check_all_subgroups_A.g");' < /dev/null   (m = 4 는 M := 4; 같은 함수 RunSample6 을 같은 순서로 부르는 작업용 구동 파일로 돌렸고 류 72번까지 끝난 것을 잘랐다)
-# 시간: m = 3 약 6초; m = 4 는 끝난 류 72개의 시간 합이 405초이다(위수가 작은 류부터 차례로 돌렸고 큰 류에서 오래 걸린다; 다른 계산과 코어를 나누어 썼다).
-# 줄 형식: 류마다 "# m<m>_cls<번호>_|A|=<위수>" 머리줄과 요약줄, 안 나타나는 K 마다 줄 R(check_m6_sample.g 와 같은 꼴), 상태는 c=D, c<=D+1, NONE, D1.
+# scripts/check_all_subgroups_A.g 의 출력 (GAP 4.12.1, 2026-12-26). GL(m,2) 의 부분군 류 전체(A 가 닫혔는지와 무관)에서 안 나타나는 닫힌 K 마다 D 를 구하고 c = D 이거나 좋은 K-궤도가 있어 c <= D + 1 인지 본다. Claude가 쓴 코드이고 저자 검토 전이다. 이 파일은 m = 3 (류 15개 전부)과 m = 4 (류 137개 전부)를 차례로 붙였다.
+# 명령 (저장소 맨 위 폴더에서; 자료 파일은 쓰지 않는다):
+#   gap -q -o 4g -c 'M := 3; Read("scripts/check_all_subgroups_A.g");' < /dev/null
+#   m = 4 는 두 번에 나누어 돌렸다. 같은 함수 RunSample6 을 같은 순서로 부르는 작업용 구동 파일로, 첫 실행은 류 1번부터 72번까지 끝난 것을 잘랐고 둘째 실행은 FROM := 64 로 64번부터 137번까지 돌렸다(저장소의 스크립트는 같은 호출을 M := 4; FROM := 64; TO := 137; 변수로 나누어 돌릴 수 있게 한 것이다). 이 파일의 m = 4 는 류 1–63(위수 21 이하의 류 전부)을 첫 실행에서, 류 64–137을 둘째 실행에서 가져왔고 첫 실행의 류 64–72(위수 24)는 뺐다. 무작위 색칠 표본의 난수 열은 시작 류가 달라 두 실행에서 같지 않다. 류 번호와 K 번호는 GAP 세션마다 달라질 수 있다(같은 위수의 류가 나열되는 순서가 달라진다). 류를 위수 순서로 나열하므로 위수 21 이하의 63개와 22 이상의 74개를 가르는 경계는 세션과 무관하다.
+# 시간: m = 3 은 류별 시간의 합이 1초; m = 4 는 류 1–63의 시간 합이 389초, 류 64–137의 시간 합이 4,389초이다(위수가 작은 류부터 차례로 돌렸고 큰 류에서 오래 걸린다; 류 137 하나가 281초이다; 다른 계산과 코어를 나누어 썼다).
+# 줄 형식: 류마다 "# m<m>_cls<번호>_|A|=<위수>" 머리줄과 요약줄, 안 나타나는 K 마다 줄 R(check_m6_sample.g 와 같은 꼴), 상태는 c=D, c<=D+1, NONE, D1(안 나타나는데 D = 1; 이 파일에서는 둘이다).
+# 합계(류 1–137; 맨 끝 "합계" 줄들이 이 파일의 류별 요약줄에서 센 값이다): m = 3 은 닫힌 K 94개, 안 나타나는 K 36개(c=D 29, c<=D+1 표식 7), m = 4 는 닫힌 K 4,443개, 안 나타나는 K 1,137개(c=D 1,016, c<=D+1 표식 119, D=1 안 나타남 2, 표식 못 찾음 0).
 # ==== m = 3 ====
 # m=3 GL(m,2) 의 부분군 류 15개
 # m3_cls1_|A|=1 |A|=1 궤도 크기 [ 1, 1, 1, 1, 1, 1, 1 ]
@@ -86,7 +88,7 @@ R m3_cls15_|A|=168 13 |K|=6 k=4 |N~|=2 D=2 exhD=true c<=D+1
 R m3_cls15_|A|=168 16 |K|=8 k=4 |N~|=2 D=2 exhD=true c<=D+1
 R m3_cls15_|A|=168 27 |K|=24 k=3 |N~|=2 D=2 exhD=true c<=D+1
 # m3_cls15_|A|=168: 닫힌 K 11개, 안 나타나는 K 8개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 4, c<=D+1 (표식) 4, 표식 못 찾음 0; 시간 1초
-# ==== m = 4 (끝난 류까지) ====
+# ==== m = 4 (류 1–63은 첫 실행, 류 64–137은 둘째 실행) ====
 # m=4 GL(m,2) 의 부분군 류 137개
 # m4_cls1_|A|=1 |A|=1 궤도 크기 [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ]
 # K 류 1개 (0초)
@@ -419,14 +421,14 @@ R m4_cls59_|A|=18 4 |K|=3 k=6 |N~|=6 D=3 exhD=true c=D
 R m4_cls64_|A|=24 4 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
 R m4_cls64_|A|=24 10 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
 R m4_cls64_|A|=24 11 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
-# m4_cls64_|A|=24: 닫힌 K 23개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 1초
+# m4_cls64_|A|=24: 닫힌 K 23개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
 # m4_cls65_|A|=24 |A|=24 궤도 크기 [ 3, 12 ]
 # K 류 17개 (0초)
 R m4_cls65_|A|=24 5 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
 R m4_cls65_|A|=24 6 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
 # m4_cls65_|A|=24: 닫힌 K 15개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
 # m4_cls66_|A|=24 |A|=24 궤도 크기 [ 1, 2, 6, 6 ]
-# K 류 41개 (1초)
+# K 류 41개 (0초)
 R m4_cls66_|A|=24 16 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
 R m4_cls66_|A|=24 18 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
 R m4_cls66_|A|=24 20 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
@@ -437,19 +439,19 @@ R m4_cls66_|A|=24 27 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
 R m4_cls66_|A|=24 30 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
 R m4_cls66_|A|=24 31 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
 R m4_cls66_|A|=24 39 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
-# m4_cls66_|A|=24: 닫힌 K 39개, 안 나타나는 K 10개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 10, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 1초
+# m4_cls66_|A|=24: 닫힌 K 39개, 안 나타나는 K 10개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 10, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
 # m4_cls67_|A|=24 |A|=24 궤도 크기 [ 1, 1, 1, 6, 6 ]
-# K 류 68개 (4초)
+# K 류 68개 (3초)
 R m4_cls67_|A|=24 3 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
 R m4_cls67_|A|=24 17 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
 R m4_cls67_|A|=24 25 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
-# m4_cls67_|A|=24: 닫힌 K 28개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 5초
+# m4_cls67_|A|=24: 닫힌 K 28개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 3초
 # m4_cls68_|A|=24 |A|=24 궤도 크기 [ 1, 3, 3, 8 ]
 # K 류 36개 (4초)
 R m4_cls68_|A|=24 5 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
 R m4_cls68_|A|=24 15 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
 R m4_cls68_|A|=24 17 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
-# m4_cls68_|A|=24: 닫힌 K 24개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 4초
+# m4_cls68_|A|=24: 닫힌 K 24개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 5초
 # m4_cls69_|A|=24 |A|=24 궤도 크기 [ 1, 6, 8 ]
 # K 류 15개 (0초)
 # m4_cls69_|A|=24: 닫힌 K 15개, 안 나타나는 K 0개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 0, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
@@ -461,8 +463,1180 @@ R m4_cls68_|A|=24 17 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
 R m4_cls71_|A|=24 7 |K|=4 k=7 |N~|=12 D=3 exhD=true c=D
 # m4_cls71_|A|=24: 닫힌 K 11개, 안 나타나는 K 1개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
 # m4_cls72_|A|=24 |A|=24 궤도 크기 [ 1, 3, 3, 4, 4 ]
-# K 류 56개 (5초)
+# K 류 56개 (4초)
 R m4_cls72_|A|=24 5 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
 R m4_cls72_|A|=24 18 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
 R m4_cls72_|A|=24 20 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
-# m4_cls72_|A|=24: 닫힌 K 26개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 5초
+# m4_cls72_|A|=24: 닫힌 K 26개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 4초
+# m4_cls73_|A|=24 |A|=24 궤도 크기 [ 1, 3, 3, 8 ]
+# K 류 183개 (138초)
+R m4_cls73_|A|=24 91 |K|=8 k=6 |N~|=24 D=3 exhD=true c=D
+# m4_cls73_|A|=24: 닫힌 K 30개, 안 나타나는 K 1개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 138초
+# m4_cls74_|A|=24 |A|=24 궤도 크기 [ 1, 2, 6, 6 ]
+# K 류 28개 (0초)
+R m4_cls74_|A|=24 10 |K|=4 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls74_|A|=24 11 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls74_|A|=24 18 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls74_|A|=24 19 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls74_|A|=24 26 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+# m4_cls74_|A|=24: 닫힌 K 26개, 안 나타나는 K 5개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 5, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls75_|A|=24 |A|=24 궤도 크기 [ 3, 4, 8 ]
+# K 류 13개 (0초)
+R m4_cls75_|A|=24 5 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls75_|A|=24 10 |K|=8 k=5 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls75_|A|=24: 닫힌 K 13개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 1, 표식 못 찾음 0; 시간 0초
+# m4_cls76_|A|=24 |A|=24 궤도 크기 [ 1, 2, 12 ]
+# K 류 13개 (0초)
+R m4_cls76_|A|=24 5 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls76_|A|=24 12 |K|=12 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls76_|A|=24: 닫힌 K 13개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls77_|A|=24 |A|=24 궤도 크기 [ 1, 6, 8 ]
+# K 류 12개 (0초)
+# m4_cls77_|A|=24: 닫힌 K 11개, 안 나타나는 K 0개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 0, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls78_|A|=24 |A|=24 궤도 크기 [ 3, 12 ]
+# K 류 18개 (0초)
+R m4_cls78_|A|=24 5 |K|=3 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls78_|A|=24 7 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+# m4_cls78_|A|=24: 닫힌 K 15개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls79_|A|=30 |A|=30 궤도 크기 [ 15 ]
+# K 류 8개 (0초)
+R m4_cls79_|A|=30 3 |K|=3 k=6 |N~|=10 D=3 exhD=true c=D
+# m4_cls79_|A|=30: 닫힌 K 6개, 안 나타나는 K 1개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls80_|A|=32 |A|=32 궤도 크기 [ 1, 2, 2, 2, 8 ]
+# K 류 540개 (183초)
+R m4_cls80_|A|=32 8 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls80_|A|=32 18 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls80_|A|=32 21 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls80_|A|=32 28 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls80_|A|=32 31 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls80_|A|=32 35 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls80_|A|=32 36 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls80_|A|=32 72 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls80_|A|=32 73 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls80_|A|=32 93 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls80_|A|=32 94 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls80_|A|=32 119 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls80_|A|=32 157 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 159 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 161 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 163 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 167 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 184 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 192 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 201 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 208 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 209 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 212 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 217 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 222 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 275 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 288 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 295 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 303 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 312 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 328 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 349 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 365 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 371 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 381 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 390 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 406 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls80_|A|=32 466 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 509 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls80_|A|=32 523 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls80_|A|=32: 닫힌 K 117개, 안 나타나는 K 40개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 40, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 187초
+# m4_cls81_|A|=32 |A|=32 궤도 크기 [ 1, 1, 1, 4, 8 ]
+# K 류 634개 (191초)
+R m4_cls81_|A|=32 28 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls81_|A|=32 59 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls81_|A|=32 113 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls81_|A|=32 170 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls81_|A|=32 171 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls81_|A|=32 180 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls81_|A|=32 185 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls81_|A|=32 186 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls81_|A|=32 192 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls81_|A|=32 284 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 287 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 297 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 299 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 324 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 327 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 361 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 364 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 369 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 370 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 393 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls81_|A|=32 404 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+# m4_cls81_|A|=32: 닫힌 K 113개, 안 나타나는 K 21개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 21, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 195초
+# m4_cls82_|A|=32 |A|=32 궤도 크기 [ 1, 2, 4, 4, 4 ]
+# K 류 461개 (34초)
+R m4_cls82_|A|=32 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 18 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 21 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 28 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls82_|A|=32 84 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 86 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls82_|A|=32 91 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 95 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 98 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 104 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls82_|A|=32 107 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 108 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls82_|A|=32 109 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 114 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 120 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 125 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 126 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 128 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 135 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 136 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 141 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 142 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls82_|A|=32 144 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 147 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 151 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 152 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls82_|A|=32 153 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls82_|A|=32 158 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 161 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 173 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 188 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 191 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 194 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 281 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls82_|A|=32 315 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 319 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 321 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 349 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 352 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 355 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls82_|A|=32 358 |K|=16 k=7 |N~|=8 D=3 exhD=true c=D
+# m4_cls82_|A|=32: 닫힌 K 121개, 안 나타나는 K 41개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 41, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 39초
+# m4_cls83_|A|=32 |A|=32 궤도 크기 [ 1, 2, 4, 8 ]
+# K 류 118개 (6초)
+R m4_cls83_|A|=32 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls83_|A|=32 11 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls83_|A|=32 17 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls83_|A|=32 25 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls83_|A|=32 26 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls83_|A|=32 29 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls83_|A|=32 37 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 43 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls83_|A|=32 46 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 49 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls83_|A|=32 52 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 54 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 56 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 58 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 64 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls83_|A|=32 89 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 93 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 95 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 105 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls83_|A|=32 109 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls83_|A|=32: 닫힌 K 64개, 안 나타나는 K 20개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 20, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 7초
+# m4_cls84_|A|=32 |A|=32 궤도 크기 [ 1, 2, 4, 8 ]
+# K 류 247개 (171초)
+R m4_cls84_|A|=32 11 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls84_|A|=32 17 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls84_|A|=32 25 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls84_|A|=32 26 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls84_|A|=32 41 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls84_|A|=32 42 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls84_|A|=32 104 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls84_|A|=32 145 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls84_|A|=32 194 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls84_|A|=32 223 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls84_|A|=32: 닫힌 K 54개, 안 나타나는 K 10개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 10, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 172초
+# m4_cls85_|A|=32 |A|=32 궤도 크기 [ 1, 2, 4, 8 ]
+# K 류 99개 (4초)
+R m4_cls85_|A|=32 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls85_|A|=32 12 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls85_|A|=32 14 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls85_|A|=32 25 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls85_|A|=32 26 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls85_|A|=32 32 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls85_|A|=32 33 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls85_|A|=32 38 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls85_|A|=32 44 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls85_|A|=32 47 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls85_|A|=32 64 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls85_|A|=32 90 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls85_|A|=32 94 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls85_|A|=32: 닫힌 K 56개, 안 나타나는 K 13개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 13, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 4초
+# m4_cls86_|A|=32 |A|=32 궤도 크기 [ 1, 2, 4, 8 ]
+# K 류 346개 (16초)
+R m4_cls86_|A|=32 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls86_|A|=32 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls86_|A|=32 6 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls86_|A|=32 44 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 45 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 52 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 77 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 87 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 92 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls86_|A|=32 110 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls86_|A|=32 113 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 119 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls86_|A|=32 120 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls86_|A|=32 125 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls86_|A|=32 162 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls86_|A|=32 241 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls86_|A|=32 296 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+# m4_cls86_|A|=32: 닫힌 K 91개, 안 나타나는 K 17개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 17, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 21초
+# m4_cls87_|A|=36 |A|=36 궤도 크기 [ 6, 9 ]
+# K 류 22개 (0초)
+R m4_cls87_|A|=36 5 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls87_|A|=36 7 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls87_|A|=36 12 |K|=6 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls87_|A|=36 15 |K|=6 k=5 |N~|=6 D=3 exhD=true c=D
+# m4_cls87_|A|=36: 닫힌 K 17개, 안 나타나는 K 4개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 4, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls88_|A|=36 |A|=36 궤도 크기 [ 6, 9 ]
+# K 류 10개 (0초)
+R m4_cls88_|A|=36 3 |K|=3 k=6 |N~|=6 D=3 exhD=true c=D
+# m4_cls88_|A|=36: 닫힌 K 9개, 안 나타나는 K 1개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls89_|A|=36 |A|=36 궤도 크기 [ 3, 12 ]
+# K 류 16개 (0초)
+R m4_cls89_|A|=36 4 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls89_|A|=36 7 |K|=4 k=7 |N~|=36 D=3 exhD=true c=D
+R m4_cls89_|A|=36 15 |K|=12 k=5 |N~|=12 D=3 exhD=true c=D
+# m4_cls89_|A|=36: 닫힌 K 14개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls90_|A|=36 |A|=36 궤도 크기 [ 3, 3, 9 ]
+# K 류 31개 (0초)
+R m4_cls90_|A|=36 7 |K|=3 k=6 |N~|=6 D=3 exhD=true c=D
+# m4_cls90_|A|=36: 닫힌 K 16개, 안 나타나는 K 1개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls91_|A|=48 |A|=48 궤도 크기 [ 1, 1, 1, 12 ]
+# K 류 187개 (11초)
+R m4_cls91_|A|=48 41 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls91_|A|=48 42 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls91_|A|=48 44 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+# m4_cls91_|A|=48: 닫힌 K 51개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 12초
+# m4_cls92_|A|=48 |A|=48 궤도 크기 [ 3, 4, 4, 4 ]
+# K 류 192개 (21초)
+R m4_cls92_|A|=48 40 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls92_|A|=48 41 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls92_|A|=48 63 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls92_|A|=48 65 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls92_|A|=48 71 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls92_|A|=48 73 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls92_|A|=48 165 |K|=16 k=7 |N~|=12 D=3 exhD=true c=D
+# m4_cls92_|A|=48: 닫힌 K 49개, 안 나타나는 K 7개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 7, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 25초
+# m4_cls93_|A|=48 |A|=48 궤도 크기 [ 3, 12 ]
+# K 류 212개 (13초)
+R m4_cls93_|A|=48 3 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls93_|A|=48 7 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls93_|A|=48 11 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls93_|A|=48 29 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls93_|A|=48 30 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls93_|A|=48 32 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls93_|A|=48 86 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls93_|A|=48 106 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls93_|A|=48 164 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+# m4_cls93_|A|=48: 닫힌 K 54개, 안 나타나는 K 9개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 9, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 17초
+# m4_cls94_|A|=48 |A|=48 궤도 크기 [ 3, 12 ]
+# K 류 64개 (0초)
+R m4_cls94_|A|=48 3 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls94_|A|=48 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls94_|A|=48 12 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls94_|A|=48 42 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls94_|A|=48 45 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+# m4_cls94_|A|=48: 닫힌 K 35개, 안 나타나는 K 5개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 5, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 1초
+# m4_cls95_|A|=48 |A|=48 궤도 크기 [ 3, 12 ]
+# K 류 44개 (0초)
+R m4_cls95_|A|=48 4 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls95_|A|=48 6 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls95_|A|=48 10 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls95_|A|=48 22 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls95_|A|=48 25 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+# m4_cls95_|A|=48: 닫힌 K 27개, 안 나타나는 K 5개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 5, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 1초
+# m4_cls96_|A|=48 |A|=48 궤도 크기 [ 1, 3, 3, 8 ]
+# K 류 252개 (174초)
+R m4_cls96_|A|=48 9 |K|=2 k=12 |N~|=192 D=3 exhD=true c=D
+R m4_cls96_|A|=48 13 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls96_|A|=48 16 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls96_|A|=48 27 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls96_|A|=48 28 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls96_|A|=48 32 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls96_|A|=48 153 |K|=8 k=9 |N~|=48 D=3 exhD=true c=D
+R m4_cls96_|A|=48 154 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls96_|A|=48 155 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls96_|A|=48 189 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls96_|A|=48 199 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls96_|A|=48 213 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+# m4_cls96_|A|=48: 닫힌 K 53개, 안 나타나는 K 12개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 11, c<=D+1 (표식) 1, 표식 못 찾음 0; 시간 176초
+# m4_cls97_|A|=48 |A|=48 궤도 크기 [ 1, 2, 6, 6 ]
+# K 류 148개 (4초)
+R m4_cls97_|A|=48 3 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls97_|A|=48 4 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls97_|A|=48 10 |K|=2 k=12 |N~|=192 D=3 exhD=true c=D
+R m4_cls97_|A|=48 11 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls97_|A|=48 14 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls97_|A|=48 18 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls97_|A|=48 27 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls97_|A|=48 31 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls97_|A|=48 35 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls97_|A|=48 53 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 54 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 58 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls97_|A|=48 59 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 63 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls97_|A|=48 77 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 81 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 83 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 114 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 117 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls97_|A|=48 141 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+# m4_cls97_|A|=48: 닫힌 K 61개, 안 나타나는 K 20개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 20, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 5초
+# m4_cls98_|A|=48 |A|=48 궤도 크기 [ 1, 6, 8 ]
+# K 류 75개 (0초)
+R m4_cls98_|A|=48 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls98_|A|=48 8 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls98_|A|=48 11 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls98_|A|=48 57 |K|=8 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls98_|A|=48 58 |K|=8 k=6 |N~|=12 D=3 exhD=true c=D
+# m4_cls98_|A|=48: 닫힌 K 37개, 안 나타나는 K 5개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 5, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 1초
+# m4_cls99_|A|=56 |A|=56 궤도 크기 [ 7, 8 ]
+# K 류 82개 (137초)
+# m4_cls99_|A|=56: 닫힌 K 13개, 안 나타나는 K 0개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 0, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 137초
+# m4_cls100_|A|=56 |A|=56 궤도 크기 [ 1, 14 ]
+# K 류 17개 (0초)
+R m4_cls100_|A|=56 8 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls100_|A|=56 9 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls100_|A|=56 12 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls100_|A|=56 13 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+# m4_cls100_|A|=56: 닫힌 K 17개, 안 나타나는 K 4개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 4, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls101_|A|=60 |A|=60 궤도 크기 [ 15 ]
+# K 류 18개 (0초)
+# m4_cls101_|A|=60: 닫힌 K 17개, 안 나타나는 K 0개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 0, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls102_|A|=60 |A|=60 궤도 크기 [ 5, 10 ]
+# K 류 9개 (0초)
+# m4_cls102_|A|=60: 닫힌 K 8개, 안 나타나는 K 0개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 0, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls103_|A|=60 |A|=60 궤도 크기 [ 15 ]
+# K 류 12개 (0초)
+R m4_cls103_|A|=60 3 |K|=3 k=6 |N~|=20 D=3 exhD=true c=D
+R m4_cls103_|A|=60 7 |K|=10 k=4 |N~|=6 D=3 exhD=true c=D
+# m4_cls103_|A|=60: 닫힌 K 9개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls104_|A|=64 |A|=64 궤도 크기 [ 1, 2, 4, 8 ]
+# K 류 640개 (182초)
+R m4_cls104_|A|=64 10 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 12 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 17 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 19 |K|=2 k=12 |N~|=256 D=3 exhD=true c=D
+R m4_cls104_|A|=64 26 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 33 |K|=4 k=10 |N~|=128 D=3 exhD=true c=D
+R m4_cls104_|A|=64 34 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls104_|A|=64 35 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 48 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 59 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 66 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 67 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 69 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 72 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 77 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 81 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 89 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 109 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 112 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 114 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 152 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 153 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 176 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 190 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 191 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 204 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 226 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 233 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 241 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 245 |K|=8 k=9 |N~|=64 D=3 exhD=true c=D
+R m4_cls104_|A|=64 250 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 257 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 275 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 276 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 278 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 288 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 324 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 346 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 349 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 352 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 356 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 400 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls104_|A|=64 403 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 414 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 418 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 455 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 509 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 547 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 548 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls104_|A|=64 577 |K|=32 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls104_|A|=64 580 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls104_|A|=64: 닫힌 K 122개, 안 나타나는 K 51개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 51, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 190초
+# m4_cls105_|A|=72 |A|=72 궤도 크기 [ 6, 9 ]
+# K 류 32개 (0초)
+R m4_cls105_|A|=72 6 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls105_|A|=72 16 |K|=6 k=5 |N~|=6 D=3 exhD=true c=D
+# m4_cls105_|A|=72: 닫힌 K 17개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls106_|A|=72 |A|=72 궤도 크기 [ 3, 12 ]
+# K 류 34개 (0초)
+R m4_cls106_|A|=72 4 |K|=3 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls106_|A|=72 6 |K|=3 k=6 |N~|=6 D=3 exhD=true c=D
+R m4_cls106_|A|=72 8 |K|=4 k=7 |N~|=72 D=3 exhD=true c=D
+R m4_cls106_|A|=72 9 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls106_|A|=72 15 |K|=6 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls106_|A|=72 17 |K|=8 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls106_|A|=72 20 |K|=12 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls106_|A|=72 25 |K|=12 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls106_|A|=72 32 |K|=24 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls106_|A|=72: 닫힌 K 25개, 안 나타나는 K 9개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 6, c<=D+1 (표식) 3, 표식 못 찾음 0; 시간 0초
+# m4_cls107_|A|=96 |A|=96 궤도 크기 [ 1, 1, 1, 12 ]
+# K 류 508개 (183초)
+R m4_cls107_|A|=96 17 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls107_|A|=96 27 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls107_|A|=96 38 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls107_|A|=96 41 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls107_|A|=96 44 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls107_|A|=96 45 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls107_|A|=96 48 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls107_|A|=96 57 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls107_|A|=96 60 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls107_|A|=96 200 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 201 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 218 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 220 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 235 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 256 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 276 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 280 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 289 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 292 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 300 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 302 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls107_|A|=96 349 |K|=16 k=7 |N~|=24 D=3 exhD=true c=D
+# m4_cls107_|A|=96: 닫힌 K 80개, 안 나타나는 K 22개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 22, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 187초
+# m4_cls108_|A|=96 |A|=96 궤도 크기 [ 3, 4, 4, 4 ]
+# K 류 327개 (25초)
+R m4_cls108_|A|=96 4 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls108_|A|=96 7 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls108_|A|=96 10 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls108_|A|=96 20 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 33 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls108_|A|=96 37 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls108_|A|=96 46 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls108_|A|=96 48 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls108_|A|=96 49 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls108_|A|=96 52 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 54 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls108_|A|=96 55 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 56 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls108_|A|=96 60 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls108_|A|=96 62 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls108_|A|=96 65 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 68 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 73 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 74 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 79 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 81 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 86 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 87 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 94 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 95 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 104 |K|=8 k=8 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls108_|A|=96 107 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 110 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 113 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 133 |K|=8 k=8 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls108_|A|=96 136 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 139 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 142 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 149 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 161 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 173 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls108_|A|=96 205 |K|=8 k=8 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls108_|A|=96 208 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 211 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 214 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls108_|A|=96 224 |K|=16 k=7 |N~|=24 D=4 exhD=true c=D
+R m4_cls108_|A|=96 304 |K|=32 k=6 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls108_|A|=96: 닫힌 K 87개, 안 나타나는 K 42개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 38, c<=D+1 (표식) 4, 표식 못 찾음 0; 시간 29초
+# m4_cls109_|A|=96 |A|=96 궤도 크기 [ 1, 6, 8 ]
+# K 류 215개 (149초)
+R m4_cls109_|A|=96 3 |K|=2 k=12 |N~|=384 D=3 exhD=true c=D
+R m4_cls109_|A|=96 10 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls109_|A|=96 13 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls109_|A|=96 19 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls109_|A|=96 25 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls109_|A|=96 26 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls109_|A|=96 65 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls109_|A|=96 74 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls109_|A|=96 83 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls109_|A|=96 92 |K|=8 k=6 |N~|=24 D=3 exhD=true c=D
+R m4_cls109_|A|=96 98 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls109_|A|=96 110 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls109_|A|=96 125 |K|=8 k=9 |N~|=96 D=3 exhD=true c=D
+R m4_cls109_|A|=96 131 |K|=8 k=6 |N~|=24 D=3 exhD=true c=D
+R m4_cls109_|A|=96 143 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls109_|A|=96 146 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls109_|A|=96 156 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls109_|A|=96 171 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls109_|A|=96: 닫힌 K 57개, 안 나타나는 K 18개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 18, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 150초
+# m4_cls110_|A|=96 |A|=96 궤도 크기 [ 1, 2, 12 ]
+# K 류 193개 (14초)
+R m4_cls110_|A|=96 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls110_|A|=96 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls110_|A|=96 6 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls110_|A|=96 18 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls110_|A|=96 28 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls110_|A|=96 32 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls110_|A|=96 33 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls110_|A|=96 38 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls110_|A|=96 45 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls110_|A|=96 48 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls110_|A|=96 57 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls110_|A|=96 86 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls110_|A|=96 123 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls110_|A|=96 136 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls110_|A|=96 141 |K|=16 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls110_|A|=96 142 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls110_|A|=96 192 |K|=48 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls110_|A|=96: 닫힌 K 60개, 안 나타나는 K 17개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 17, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 18초
+# m4_cls111_|A|=96 |A|=96 궤도 크기 [ 1, 2, 12 ]
+# K 류 172개 (14초)
+R m4_cls111_|A|=96 7 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls111_|A|=96 27 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls111_|A|=96 34 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls111_|A|=96 35 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls111_|A|=96 37 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls111_|A|=96 41 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls111_|A|=96 47 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls111_|A|=96 51 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls111_|A|=96 58 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls111_|A|=96 59 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls111_|A|=96 80 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls111_|A|=96 110 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls111_|A|=96 114 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls111_|A|=96 116 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls111_|A|=96 132 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls111_|A|=96 141 |K|=16 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls111_|A|=96 171 |K|=48 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls111_|A|=96: 닫힌 K 54개, 안 나타나는 K 17개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 17, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 17초
+# m4_cls112_|A|=96 |A|=96 궤도 크기 [ 3, 4, 8 ]
+# K 류 197개 (24초)
+R m4_cls112_|A|=96 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls112_|A|=96 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls112_|A|=96 6 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls112_|A|=96 12 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls112_|A|=96 18 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls112_|A|=96 28 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls112_|A|=96 31 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls112_|A|=96 32 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls112_|A|=96 36 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls112_|A|=96 43 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls112_|A|=96 45 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls112_|A|=96 47 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls112_|A|=96 57 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls112_|A|=96 71 |K|=8 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls112_|A|=96 73 |K|=8 k=6 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls112_|A|=96 102 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls112_|A|=96 122 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls112_|A|=96 141 |K|=16 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls112_|A|=96 142 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls112_|A|=96 185 |K|=32 k=5 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls112_|A|=96: 닫힌 K 60개, 안 나타나는 K 20개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 17, c<=D+1 (표식) 3, 표식 못 찾음 0; 시간 32초
+# m4_cls113_|A|=96 |A|=96 궤도 크기 [ 3, 4, 8 ]
+# K 류 238개 (185초)
+R m4_cls113_|A|=96 23 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls113_|A|=96 33 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls113_|A|=96 36 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls113_|A|=96 43 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls113_|A|=96 45 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls113_|A|=96 99 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls113_|A|=96 104 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls113_|A|=96 123 |K|=8 k=9 |N~|=96 D=3 exhD=true c=D
+R m4_cls113_|A|=96 127 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls113_|A|=96 129 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls113_|A|=96 143 |K|=8 k=6 |N~|=24 D=3 exhD=true c=D
+R m4_cls113_|A|=96 196 |K|=16 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls113_|A|=96 222 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+# m4_cls113_|A|=96: 닫힌 K 51개, 안 나타나는 K 13개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 13, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 187초
+# m4_cls114_|A|=96 |A|=96 궤도 크기 [ 3, 12 ]
+# K 류 213개 (17초)
+R m4_cls114_|A|=96 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls114_|A|=96 3 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls114_|A|=96 7 |K|=2 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls114_|A|=96 10 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls114_|A|=96 12 |K|=3 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls114_|A|=96 14 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls114_|A|=96 20 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls114_|A|=96 34 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls114_|A|=96 35 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls114_|A|=96 40 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls114_|A|=96 43 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls114_|A|=96 46 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls114_|A|=96 55 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls114_|A|=96 60 |K|=4 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls114_|A|=96 96 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls114_|A|=96 101 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls114_|A|=96 115 |K|=8 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls114_|A|=96 155 |K|=16 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls114_|A|=96 161 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls114_|A|=96 180 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+# m4_cls114_|A|=96: 닫힌 K 60개, 안 나타나는 K 20개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 18, c<=D+1 (표식) 2, 표식 못 찾음 0; 시간 22초
+# m4_cls115_|A|=120 |A|=120 궤도 크기 [ 15 ]
+# K 류 28개 (0초)
+R m4_cls115_|A|=120 5 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls115_|A|=120 7 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+# m4_cls115_|A|=120: 닫힌 K 22개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls116_|A|=120 |A|=120 궤도 크기 [ 5, 10 ]
+# K 류 27개 (0초)
+R m4_cls116_|A|=120 6 |K|=4 k=7 |N~|=12 D=3 exhD=true c=D
+# m4_cls116_|A|=120: 닫힌 K 13개, 안 나타나는 K 1개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls117_|A|=144 |A|=144 궤도 크기 [ 3, 12 ]
+# K 류 112개 (14초)
+R m4_cls117_|A|=144 2 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls117_|A|=144 6 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls117_|A|=144 7 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls117_|A|=144 10 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls117_|A|=144 20 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls117_|A|=144 22 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls117_|A|=144 39 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls117_|A|=144 63 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls117_|A|=144 85 |K|=16 k=7 |N~|=36 D=3 exhD=true c=D
+R m4_cls117_|A|=144 109 |K|=48 k=5 |N~|=12 D=3 exhD=true c=D
+# m4_cls117_|A|=144: 닫힌 K 34개, 안 나타나는 K 10개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 10, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 18초
+# m4_cls118_|A|=168 |A|=168 궤도 크기 [ 1, 14 ]
+# K 류 19개 (0초)
+R m4_cls118_|A|=168 8 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls118_|A|=168 14 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+# m4_cls118_|A|=168: 닫힌 K 15개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls119_|A|=168 |A|=168 궤도 크기 [ 7, 8 ]
+# K 류 44개 (159초)
+R m4_cls119_|A|=168 19 |K|=8 k=9 |N~|=168 D=3 exhD=true c=D
+R m4_cls119_|A|=168 20 |K|=8 k=6 |N~|=24 D=3 exhD=true c=D
+# m4_cls119_|A|=168: 닫힌 K 14개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 160초
+# m4_cls120_|A|=168 |A|=168 궤도 크기 [ 1, 14 ]
+# K 류 18개 (0초)
+R m4_cls120_|A|=168 4 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls120_|A|=168 12 |K|=12 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls120_|A|=168: 닫힌 K 17개, 안 나타나는 K 2개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 2, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 0초
+# m4_cls121_|A|=168 |A|=168 궤도 크기 [ 7, 8 ]
+# K 류 18개 (0초)
+R m4_cls121_|A|=168 4 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls121_|A|=168 10 |K|=8 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls121_|A|=168 16 |K|=24 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls121_|A|=168: 닫힌 K 17개, 안 나타나는 K 3개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 1, c<=D+1 (표식) 2, 표식 못 찾음 0; 시간 0초
+# m4_cls122_|A|=168 |A|=168 궤도 크기 [ 1, 7, 7 ]
+# K 류 64개 (3초)
+R m4_cls122_|A|=168 1 |K|=1 k=16 |N~|=2688 D=3 exhD=true c=D
+R m4_cls122_|A|=168 4 |K|=2 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls122_|A|=168 18 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls122_|A|=168 19 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+# m4_cls122_|A|=168: 닫힌 K 22개, 안 나타나는 K 4개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 4, c<=D+1 (표식) 0, 표식 못 찾음 0; 시간 4초
+# m4_cls123_|A|=180 |A|=180 궤도 크기 [ 15 ]
+# K 류 24개 (0초)
+R m4_cls123_|A|=180 3 |K|=3 k=6 |N~|=60 D=4 exhD=true c=D
+R m4_cls123_|A|=180 6 |K|=4 k=7 |N~|=36 D=3 exhD=true c=D
+R m4_cls123_|A|=180 10 |K|=6 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls123_|A|=180 11 |K|=9 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls123_|A|=180 14 |K|=12 k=5 |N~|=12 D=3 exhD=true c=D
+# m4_cls123_|A|=180: 닫힌 K 18개, 안 나타나는 K 5개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 3, c<=D+1 (표식) 2, 표식 못 찾음 0; 시간 0초
+# m4_cls124_|A|=192 |A|=192 궤도 크기 [ 1, 2, 12 ]
+# K 류 534개 (262초)
+R m4_cls124_|A|=192 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls124_|A|=192 6 |K|=2 k=12 |N~|=256 D=3 exhD=true c=D
+R m4_cls124_|A|=192 13 |K|=2 k=12 |N~|=192 D=3 exhD=true c=D
+R m4_cls124_|A|=192 14 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls124_|A|=192 17 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls124_|A|=192 19 |K|=4 k=10 |N~|=128 D=3 exhD=true c=D
+R m4_cls124_|A|=192 20 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls124_|A|=192 26 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls124_|A|=192 29 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls124_|A|=192 32 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls124_|A|=192 45 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls124_|A|=192 49 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls124_|A|=192 64 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls124_|A|=192 65 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls124_|A|=192 105 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls124_|A|=192 128 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls124_|A|=192 140 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 151 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 152 |K|=8 k=9 |N~|=64 D=3 exhD=true c=D
+R m4_cls124_|A|=192 164 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 170 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 172 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 173 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 174 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 200 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 208 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 231 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls124_|A|=192 241 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 250 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 252 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 272 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls124_|A|=192 276 |K|=8 k=9 |N~|=48 D=3 exhD=true c=D
+R m4_cls124_|A|=192 283 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 292 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls124_|A|=192 298 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 360 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 384 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls124_|A|=192 394 |K|=16 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls124_|A|=192 395 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls124_|A|=192 456 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls124_|A|=192 464 |K|=32 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls124_|A|=192 467 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls124_|A|=192 504 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls124_|A|=192 530 |K|=96 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls124_|A|=192: 닫힌 K 92개, 안 나타나는 K 44개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 43, c<=D+1 (표식) 1, 표식 못 찾음 0; 시간 269초
+# m4_cls125_|A|=192 |A|=192 궤도 크기 [ 3, 4, 8 ]
+# K 류 476개 (222초)
+R m4_cls125_|A|=192 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 3 |K|=2 k=12 |N~|=256 D=3 exhD=true c=D
+R m4_cls125_|A|=192 7 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 10 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 13 |K|=2 k=12 |N~|=192 D=3 exhD=true c=D
+R m4_cls125_|A|=192 16 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls125_|A|=192 19 |K|=4 k=10 |N~|=384 D=3 exhD=true c=D
+R m4_cls125_|A|=192 21 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls125_|A|=192 25 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 29 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls125_|A|=192 30 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 32 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 36 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls125_|A|=192 48 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 53 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 54 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 68 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 70 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls125_|A|=192 77 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls125_|A|=192 93 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls125_|A|=192 100 |K|=8 k=9 |N~|=192 D=3 exhD=true c=D
+R m4_cls125_|A|=192 101 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 103 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 105 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls125_|A|=192 136 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 147 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 153 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 155 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 166 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 178 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls125_|A|=192 184 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 187 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 201 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 205 |K|=8 k=8 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls125_|A|=192 208 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 211 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 214 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 225 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls125_|A|=192 231 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 238 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 260 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 343 |K|=16 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls125_|A|=192 346 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls125_|A|=192 353 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 363 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 377 |K|=16 k=7 |N~|=48 D=4 exhD=true c=D
+R m4_cls125_|A|=192 378 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls125_|A|=192 413 |K|=32 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls125_|A|=192 415 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls125_|A|=192 443 |K|=32 k=6 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls125_|A|=192 460 |K|=64 k=5 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls125_|A|=192: 닫힌 K 95개, 안 나타나는 K 51개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 45, c<=D+1 (표식) 6, 표식 못 찾음 0; 시간 230초
+# m4_cls126_|A|=192 |A|=192 궤도 크기 [ 1, 6, 8 ]
+# K 류 524개 (204초)
+R m4_cls126_|A|=192 1 |K|=1 k=16 |N~|=3072 D=3 exhD=true c=D
+R m4_cls126_|A|=192 2 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 3 |K|=2 k=12 |N~|=768 D=3 exhD=true c=D
+R m4_cls126_|A|=192 10 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 23 |K|=4 k=10 |N~|=128 D=3 exhD=true c=D
+R m4_cls126_|A|=192 24 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls126_|A|=192 28 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 33 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 41 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls126_|A|=192 45 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls126_|A|=192 49 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 59 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls126_|A|=192 71 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 73 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 74 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 75 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 76 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls126_|A|=192 87 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls126_|A|=192 94 |K|=4 k=9 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls126_|A|=192 98 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls126_|A|=192 100 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls126_|A|=192 113 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls126_|A|=192 116 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 126 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 130 |K|=8 k=9 |N~|=48 D=3 exhD=true c=D
+R m4_cls126_|A|=192 136 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 158 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 159 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 173 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls126_|A|=192 204 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls126_|A|=192 205 |K|=8 k=9 |N~|=192 D=3 exhD=true c=D
+R m4_cls126_|A|=192 206 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 207 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 211 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls126_|A|=192 240 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 261 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls126_|A|=192 262 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls126_|A|=192 333 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 334 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 357 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls126_|A|=192 373 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls126_|A|=192 399 |K|=16 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls126_|A|=192 405 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls126_|A|=192 434 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls126_|A|=192 445 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls126_|A|=192 471 |K|=32 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls126_|A|=192 475 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls126_|A|=192: 닫힌 K 97개, 안 나타나는 K 47개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 43, c<=D+1 (표식) 4, 표식 못 찾음 0; 시간 219초
+# m4_cls127_|A|=288 |A|=288 궤도 크기 [ 3, 12 ]
+# K 류 205개 (19초)
+R m4_cls127_|A|=288 1 |K|=1 k=16 |N~|=4608 D=3 exhD=true c=D
+R m4_cls127_|A|=288 2 |K|=2 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls127_|A|=288 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls127_|A|=288 6 |K|=2 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls127_|A|=288 8 |K|=3 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls127_|A|=288 9 |K|=3 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 10 |K|=3 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 11 |K|=3 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls127_|A|=288 15 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls127_|A|=288 18 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls127_|A|=288 19 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls127_|A|=288 20 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls127_|A|=288 24 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls127_|A|=288 27 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls127_|A|=288 33 |K|=4 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 36 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls127_|A|=288 38 |K|=4 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 42 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls127_|A|=288 45 |K|=6 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 47 |K|=6 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 58 |K|=8 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls127_|A|=288 69 |K|=8 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 71 |K|=8 k=6 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 92 |K|=8 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls127_|A|=288 102 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls127_|A|=288 120 |K|=16 k=7 |N~|=72 D=3 exhD=true c=D
+R m4_cls127_|A|=288 121 |K|=16 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls127_|A|=288 135 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 147 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 170 |K|=32 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls127_|A|=288 180 |K|=48 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls127_|A|=288 188 |K|=48 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls127_|A|=288 201 |K|=96 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls127_|A|=288: 닫힌 K 63개, 안 나타나는 K 33개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 21, c<=D+1 (표식) 12, 표식 못 찾음 0; 시간 26초
+# m4_cls128_|A|=288 |A|=288 궤도 크기 [ 3, 12 ]
+# K 류 148개 (17초)
+R m4_cls128_|A|=288 2 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls128_|A|=288 5 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls128_|A|=288 8 |K|=3 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls128_|A|=288 10 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls128_|A|=288 11 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls128_|A|=288 14 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls128_|A|=288 15 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls128_|A|=288 17 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls128_|A|=288 22 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls128_|A|=288 26 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls128_|A|=288 31 |K|=4 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls128_|A|=288 32 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls128_|A|=288 45 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls128_|A|=288 52 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls128_|A|=288 71 |K|=8 k=8 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls128_|A|=288 74 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls128_|A|=288 77 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls128_|A|=288 80 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls128_|A|=288 89 |K|=12 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls128_|A|=288 113 |K|=16 k=7 |N~|=72 D=4 exhD=true c=D
+R m4_cls128_|A|=288 132 |K|=32 k=6 |N~|=6 D=2 exhD=true c<=D+1
+R m4_cls128_|A|=288 139 |K|=48 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls128_|A|=288 146 |K|=96 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls128_|A|=288: 닫힌 K 48개, 안 나타나는 K 23개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 19, c<=D+1 (표식) 4, 표식 못 찾음 0; 시간 21초
+# m4_cls129_|A|=288 |A|=288 궤도 크기 [ 3, 12 ]
+# K 류 215개 (260초)
+R m4_cls129_|A|=288 2 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls129_|A|=288 9 |K|=3 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls129_|A|=288 10 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls129_|A|=288 11 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls129_|A|=288 14 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls129_|A|=288 15 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls129_|A|=288 21 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls129_|A|=288 57 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls129_|A|=288 66 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls129_|A|=288 68 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls129_|A|=288 94 |K|=8 k=9 |N~|=96 D=3 exhD=true c=D
+R m4_cls129_|A|=288 96 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls129_|A|=288 108 |K|=8 k=6 |N~|=24 D=3 exhD=true c=D
+R m4_cls129_|A|=288 113 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls129_|A|=288 168 |K|=16 k=7 |N~|=72 D=3 exhD=true c=D
+R m4_cls129_|A|=288 192 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls129_|A|=288 206 |K|=48 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls129_|A|=288 212 |K|=96 k=5 |N~|=12 D=3 exhD=true c=D
+# m4_cls129_|A|=288: 닫힌 K 46개, 안 나타나는 K 18개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 17, c<=D+1 (표식) 1, 표식 못 찾음 0; 시간 266초
+# m4_cls130_|A|=360 |A|=360 궤도 크기 [ 15 ]
+# K 류 33개 (0초)
+R m4_cls130_|A|=360 1 |K|=1 k=16 |N~|=5760 D=3 exhD=true c=D
+R m4_cls130_|A|=360 4 |K|=3 k=6 |N~|=6 D=3 exhD=true c=D
+R m4_cls130_|A|=360 5 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls130_|A|=360 6 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls130_|A|=360 18 |K|=12 k=3 |N~|=1 D=1 exhD=true D1
+R m4_cls130_|A|=360 20 |K|=12 k=5 |N~|=4 D=2 exhD=true c<=D+1
+# m4_cls130_|A|=360: 닫힌 K 27개, 안 나타나는 K 6개 (궤도 너무 많아 생략 0개); D=1 안 나타남 1, c=D 4, c<=D+1 (표식) 1, 표식 못 찾음 0; 시간 2초
+# m4_cls131_|A|=360 |A|=360 궤도 크기 [ 15 ]
+# K 류 50개 (1초)
+R m4_cls131_|A|=360 1 |K|=1 k=16 |N~|=5760 D=3 exhD=true c=D
+R m4_cls131_|A|=360 4 |K|=3 k=6 |N~|=120 D=5 exhD=true c=D
+R m4_cls131_|A|=360 5 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls131_|A|=360 7 |K|=4 k=7 |N~|=72 D=3 exhD=true c=D
+R m4_cls131_|A|=360 8 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls131_|A|=360 12 |K|=6 k=5 |N~|=6 D=3 exhD=true c<=D+1
+R m4_cls131_|A|=360 13 |K|=6 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls131_|A|=360 18 |K|=8 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls131_|A|=360 21 |K|=10 k=4 |N~|=6 D=3 exhD=true c=D
+R m4_cls131_|A|=360 22 |K|=12 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls131_|A|=360 26 |K|=12 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls131_|A|=360 27 |K|=12 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls131_|A|=360 31 |K|=18 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls131_|A|=360 36 |K|=24 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls131_|A|=360: 닫힌 K 30개, 안 나타나는 K 14개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 9, c<=D+1 (표식) 5, 표식 못 찾음 0; 시간 4초
+# m4_cls132_|A|=576 |A|=576 궤도 크기 [ 3, 12 ]
+# K 류 440개 (313초)
+R m4_cls132_|A|=576 1 |K|=1 k=16 |N~|=9216 D=3 exhD=true c=D
+R m4_cls132_|A|=576 2 |K|=2 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls132_|A|=576 3 |K|=2 k=12 |N~|=256 D=3 exhD=true c=D
+R m4_cls132_|A|=576 7 |K|=2 k=12 |N~|=192 D=3 exhD=true c=D
+R m4_cls132_|A|=576 8 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls132_|A|=576 9 |K|=2 k=12 |N~|=192 D=3 exhD=true c=D
+R m4_cls132_|A|=576 12 |K|=3 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls132_|A|=576 14 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls132_|A|=576 22 |K|=4 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 25 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls132_|A|=576 39 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls132_|A|=576 42 |K|=4 k=10 |N~|=384 D=3 exhD=true c=D
+R m4_cls132_|A|=576 45 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls132_|A|=576 52 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls132_|A|=576 53 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls132_|A|=576 66 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls132_|A|=576 69 |K|=6 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 71 |K|=6 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 74 |K|=6 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 86 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 100 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls132_|A|=576 112 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 115 |K|=8 k=9 |N~|=192 D=3 exhD=true c=D
+R m4_cls132_|A|=576 119 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 121 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls132_|A|=576 123 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 138 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 144 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 154 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 155 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls132_|A|=576 161 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 165 |K|=8 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls132_|A|=576 171 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 184 |K|=8 k=9 |N~|=48 D=3 exhD=true c=D
+R m4_cls132_|A|=576 187 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 193 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls132_|A|=576 231 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 245 |K|=16 k=7 |N~|=144 D=4 exhD=true c=D
+R m4_cls132_|A|=576 248 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls132_|A|=576 270 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 298 |K|=16 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 301 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 308 |K|=16 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls132_|A|=576 342 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls132_|A|=576 351 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls132_|A|=576 382 |K|=32 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls132_|A|=576 384 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls132_|A|=576 411 |K|=64 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls132_|A|=576 422 |K|=96 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls132_|A|=576 424 |K|=96 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls132_|A|=576 433 |K|=192 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls132_|A|=576: 닫힌 K 82개, 안 나타나는 K 51개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 40, c<=D+1 (표식) 11, 표식 못 찾음 0; 시간 321초
+# m4_cls133_|A|=720 |A|=720 궤도 크기 [ 15 ]
+# K 류 97개 (1초)
+R m4_cls133_|A|=720 1 |K|=1 k=16 |N~|=11520 D=3 exhD=true c=D
+R m4_cls133_|A|=720 2 |K|=2 k=12 |N~|=192 D=2 exhD=true c<=D+1
+R m4_cls133_|A|=720 3 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls133_|A|=720 4 |K|=2 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls133_|A|=720 7 |K|=3 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls133_|A|=720 8 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls133_|A|=720 11 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls133_|A|=720 16 |K|=4 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls133_|A|=720 24 |K|=6 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls133_|A|=720 29 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls133_|A|=720 30 |K|=8 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls133_|A|=720 35 |K|=8 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls133_|A|=720 36 |K|=8 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls133_|A|=720 51 |K|=12 k=3 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls133_|A|=720 64 |K|=24 k=5 |N~|=4 D=2 exhD=true c<=D+1
+# m4_cls133_|A|=720: 닫힌 K 40개, 안 나타나는 K 15개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 11, c<=D+1 (표식) 4, 표식 못 찾음 0; 시간 5초
+# m4_cls134_|A|=1344 |A|=1344 궤도 크기 [ 7, 8 ]
+# K 류 371개 (236초)
+R m4_cls134_|A|=1344 1 |K|=1 k=16 |N~|=21504 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 2 |K|=2 k=12 |N~|=768 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 4 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 5 |K|=2 k=12 |N~|=128 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 6 |K|=2 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 9 |K|=4 k=10 |N~|=384 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 10 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 17 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 18 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 19 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 23 |K|=4 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 28 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 32 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 34 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 39 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 42 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 45 |K|=4 k=9 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 50 |K|=4 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 60 |K|=8 k=9 |N~|=1344 D=4 exhD=true c=D
+R m4_cls134_|A|=1344 61 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls134_|A|=1344 68 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls134_|A|=1344 69 |K|=8 k=9 |N~|=48 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 74 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 77 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 102 |K|=8 k=8 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 117 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 124 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 125 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 134 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 147 |K|=8 k=8 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 150 |K|=8 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 153 |K|=8 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 169 |K|=16 k=7 |N~|=48 D=4 exhD=true c=D
+R m4_cls134_|A|=1344 170 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 192 |K|=16 k=7 |N~|=16 D=3 exhD=true c<=D+1
+R m4_cls134_|A|=1344 202 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 240 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 258 |K|=24 k=6 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 260 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 282 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 286 |K|=32 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls134_|A|=1344 287 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls134_|A|=1344 310 |K|=32 k=6 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 337 |K|=48 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 343 |K|=64 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls134_|A|=1344 366 |K|=192 k=4 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls134_|A|=1344: 닫힌 K 69개, 안 나타나는 K 46개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 34, c<=D+1 (표식) 12, 표식 못 찾음 0; 시간 272초
+# m4_cls135_|A|=1344 |A|=1344 궤도 크기 [ 1, 14 ]
+# K 류 405개 (210초)
+R m4_cls135_|A|=1344 1 |K|=1 k=16 |N~|=21504 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 2 |K|=2 k=12 |N~|=768 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 4 |K|=2 k=12 |N~|=128 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 7 |K|=2 k=10 |N~|=64 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 9 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 12 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 18 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 20 |K|=4 k=10 |N~|=128 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 23 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 25 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 30 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 31 |K|=4 k=10 |N~|=96 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 45 |K|=4 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 47 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 50 |K|=4 k=9 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 64 |K|=8 k=9 |N~|=336 D=4 exhD=true c=D
+R m4_cls135_|A|=1344 66 |K|=8 k=9 |N~|=192 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 68 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls135_|A|=1344 69 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 80 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 86 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls135_|A|=1344 94 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 97 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 114 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 117 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 121 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 132 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 141 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 190 |K|=16 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 194 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 207 |K|=16 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 235 |K|=16 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 243 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 249 |K|=16 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 261 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls135_|A|=1344 299 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 317 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 322 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 336 |K|=32 k=6 |N~|=8 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 337 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls135_|A|=1344 388 |K|=96 k=5 |N~|=8 D=3 exhD=true c=D
+# m4_cls135_|A|=1344: 닫힌 K 68개, 안 나타나는 K 41개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 34, c<=D+1 (표식) 7, 표식 못 찾음 0; 시간 250초
+# m4_cls136_|A|=2520 |A|=2520 궤도 크기 [ 15 ]
+# K 류 49개 (0초)
+R m4_cls136_|A|=2520 1 |K|=1 k=16 |N~|=40320 D=3 exhD=true c=D
+R m4_cls136_|A|=2520 2 |K|=2 k=10 |N~|=48 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 3 |K|=3 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls136_|A|=2520 4 |K|=3 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 5 |K|=4 k=7 |N~|=72 D=3 exhD=true c=D
+R m4_cls136_|A|=2520 6 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls136_|A|=2520 7 |K|=4 k=7 |N~|=12 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 8 |K|=4 k=6 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 11 |K|=6 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 14 |K|=8 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 17 |K|=10 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 20 |K|=12 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls136_|A|=2520 21 |K|=12 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls136_|A|=2520 23 |K|=12 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 26 |K|=18 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 29 |K|=24 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 33 |K|=24 k=3 |N~|=1 D=1 exhD=true D1
+R m4_cls136_|A|=2520 34 |K|=24 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls136_|A|=2520 46 |K|=168 k=3 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls136_|A|=2520: 닫힌 K 33개, 안 나타나는 K 19개 (궤도 너무 많아 생략 0개); D=1 안 나타남 1, c=D 6, c<=D+1 (표식) 12, 표식 못 찾음 0; 시간 59초
+# m4_cls137_|A|=20160 |A|=20160 궤도 크기 [ 15 ]
+# K 류 342개 (258초)
+R m4_cls137_|A|=20160 1 |K|=1 k=16 |N~|=322560 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 2 |K|=2 k=12 |N~|=768 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 4 |K|=2 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 5 |K|=3 k=6 |N~|=120 D=5 exhD=true c=D
+R m4_cls137_|A|=20160 9 |K|=4 k=10 |N~|=384 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 12 |K|=4 k=8 |N~|=128 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 15 |K|=4 k=10 |N~|=192 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 19 |K|=4 k=8 |N~|=64 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 21 |K|=4 k=7 |N~|=24 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 25 |K|=4 k=9 |N~|=32 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 30 |K|=6 k=8 |N~|=24 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 32 |K|=6 k=5 |N~|=6 D=3 exhD=true c<=D+1
+R m4_cls137_|A|=20160 37 |K|=8 k=9 |N~|=1344 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 39 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 44 |K|=8 k=9 |N~|=336 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 47 |K|=8 k=6 |N~|=48 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 52 |K|=8 k=7 |N~|=48 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 58 |K|=8 k=8 |N~|=32 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 63 |K|=8 k=7 |N~|=16 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 76 |K|=8 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 81 |K|=8 k=8 |N~|=16 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 95 |K|=8 k=6 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 100 |K|=10 k=4 |N~|=6 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 111 |K|=12 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 113 |K|=12 k=6 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 116 |K|=16 k=7 |N~|=144 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 120 |K|=16 k=6 |N~|=16 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 123 |K|=16 k=7 |N~|=16 D=3 exhD=true c<=D+1
+R m4_cls137_|A|=20160 135 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 153 |K|=16 k=7 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 169 |K|=16 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 183 |K|=24 k=5 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 188 |K|=24 k=6 |N~|=4 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 193 |K|=24 k=6 |N~|=8 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 196 |K|=24 k=4 |N~|=8 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 215 |K|=32 k=6 |N~|=24 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 217 |K|=32 k=5 |N~|=8 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 225 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 229 |K|=32 k=6 |N~|=12 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 255 |K|=36 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 266 |K|=48 k=3 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 269 |K|=48 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 275 |K|=48 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 286 |K|=64 k=5 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 296 |K|=96 k=5 |N~|=24 D=4 exhD=true c=D
+R m4_cls137_|A|=20160 298 |K|=96 k=5 |N~|=6 D=3 exhD=true c=D
+R m4_cls137_|A|=20160 323 |K|=192 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 327 |K|=192 k=4 |N~|=2 D=2 exhD=true c<=D+1
+R m4_cls137_|A|=20160 340 |K|=1344 k=3 |N~|=2 D=2 exhD=true c<=D+1
+# m4_cls137_|A|=20160: 닫힌 K 61개, 안 나타나는 K 49개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 28, c<=D+1 (표식) 21, 표식 못 찾음 0; 시간 281초
+# 합계 m3: 류 15개, 닫힌 K 94개, 안 나타나는 K 36개 (궤도 너무 많아 생략 0개); D=1 안 나타남 0, c=D 29, c<=D+1 (표식) 7, 표식 못 찾음(NONE) 0; 시간 합 1초
+# 합계 m4: 류 137개, 닫힌 K 4443개, 안 나타나는 K 1137개 (궤도 너무 많아 생략 0개); D=1 안 나타남 2, c=D 1016, c<=D+1 (표식) 119, 표식 못 찾음(NONE) 0; 시간 합 4778초

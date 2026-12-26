@@ -1,0 +1,13 @@
+# scripts/check_regular_orbit_rule.g 의 출력 (GAP 4.12.1, 2026-12-26). S > K 인 (유형, 정칙 색칠) 쌍에서 정칙 K-궤도(|o| = |K|)가 있으면 좋은 궤도가 늘 있는지 센다 Claude가 쓴 코드이고 저자 검토 전이다.
+# 줄 형식: 스크립트 머리말을 본다. 구간 끝의 "# 정칙 궤도 점검" 줄이 숫자를 모은다.
+# 시간: 구간 1은 105초, 구간 2는 4초, 구간 3은 225초(다른 계산과 코어를 나누어 썼다).
+# ==== 구간 1: m <= 4 ====
+# 명령 (저장소 맨 위 폴더에서; 자료 파일 typedata_*.g 는 scripts/dump_to_gap_data.py 가 만드는 생성 파일이라 저장소에 없다; 만드는 명령은 notes/check_D_independent_output.txt 의 머리줄):
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m4.g"; Read("scripts/check_regular_orbit_rule.g");' < /dev/null
+# 정칙 궤도 점검: S>K 쌍 451; 정칙 K-궤도(|o|=|K|)가 있는 쌍 107; 그 가운데 좋은 o*가 없는 쌍 0; S-궤도가 아닌 정칙 궤도가 모두 좋지는 않은 쌍 0; 예 [  ]
+# ==== 구간 2: n = 7, m = 5 ====
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m5_n7.g"; Read("scripts/check_regular_orbit_rule.g");' < /dev/null
+# 정칙 궤도 점검: S>K 쌍 6; 정칙 K-궤도(|o|=|K|)가 있는 쌍 6; 그 가운데 좋은 o*가 없는 쌍 0; S-궤도가 아닌 정칙 궤도가 모두 좋지는 않은 쌍 0; 예 [  ]
+# ==== 구간 3: m = 5 의 표본 480개 ====
+#   gap -q -o 3g -c 'DATAFILE := "typedata_m5_aplus.g"; Read("scripts/check_regular_orbit_rule.g");' < /dev/null
+# 정칙 궤도 점검: S>K 쌍 28; 정칙 K-궤도(|o|=|K|)가 있는 쌍 4; 그 가운데 좋은 o*가 없는 쌍 0; S-궤도가 아닌 정칙 궤도가 모두 좋지는 않은 쌍 0; 예 [  ]
