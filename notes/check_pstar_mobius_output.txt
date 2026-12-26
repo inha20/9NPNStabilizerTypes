@@ -1,0 +1,307 @@
+# scripts/check_pstar_mobius.g 의 출력 (GAP 4.12.1, 2026-12-26). 명제 P*의 가정을 만족하는 닫힌 A와 K(0이 아닌 고정 벡터 없음, N_A(K) = K, K 닫힘)마다 K와 A 사이의 닫힌 군들의 격자 L의 뫼비우스 함수 μ(K, A)와 f(K) = #{W 부분집합 Ω : Stab_A(W) = K}의 공식값 Σ_(H 는 L의 원소) μ(K, H) 2^(k_H) (k_H 는 Ω 위 H-궤도 수)를 구하고, 합동 f(K) ≡ μ(K, A) 2^(k_A) (mod 2^(k_A + 1))이 성립하는지 단언한다. K-궤도 수 k 가 10 이하이면 f(K) 를 K-궤도의 합집합 2^k개 전부에 대한 집합 안정화군으로 직접 세어 공식값과 견준다. 노트 3절 "일반 n (7)" (파)의 (15), 명제 Z(b). μ(K, A) 가 홀수이면 W 가 있다.
+# 명령 (저장소 맨 위 폴더에서; 자료 파일은 쓰지 않는다):
+#   gap -q -o 3g -c 'MM := 4; ASIZE := 100000; SMAXT := 7; Read("scripts/check_pstar_mobius.g");' < /dev/null   (구간 1; 9초)
+#   gap -q -o 5g -c 'MM := 5; ASIZE := 330000; SMAXT := 15; Read("scripts/check_pstar_mobius.g");' < /dev/null   (구간 2; 357초)
+#   gap -q -o 4g -c 'NOREAD := true; NOQUIT := true; A1CAP := 60000; Read("scripts/check_pstar_mobius.g"); Read("scripts/check_pstar_m6_geometric.g"); Print("# MOBIUS 합계 m=6: K ", nMob, "개(지수가 커서 건너뜀 ", nMobSkip, "개), μ(K,A) 홀수 ", nMobOdd, "개, 합동 위반 ", nMobCong, "개, 직접 센 ", nMobBrute, "개 가운데 공식과 어긋난 것 ", nMobBad, "개\n"); QUIT_GAP(0);' < /dev/null   (구간 3; 216초)
+# 줄 형식: "MOBIUS 이름 |A|=.. |K|=.. k=.. 격자 ..개 μ(K,A)=.. 홀수=true|false f공식=.. f직접=..|- 일치=true|false|-" (격자 N개 = K, 닫힌 중간군, A 의 수; f직접 - 는 k > 10 이라 직접 세지 않은 것). 끝에 "# MOBIUS 합계".
+# 결과: K 254개(m = 4, 5, 6 에서 10, 62, 182개; 노트 (14)의 P* 시험과 같은 (A, K))에서 합동 위반 0개, 직접 센 217개(10, 62, 145개)에서 공식과 어긋난 것 0개, 모든 K 에서 f(K) >= 2(m = 4: 2..8, m = 5: 4..64, m = 6 에서 최솟값 4)이다. μ(K, A) 의 분포는 m = 4 에서 -1: 9개, 1: 1개; m = 5 에서 -1: 36개, 0: 17개, 1: 9개; m = 6 에서 -1: 88개, 0: 62개, 1: 30개, 3: 2개이다. 곧 μ(K, A) 가 홀수인 K 는 175개이고 μ = 0 인 K 가 79개 있어 (m = 5 에서 17개, m = 6 에서 62개) 뫼비우스 합동만으로는 W 의 존재를 모든 K 에서 보일 수 없다.
+# ==== 구간 1: m = 4 ====
+# M=4 점 집합의 GL 동치류(크기 0..7) 23개 (0초)
+MOBIUS T1(0)/|H|=36 |A|=36 |K|=6 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T1(0)/|H|=72 |A|=72 |K|=12 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T1(0)/|H|=576 |A|=576 |K|=36 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T1(0)/|H|=576 |A|=576 |K|=192 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T1(0)/|H|=1344 |A|=1344 |K|=192 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T1(0)/|H|=20160 |A|=20160 |K|=72 k=2 격자 2개 μ(K,A)=-1 홀수=true f공식=2 f직접=2 일치=true
+MOBIUS T1(0)/|H|=20160 |A|=20160 |K|=120 k=2 격자 2개 μ(K,A)=-1 홀수=true f공식=2 f직접=2 일치=true
+MOBIUS T1(0)/|H|=20160 |A|=20160 |K|=192 k=3 격자 4개 μ(K,A)=1 홀수=true f공식=2 f직접=2 일치=true
+MOBIUS T1(0)/|H|=20160 |A|=20160 |K|=576 k=2 격자 2개 μ(K,A)=-1 홀수=true f공식=2 f직접=2 일치=true
+MOBIUS T1(0)/|H|=20160 |A|=20160 |K|=1344 k=2 격자 2개 μ(K,A)=-1 홀수=true f공식=2 f직접=2 일치=true
+# T1(0) |A1|=20160 궤도 [ 15 ] 부분군 류 137 새로 시험한 닫힌 H 11개 (4초)
+# T4(3) |A1|=576 궤도 [ 3, 12 ] 부분군 류 128 새로 시험한 닫힌 H 0개 (0초)
+# T7(4) |A1|=192 궤도 [ 4, 3, 8 ] 부분군 류 99 새로 시험한 닫힌 H 0개 (0초)
+# T12(5) |A1|=120 궤도 [ 5, 10 ] 부분군 류 19 새로 시험한 닫힌 H 0개 (0초)
+# T15(6) |A1|=72 궤도 [ 6, 9 ] 부분군 류 26 새로 시험한 닫힌 H 0개 (0초)
+# T18(7) |A1|=1344 궤도 [ 7, 8 ] 부분군 류 95 새로 시험한 닫힌 H 0개 (0초)
+# 합계 M=4: 시험한 닫힌 A 11개, 시험한 K 0개, W 없음 0개, 표본만 0개 (5초)
+# MOBIUS 합계: K 10개(지수가 커서 건너뜀 0개), μ(K,A) 홀수 10개, 합동 위반 0개, 직접 센 10개 가운데 공식과 어긋난 것 0개
+# ==== 구간 2: m = 5 (닫힌 A 27개 전부) ====
+# M=5 점 집합의 GL 동치류(크기 0..15) 686개 (47초)
+MOBIUS T4(3)/|H|=48 |A|=48 |K|=12 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS T4(3)/|H|=48 |A|=48 |K|=12 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS T4(3)/|H|=48 |A|=48 |K|=12 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS T4(3)/|H|=48 |A|=48 |K|=12 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS T4(3)/|H|=48 |A|=48 |K|=12 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS T4(3)/|H|=96 |A|=96 |K|=12 k=7 격자 3개 μ(K,A)=0 홀수=false f공식=64 f직접=64 일치=true
+MOBIUS T4(3)/|H|=96 |A|=96 |K|=24 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=96 |A|=96 |K|=24 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=96 |A|=96 |K|=24 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=144 |A|=144 |K|=24 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=192 |A|=192 |K|=24 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=192 |A|=192 |K|=24 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=192 |A|=192 |K|=48 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=576 |A|=576 |K|=24 k=6 격자 4개 μ(K,A)=1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=576 |A|=576 |K|=24 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=576 |A|=576 |K|=24 k=6 격자 4개 μ(K,A)=1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=576 |A|=576 |K|=96 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=576 |A|=576 |K|=144 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=576 |A|=576 |K|=144 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=1008 |A|=1008 |K|=24 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=32 f직접=32 일치=true
+MOBIUS T4(3)/|H|=1008 |A|=1008 |K|=144 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=24 f직접=24 일치=true
+MOBIUS T4(3)/|H|=2304 |A|=2304 |K|=144 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=2304 |A|=2304 |K|=768 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=48 f직접=48 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=24 k=6 격자 7개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=144 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=144 k=5 격자 4개 μ(K,A)=1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=576 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=2304 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=3072 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=144 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=2304 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=9216 |A|=9216 |K|=3072 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=24 k=6 격자 9개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=144 k=5 격자 6개 μ(K,A)=0 홀수=false f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=144 k=5 격자 5개 μ(K,A)=1 홀수=true f공식=12 f직접=12 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=576 k=4 격자 3개 μ(K,A)=0 홀수=false f공식=8 f직접=8 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=1008 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=2304 k=4 격자 4개 μ(K,A)=1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=3072 k=4 격자 4개 μ(K,A)=1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=9216 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T4(3)/|H|=64512 |A|=64512 |K|=9216 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+# T4(3) |A1|=64512 궤도 [ 3, 28 ] 부분군 류 2156 새로 시험한 닫힌 H 19개 (100초)
+# T7(4) |A1|=9216 궤도 [ 4, 3, 24 ] 부분군 류 2964 새로 시험한 닫힌 H 0개 (7초)
+# T12(5) |A1|=1920 궤도 [ 5, 10, 16 ] 부분군 류 197 새로 시험한 닫힌 H 2개 (1초)
+MOBIUS T16(6)/|H|=1152 |A|=1152 |K|=24 k=6 격자 6개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T16(6)/|H|=1152 |A|=1152 |K|=48 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T16(6)/|H|=1152 |A|=1152 |K|=144 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS T16(6)/|H|=1152 |A|=1152 |K|=192 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+# T16(6) |A1|=1152 궤도 [ 6, 9, 16 ] 부분군 류 221 새로 시험한 닫힌 H 1개 (1초)
+MOBIUS T22(6)/|H|=720 |A|=720 |K|=48 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=24 f직접=24 일치=true
+# T22(6) |A1|=720 궤도 [ 6, 15, 10 ] 부분군 류 56 새로 시험한 닫힌 H 1개 (0초)
+MOBIUS T23(7)/|H|=10752 |A|=10752 |K|=1536 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS T23(7)/|H|=21504 |A|=21504 |K|=3072 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS T23(7)/|H|=64512 |A|=64512 |K|=144 k=5 격자 5개 μ(K,A)=1 홀수=true f공식=12 f직접=12 일치=true
+MOBIUS T23(7)/|H|=64512 |A|=64512 |K|=1008 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T23(7)/|H|=64512 |A|=64512 |K|=2304 k=4 격자 3개 μ(K,A)=0 홀수=false f공식=8 f직접=8 일치=true
+MOBIUS T23(7)/|H|=64512 |A|=64512 |K|=3072 k=4 격자 4개 μ(K,A)=1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T23(7)/|H|=64512 |A|=64512 |K|=9216 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T23(7)/|H|=64512 |A|=64512 |K|=21504 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+# T23(7) |A1|=64512 궤도 [ 7, 24 ] 부분군 류 2156 새로 시험한 닫힌 H 3개 (40초)
+# T31(7) |A1|=144 궤도 [ 3, 4, 12, 3, 9 ] 부분군 류 70 새로 시험한 닫힌 H 0개 (0초)
+# T53(8) |A1|=21504 궤도 [ 8, 7, 16 ] 부분군 류 2443 새로 시험한 닫힌 H 0개 (9초)
+# T73(9) |A1|=1152 궤도 [ 9, 6, 16 ] 부분군 류 221 새로 시험한 닫힌 H 0개 (0초)
+# T76(9) |A1|=48 궤도 [ 3, 6, 6, 12, 4 ] 부분군 류 33 새로 시험한 닫힌 H 0개 (0초)
+# T94(10) |A1|=1008 궤도 [ 7, 3, 21 ] 부분군 류 87 새로 시험한 닫힌 H 0개 (0초)
+# T96(10) |A1|=1920 궤도 [ 10, 5, 16 ] 부분군 류 197 새로 시험한 닫힌 H 0개 (0초)
+# T135(10) |A1|=48 궤도 [ 6, 3, 6, 4, 12 ] 부분군 류 33 새로 시험한 닫힌 H 0개 (0초)
+# T141(10) |A1|=720 궤도 [ 10, 15, 6 ] 부분군 류 56 새로 시험한 닫힌 H 0개 (0초)
+# T142(11) |A1|=3072 궤도 [ 3, 8, 4, 16 ] 부분군 류 3696 새로 시험한 닫힌 H 0개 (9초)
+# T223(12) |A1|=9216 궤도 [ 12, 3, 16 ] 부분군 류 2962 새로 시험한 닫힌 H 0개 (9초)
+# T298(12) |A1|=2304 궤도 [ 12, 3, 12, 4 ] 부분군 류 958 새로 시험한 닫힌 H 0개 (2초)
+# T323(13) |A1|=48 궤도 [ 3, 4, 6, 6, 12 ] 부분군 류 33 새로 시험한 닫힌 H 0개 (0초)
+# T325(13) |A1|=48 궤도 [ 3, 4, 6, 6, 12 ] 부분군 류 33 새로 시험한 닫힌 H 0개 (0초)
+# T410(13) |A1|=144 궤도 [ 9, 3, 3, 4, 12 ] 부분군 류 70 새로 시험한 닫힌 H 0개 (0초)
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=144 k=5 격자 7개 μ(K,A)=0 홀수=false f공식=8 f직접=8 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=720 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=1152 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=1920 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=2304 k=4 격자 3개 μ(K,A)=0 홀수=false f공식=8 f직접=8 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=3072 k=4 격자 4개 μ(K,A)=1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=9216 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS T542(15)/|H|=322560 |A|=322560 |K|=21504 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+# T542(15) |A1|=322560 궤도 [ 15, 16 ] 부분군 류 1766 새로 시험한 닫힌 H 1개 (27초)
+# T553(15) |A1|=2304 궤도 [ 3, 12, 12, 4 ] 부분군 류 958 새로 시험한 닫힌 H 0개 (4초)
+# T666(15) |A1|=144 궤도 [ 3, 12, 4, 3, 9 ] 부분군 류 70 새로 시험한 닫힌 H 0개 (0초)
+# 합계 M=5: 시험한 닫힌 A 27개, 시험한 K 0개, W 없음 0개, 표본만 0개 (265초)
+# MOBIUS 합계: K 62개(지수가 커서 건너뜀 0개), μ(K,A) 홀수 45개, 합동 위반 0개, 직접 센 62개 가운데 공식과 어긋난 것 0개
+# ==== 구간 3: m = 6 (기하적인 닫힌 A 68개의 표본) ====
+MOBIUS LLL/|H|=18 |A|=18 |K|=6 k=14 격자 2개 μ(K,A)=-1 홀수=true f공식=16256 f직접=- 일치=-
+MOBIUS LLL/|H|=18 |A|=18 |K|=6 k=14 격자 2개 μ(K,A)=-1 홀수=true f공식=16128 f직접=- 일치=-
+MOBIUS LLL/|H|=18 |A|=18 |K|=6 k=13 격자 2개 μ(K,A)=-1 홀수=true f공식=8064 f직접=- 일치=-
+MOBIUS LLL/|H|=36 |A|=36 |K|=12 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=960 f직접=960 일치=true
+MOBIUS LLL/|H|=36 |A|=36 |K|=6 k=14 격자 2개 μ(K,A)=-1 홀수=true f공식=15872 f직접=- 일치=-
+MOBIUS LLL/|H|=54 |A|=54 |K|=6 k=13 격자 6개 μ(K,A)=3 홀수=true f공식=7776 f직접=- 일치=-
+MOBIUS LLL/|H|=54 |A|=54 |K|=18 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=54 |A|=54 |K|=18 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=54 |A|=54 |K|=18 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=54 |A|=54 |K|=18 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=72 |A|=72 |K|=12 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=896 f직접=896 일치=true
+MOBIUS LLL/|H|=108 |A|=108 |K|=12 k=10 격자 4개 μ(K,A)=1 홀수=true f공식=912 f직접=912 일치=true
+MOBIUS LLL/|H|=108 |A|=108 |K|=18 k=7 격자 3개 μ(K,A)=0 홀수=false f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=108 |A|=108 |K|=36 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=48 f직접=48 일치=true
+MOBIUS LLL/|H|=108 |A|=108 |K|=36 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=48 f직접=48 일치=true
+MOBIUS LLL/|H|=216 |A|=216 |K|=6 k=14 격자 6개 μ(K,A)=3 홀수=true f공식=14976 f직접=- 일치=-
+MOBIUS LLL/|H|=216 |A|=216 |K|=18 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS LLL/|H|=216 |A|=216 |K|=36 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=384 f직접=384 일치=true
+MOBIUS LLL/|H|=216 |A|=216 |K|=36 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=384 f직접=384 일치=true
+MOBIUS LLL/|H|=216 |A|=216 |K|=36 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=384 f직접=384 일치=true
+MOBIUS LLL/|H|=432 |A|=432 |K|=12 k=10 격자 4개 μ(K,A)=1 홀수=true f공식=864 f직접=864 일치=true
+MOBIUS LLL/|H|=432 |A|=432 |K|=36 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=32 f직접=32 일치=true
+MOBIUS LLL/|H|=432 |A|=432 |K|=36 k=9 격자 3개 μ(K,A)=0 홀수=false f공식=384 f직접=384 일치=true
+MOBIUS LLL/|H|=432 |A|=432 |K|=72 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=1296 |A|=1296 |K|=12 k=10 격자 7개 μ(K,A)=0 홀수=false f공식=816 f직접=816 일치=true
+MOBIUS LLL/|H|=1296 |A|=1296 |K|=36 k=6 격자 4개 μ(K,A)=1 홀수=true f공식=24 f직접=24 일치=true
+MOBIUS LLL/|H|=1296 |A|=1296 |K|=36 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=48 f직접=48 일치=true
+MOBIUS LLL/|H|=1296 |A|=1296 |K|=72 k=7 격자 3개 μ(K,A)=0 홀수=false f공식=96 f직접=96 일치=true
+MOBIUS LLL/|H|=1296 |A|=1296 |K|=108 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS LLL/|H|=1296 |A|=1296 |K|=432 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=24 f직접=24 일치=true
+# LLL |A1|=1296 궤도 [ 9, 27, 27 ] 부분군 류 176 새로 시험한 닫힌 H 16개 (7초)
+MOBIUS S7/|H|=168 |A|=168 |K|=21 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS S7/|H|=5040 |A|=5040 |K|=42 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS S7/|H|=5040 |A|=5040 |K|=168 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+# S7 |A1|=5040 궤도 [ 21, 35, 7 ] 부분군 류 96 새로 시험한 닫힌 H 6개 (2초)
+MOBIUS PLine/|H|=48 |A|=48 |K|=12 k=11 격자 2개 μ(K,A)=-1 홀수=true f공식=1024 f직접=- 일치=-
+MOBIUS PLine/|H|=48 |A|=48 |K|=12 k=11 격자 2개 μ(K,A)=-1 홀수=true f공식=1024 f직접=- 일치=-
+MOBIUS PLine/|H|=48 |A|=48 |K|=12 k=11 격자 2개 μ(K,A)=-1 홀수=true f공식=1024 f직접=- 일치=-
+MOBIUS PLine/|H|=96 |A|=96 |K|=12 k=11 격자 3개 μ(K,A)=0 홀수=false f공식=1024 f직접=- 일치=-
+MOBIUS PLine/|H|=96 |A|=96 |K|=24 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=12 k=11 격자 4개 μ(K,A)=1 홀수=true f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=11 격자 2개 μ(K,A)=-1 홀수=true f공식=1536 f직접=- 일치=-
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=192 |A|=192 |K|=48 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=48 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=48 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=48 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=48 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=96 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 6개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 6개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 6개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=12 k=11 격자 6개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=384 |A|=384 |K|=24 k=10 격자 4개 μ(K,A)=1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=24 k=10 격자 4개 μ(K,A)=1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=48 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=48 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=96 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=768 f직접=768 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=96 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=96 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=96 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=384 |A|=384 |K|=96 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=576 |A|=576 |K|=96 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=576 |A|=576 |K|=24 k=10 격자 3개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=576 |A|=576 |K|=96 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=768 |A|=768 |K|=12 k=11 격자 8개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=768 |A|=768 |K|=12 k=11 격자 8개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=768 |A|=768 |K|=24 k=10 격자 5개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=768 |A|=768 |K|=24 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=768 |A|=768 |K|=48 k=10 격자 5개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=768 |A|=768 |K|=96 k=9 격자 3개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=768 |A|=768 |K|=96 k=9 격자 3개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=768 |A|=768 |K|=192 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=1152 |A|=1152 |K|=192 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=12 k=11 격자 10개 μ(K,A)=0 홀수=false f공식=512 f직접=- 일치=-
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=24 k=10 격자 6개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=24 k=10 격자 6개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=96 k=9 격자 3개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=96 k=10 격자 4개 μ(K,A)=1 홀수=true f공식=384 f직접=384 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=96 k=9 격자 4개 μ(K,A)=1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=96 k=9 격자 4개 μ(K,A)=1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=96 k=9 격자 3개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=384 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=576 k=9 격자 2개 μ(K,A)=-1 홀수=true f공식=384 f직접=384 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=576 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=2304 |A|=2304 |K|=576 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=4032 |A|=4032 |K|=24 k=10 격자 4개 μ(K,A)=0 홀수=false f공식=512 f직접=512 일치=true
+MOBIUS PLine/|H|=4032 |A|=4032 |K|=96 k=9 격자 3개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=4032 |A|=4032 |K|=576 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=224 f직접=224 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=24 k=8 격자 3개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=24 k=10 격자 8개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=96 k=9 격자 6개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=96 k=9 격자 5개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=192 k=8 격자 4개 μ(K,A)=1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=576 k=8 격자 3개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=768 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS PLine/|H|=4608 |A|=4608 |K|=1152 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS PLine/|H|=8064 |A|=8064 |K|=192 k=8 격자 3개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=8064 |A|=8064 |K|=1152 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=96 f직접=96 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=24 k=10 격자 10개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=24 k=8 격자 4개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=96 k=9 격자 6개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=96 k=9 격자 8개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=192 k=8 격자 6개 μ(K,A)=0 홀수=false f공식=64 f직접=64 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=576 k=8 격자 5개 μ(K,A)=1 홀수=true f공식=112 f직접=112 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=768 k=7 격자 3개 μ(K,A)=0 홀수=false f공식=64 f직접=64 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=1152 k=7 격자 4개 μ(K,A)=1 홀수=true f공식=48 f직접=48 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=4032 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=4608 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=48 f직접=48 일치=true
+MOBIUS PLine/|H|=32256 |A|=32256 |K|=8064 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+# PLine |A1|=32256 궤도 [ 7, 3, 21, 32 ] 부분군 류 4278 새로 시험한 닫힌 H 21개 (142초)
+MOBIUS Qplus/|H|=168 |A|=168 |K|=21 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS Qplus/|H|=336 |A|=336 |K|=42 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS Qplus/|H|=1344 |A|=1344 |K|=21 k=5 격자 4개 μ(K,A)=1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS Qplus/|H|=1344 |A|=1344 |K|=168 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS Qplus/|H|=1344 |A|=1344 |K|=168 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS Qplus/|H|=1344 |A|=1344 |K|=192 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=56 f직접=56 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=42 k=4 격자 4개 μ(K,A)=1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=168 k=4 격자 4개 μ(K,A)=1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=336 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=384 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=28 f직접=28 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=720 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=28 f직접=28 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=1344 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS Qplus/|H|=40320 |A|=40320 |K|=5040 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+# Qplus |A1|=40320 궤도 [ 35, 28 ] 부분군 류 296 새로 시험한 닫힌 H 8개 (15초)
+MOBIUS Qminus/|H|=216 |A|=216 |K|=24 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=120 f직접=120 일치=true
+MOBIUS Qminus/|H|=216 |A|=216 |K|=36 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=48 f직접=48 일치=true
+MOBIUS Qminus/|H|=216 |A|=216 |K|=36 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=48 f직접=48 일치=true
+MOBIUS Qminus/|H|=1152 |A|=1152 |K|=72 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=112 f직접=112 일치=true
+MOBIUS Qminus/|H|=1152 |A|=1152 |K|=384 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS Qminus/|H|=51840 |A|=51840 |K|=36 k=6 격자 7개 μ(K,A)=0 홀수=false f공식=24 f직접=24 일치=true
+MOBIUS Qminus/|H|=51840 |A|=51840 |K|=72 k=7 격자 5개 μ(K,A)=1 홀수=true f공식=84 f직접=84 일치=true
+MOBIUS Qminus/|H|=51840 |A|=51840 |K|=384 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS Qminus/|H|=51840 |A|=51840 |K|=432 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=24 f직접=24 일치=true
+MOBIUS Qminus/|H|=51840 |A|=51840 |K|=1152 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=12 f직접=12 일치=true
+MOBIUS Qminus/|H|=51840 |A|=51840 |K|=1296 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+# Qminus |A1|=51840 궤도 [ 27, 36 ] 부분군 류 350 새로 시험한 닫힌 H 6개 (20초)
+MOBIUS PL/|H|=96 |A|=96 |K|=24 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PL/|H|=96 |A|=96 |K|=24 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PL/|H|=96 |A|=96 |K|=24 k=8 격자 2개 μ(K,A)=-1 홀수=true f공식=128 f직접=128 일치=true
+MOBIUS PL/|H|=168 |A|=168 |K|=21 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=16 f직접=16 일치=true
+MOBIUS PL/|H|=168 |A|=168 |K|=24 k=10 격자 2개 μ(K,A)=-1 홀수=true f공식=1008 f직접=1008 일치=true
+MOBIUS PL/|H|=192 |A|=192 |K|=24 k=8 격자 3개 μ(K,A)=0 홀수=false f공식=128 f직접=128 일치=true
+MOBIUS PL/|H|=192 |A|=192 |K|=48 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=64 f직접=64 일치=true
+MOBIUS PL/|H|=336 |A|=336 |K|=48 k=7 격자 2개 μ(K,A)=-1 홀수=true f공식=120 f직접=120 일치=true
+MOBIUS PL/|H|=1152 |A|=1152 |K|=48 k=7 격자 3개 μ(K,A)=0 홀수=false f공식=64 f직접=64 일치=true
+MOBIUS PL/|H|=1152 |A|=1152 |K|=192 k=6 격자 2개 μ(K,A)=-1 홀수=true f공식=32 f직접=32 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=21 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=21 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=16 f직접=16 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=24 k=10 격자 7개 μ(K,A)=1 홀수=true f공식=504 f직접=504 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=96 k=9 격자 5개 μ(K,A)=0 홀수=false f공식=256 f직접=256 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=168 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=168 k=4 격자 2개 μ(K,A)=-1 홀수=true f공식=8 f직접=8 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=576 k=8 격자 4개 μ(K,A)=1 홀수=true f공식=200 f직접=200 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=4032 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=24 f직접=24 일치=true
+MOBIUS PL/|H|=28224 |A|=28224 |K|=4032 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=24 f직접=24 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=42 k=4 격자 3개 μ(K,A)=0 홀수=false f공식=8 f직접=8 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=48 k=7 격자 5개 μ(K,A)=1 홀수=true f공식=60 f직접=60 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=192 k=6 격자 3개 μ(K,A)=0 홀수=false f공식=32 f직접=32 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=336 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=336 k=3 격자 2개 μ(K,A)=-1 홀수=true f공식=4 f직접=4 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=1152 k=5 격자 2개 μ(K,A)=-1 홀수=true f공식=28 f직접=28 일치=true
+MOBIUS PL/|H|=56448 |A|=56448 |K|=4032 k=5 격자 3개 μ(K,A)=0 홀수=false f공식=24 f직접=24 일치=true
+# PL |A1|=56448 궤도 [ 14, 49 ] 부분군 류 296 새로 시험한 닫힌 H 11개 (25초)
+# 합계 M=6: 시험한 닫힌 A 68개, 시험한 K 0개, W 없음 0개, 표본만 0개 (213초)
+# MOBIUS 합계 m=6: K 182개(지수가 커서 건너뜀 0개), μ(K,A) 홀수 120개, 합동 위반 0개, 직접 센 145개 가운데 공식과 어긋난 것 0개
