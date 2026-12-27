@@ -1,0 +1,93 @@
+# scripts/check_tensor_copies.py 의 출력 (Python 3, pynauty 2.8.8.1, 2026-12-27). K = GL(r,2) (x) 1 = U의 t개 사본 위의 대각 GL(r,2) (V = U (x) F_2^t, m = r t, A = GL(m,2))에서
+# K-궤도의 합집합 W를 무작위로 뽑아 Stab_GL(W)의 위수가 |K|인지(good) 센다. m <= 6이면 good인 W마다 Stab_AGL(W)의 위수도 센다(|K|이면 '나타남').
+# 명령 (저장소 맨 위 폴더에서): python3 -I scripts/check_tensor_copies.py 2 3 40 1 (약 20초), python3 -I scripts/check_tensor_copies.py 2 4 40 1 (약 2분),
+#   python3 -I scripts/check_tensor_copies.py 3 3 1 1 (약 1분). 아래는 이 순서로 이은 출력이다(요약 줄의 초는 실행마다 다르다).
+# 결과: (r, t) = (2, 3)(k = 14)에서 40개 중 9개, (2, 4)(k = 50)에서 40개 중 40개, (3, 3)(k = 15)에서 1개 중 1개가 good이다. 곧 세 경우 모두 f(K) > 0이다.
+# (2, 3)의 good 9개는 모두 Stab_AGL(W) = K라 c = 2이고 (A, K)는 나타난다.
+CPY r=2 t=3 m=6 |K|=6 k=14 궤도 크기=[3, 3, 3, 3, 3, 3, 3, 6, 6, 6, 6, 6, 6, 6] 씨앗=1
+CPY 시도 1: 고른 궤도 8개, |W|=36, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 2: 고른 궤도 9개, |W|=42, |Stab_GL(W)|=3456
+CPY 시도 3: 고른 궤도 9개, |W|=33, |Stab_GL(W)|=384
+CPY 시도 4: 고른 궤도 4개, |W|=15, |Stab_GL(W)|=72
+CPY 시도 5: 고른 궤도 7개, |W|=30, |Stab_GL(W)|=12
+CPY 시도 6: 고른 궤도 6개, |W|=24, |Stab_GL(W)|=36
+CPY 시도 7: 고른 궤도 3개, |W|=12, |Stab_GL(W)|=144
+CPY 시도 8: 고른 궤도 7개, |W|=33, |Stab_GL(W)|=18
+CPY 시도 9: 고른 궤도 7개, |W|=33, |Stab_GL(W)|=24
+CPY 시도 10: 고른 궤도 10개, |W|=45, |Stab_GL(W)|=432
+CPY 시도 11: 고른 궤도 9개, |W|=39, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 12: 고른 궤도 5개, |W|=24, |Stab_GL(W)|=48
+CPY 시도 13: 고른 궤도 8개, |W|=36, |Stab_GL(W)|=36
+CPY 시도 14: 고른 궤도 6개, |W|=33, |Stab_GL(W)|=1152
+CPY 시도 15: 고른 궤도 9개, |W|=42, |Stab_GL(W)|=432
+CPY 시도 16: 고른 궤도 6개, |W|=30, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 17: 고른 궤도 6개, |W|=27, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 18: 고른 궤도 6개, |W|=30, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 19: 고른 궤도 8개, |W|=39, |Stab_GL(W)|=72
+CPY 시도 20: 고른 궤도 9개, |W|=39, |Stab_GL(W)|=1152
+CPY 시도 21: 고른 궤도 8개, |W|=33, |Stab_GL(W)|=36
+CPY 시도 22: 고른 궤도 6개, |W|=30, |Stab_GL(W)|=72
+CPY 시도 23: 고른 궤도 8개, |W|=36, |Stab_GL(W)|=24
+CPY 시도 24: 고른 궤도 8개, |W|=33, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 25: 고른 궤도 6개, |W|=27, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 26: 고른 궤도 6개, |W|=33, |Stab_GL(W)|=1152
+CPY 시도 27: 고른 궤도 7개, |W|=36, |Stab_GL(W)|=12
+CPY 시도 28: 고른 궤도 9개, |W|=36, |Stab_GL(W)|=12
+CPY 시도 29: 고른 궤도 8개, |W|=33, |Stab_GL(W)|=72
+CPY 시도 30: 고른 궤도 3개, |W|=12, |Stab_GL(W)|=144
+CPY 시도 31: 고른 궤도 6개, |W|=27, |Stab_GL(W)|=36
+CPY 시도 32: 고른 궤도 4개, |W|=18, |Stab_GL(W)|=18
+CPY 시도 33: 고른 궤도 9개, |W|=39, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 34: 고른 궤도 8개, |W|=33, |Stab_GL(W)|=36
+CPY 시도 35: 고른 궤도 5개, |W|=24, |Stab_GL(W)|=12
+CPY 시도 36: 고른 궤도 5개, |W|=24, |Stab_GL(W)|=6 good |Stab_AGL(W)|=6 나타남
+CPY 시도 37: 고른 궤도 9개, |W|=39, |Stab_GL(W)|=48
+CPY 시도 38: 고른 궤도 6개, |W|=30, |Stab_GL(W)|=384
+CPY 시도 39: 고른 궤도 5개, |W|=21, |Stab_GL(W)|=72
+CPY 시도 40: 고른 궤도 3개, |W|=18, |Stab_GL(W)|=432
+CPY 요약: r=2 t=3 시도 40개 중 good 9개 (19초)
+CPY r=2 t=4 m=8 |K|=6 k=50 궤도 크기=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6] 씨앗=1
+CPY 시도 1: 고른 궤도 29개, |W|=147, |Stab_GL(W)|=6 good
+CPY 시도 2: 고른 궤도 18개, |W|=90, |Stab_GL(W)|=6 good
+CPY 시도 3: 고른 궤도 29개, |W|=147, |Stab_GL(W)|=6 good
+CPY 시도 4: 고른 궤도 25개, |W|=129, |Stab_GL(W)|=6 good
+CPY 시도 5: 고른 궤도 24개, |W|=123, |Stab_GL(W)|=6 good
+CPY 시도 6: 고른 궤도 26개, |W|=135, |Stab_GL(W)|=6 good
+CPY 시도 7: 고른 궤도 27개, |W|=135, |Stab_GL(W)|=6 good
+CPY 시도 8: 고른 궤도 27개, |W|=144, |Stab_GL(W)|=6 good
+CPY 시도 9: 고른 궤도 17개, |W|=84, |Stab_GL(W)|=6 good
+CPY 시도 10: 고른 궤도 24개, |W|=114, |Stab_GL(W)|=6 good
+CPY 시도 11: 고른 궤도 22개, |W|=102, |Stab_GL(W)|=6 good
+CPY 시도 12: 고른 궤도 21개, |W|=108, |Stab_GL(W)|=6 good
+CPY 시도 13: 고른 궤도 26개, |W|=138, |Stab_GL(W)|=6 good
+CPY 시도 14: 고른 궤도 25개, |W|=129, |Stab_GL(W)|=6 good
+CPY 시도 15: 고른 궤도 24개, |W|=123, |Stab_GL(W)|=6 good
+CPY 시도 16: 고른 궤도 22개, |W|=111, |Stab_GL(W)|=6 good
+CPY 시도 17: 고른 궤도 20개, |W|=105, |Stab_GL(W)|=6 good
+CPY 시도 18: 고른 궤도 17개, |W|=87, |Stab_GL(W)|=6 good
+CPY 시도 19: 고른 궤도 26개, |W|=126, |Stab_GL(W)|=6 good
+CPY 시도 20: 고른 궤도 24개, |W|=120, |Stab_GL(W)|=6 good
+CPY 시도 21: 고른 궤도 29개, |W|=147, |Stab_GL(W)|=6 good
+CPY 시도 22: 고른 궤도 24개, |W|=120, |Stab_GL(W)|=6 good
+CPY 시도 23: 고른 궤도 22개, |W|=111, |Stab_GL(W)|=6 good
+CPY 시도 24: 고른 궤도 25개, |W|=123, |Stab_GL(W)|=6 good
+CPY 시도 25: 고른 궤도 23개, |W|=114, |Stab_GL(W)|=6 good
+CPY 시도 26: 고른 궤도 23개, |W|=126, |Stab_GL(W)|=6 good
+CPY 시도 27: 고른 궤도 28개, |W|=138, |Stab_GL(W)|=6 good
+CPY 시도 28: 고른 궤도 23개, |W|=120, |Stab_GL(W)|=6 good
+CPY 시도 29: 고른 궤도 20개, |W|=99, |Stab_GL(W)|=6 good
+CPY 시도 30: 고른 궤도 26개, |W|=138, |Stab_GL(W)|=6 good
+CPY 시도 31: 고른 궤도 28개, |W|=147, |Stab_GL(W)|=6 good
+CPY 시도 32: 고른 궤도 22개, |W|=105, |Stab_GL(W)|=6 good
+CPY 시도 33: 고른 궤도 23개, |W|=117, |Stab_GL(W)|=6 good
+CPY 시도 34: 고른 궤도 29개, |W|=153, |Stab_GL(W)|=6 good
+CPY 시도 35: 고른 궤도 32개, |W|=162, |Stab_GL(W)|=6 good
+CPY 시도 36: 고른 궤도 23개, |W|=123, |Stab_GL(W)|=6 good
+CPY 시도 37: 고른 궤도 29개, |W|=156, |Stab_GL(W)|=6 good
+CPY 시도 38: 고른 궤도 28개, |W|=147, |Stab_GL(W)|=6 good
+CPY 시도 39: 고른 궤도 20개, |W|=102, |Stab_GL(W)|=6 good
+CPY 시도 40: 고른 궤도 27개, |W|=141, |Stab_GL(W)|=6 good
+CPY 요약: r=2 t=4 시도 40개 중 good 40개 (144초)
+CPY r=3 t=3 m=9 |K|=168 k=15 궤도 크기=[7, 7, 7, 7, 7, 7, 7, 42, 42, 42, 42, 42, 42, 42, 168] 씨앗=1
+CPY 시도 1: 고른 궤도 9개, |W|=364, |Stab_GL(W)|=168 good
+CPY 요약: r=3 t=3 시도 1개 중 good 1개 (64초)
