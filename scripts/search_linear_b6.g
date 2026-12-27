@@ -1,0 +1,392 @@
+# scripts/search_linear_b6.g (Claude가 쓴 코드이고 저자 검토 전이다)
+# b = 6의 표본 탐색: GL(6,2)의 닫힌 부분군 가운데 D_lin = 1인데 c_lin >= 3인 것(첫 예는 정리 CE의 K_3 = GL(3,2) x C_2)이 더 있는지 본다.
+# 방법 SUB: 목록의 부분군 M(GL(6,2)의 부분군)을 이름으로 고르고, M의 부분군 켤레류 L마다 L의 궤도 분할의 닫힘 cl(L)을
+#   (점 63개의 색칠 가운데 각 궤도를 제자리에 두는 원소들의 군) 만든다. cl(L)은 닫힌 군이고 L의 궤도 분할을 그대로 가진다.
+#   같은 궤도 분할은 한 번만 계산한다. 궤도 수 k <= KMAX인 닫힌 군마다 N/H, D_lin, c_lin을 scripts/check_linear_recount.g의 함수로 센다.
+# 방법 RAND: 부분공간, 두 부분공간의 합집합, 이차형식의 영점집합 등을 무작위로 골라 그 안정자군 둘 이상의 교집합을 만든다(닫힌 군).
+# 이 탐색은 표본이다. 찾은 류의 수는 GL(6,2)의 닫힌 류의 수가 아니다.
+# 쓰는 법(저장소 맨 위 폴더): gap -q -o 6g -c "MODE := \"SUB\"; MNAME := \"T\";" scripts/search_linear_b6.g < /dev/null
+#   MNAME: T(GL(3,2)와 GL(2,2)의 텐서곱, 차수 1008), D2((GL(3,2) x GL(3,2)).2, 부분공간 쌍 안정자군), GL28(GammaL(2,8)), GL64(GammaL(1,64)),
+#   OP(O^+(6,2)), OM(O^-(6,2)), GL34(GammaL(3,4)), SP(Sp(6,2)), GU3(GU(3,2)), W3(GL(2,2) wr S_3), S6(좌표 치환), L24(GL(2,2) x GL(4,2)), L123(GL(2,2) x GL(3,2)),
+#   SPM1, ..., SPM8(Sp(6,2)의 극대부분군 켤레류 대표 8개; Sp(6,2) 전체의 부분군 격자는 계산하지 않고 이 여덟 군의 격자를 쓴다)
+# 바꿀 값: KMAX(기본 18), RTRY, EXLIM(scripts/check_linear_recount.g와 같은 뜻), STRICT(기본 false; true이면 열쇠에 N_G(H)의 위수를 더해 같은 열쇠 건너뜀을 줄인다), KBIG(기본 false; true이면 궤도 수가 KMAX를 넘는 류 가운데 N_G(H) = H인 것(D = 1)에 대해 부류의 합집합을 무작위로 BIGTRY(기본 300)개 뽑아 G 안 안정화군이 H인 것이 있는지 본다: 있으면 c = 2이다(정확). 없으면 "미정"이며 c >= 3이라는 뜻이 아니다. N/H가 자명하지 않은 류(D >= 2)는 2색과 3색에서 N/H의 안정자군이 자명하고 G 안 안정화군이 H인 색칠을 무작위로 BIGTRY개씩 찾는다: 2색에서 찾으면 c = D = 2, 3색에서 찾으면 c <= D + 1(정확)이며 못 찾으면 \"미정\"이다), KONLY(기본 false; true이면 궤도 수가 KMAX 이하인 류의 평가를 건너뛰고 KBIG 평가만 한다)
+# b = 7, 8 확장(2026-12-27): 옵션 RBB(기본 6)로 b를 바꾼다. 예: gap -q -o 7g -c "RBB := 8; MODE := \"SUB\"; MNAME := \"T24\";" scripts/search_linear_b6.g < /dev/null (RBB를 주지 않으면 b = 6이고 동작은 확장 전과 같다).
+#   추가한 MNAME: T24(GL(4,2)와 GL(2,2)의 텐서곱, b = 8, 위수 120960), T222(F_2^2의 세 번 텐서곱의 안정자군 GL(2,2) wr S_3, b = 8, 위수 1296), WR24(GL(2,2) wr S_4, b = 8, 위수 31104), GL216(GammaL(2,16), b = 8), GU4(GU(4,2), b = 8),
+#   S9M(S_9가 F_2^9의 짝수 무게 부분공간에 작용, b = 8), SN, AN(좌표 치환 S_RBB, A_RBB), GAML(GammaL(1,2^RBB)), GOO(GO(0,RBB,2)), GOM1, ..., GOM8(GO(0,RBB,2)의 극대부분군 켤레류 대표; b = 7에서 O(7,2)).
+#   MCONJ(옵션): 정수를 주면 그 시드로 M을 GL(RBB,2)의 무작위 켤레로 바꾼다(GAP 라이브러리가 M의 부분군 격자에서 오류를 낼 때 쓴다. 켤레는 같은 값을 준다). 출력은 notes/search_linear_b78_output.txt에 있다.
+#   CLFROM, CLTO(옵션, 방법 SUB): 부분군 류 번호 범위만 훑는다(기본 1과 류의 수). 번호는 위수가 커지는 순서이고 같은 위수 안의 순서는 실행마다 다를 수 있다. 시간이 오래 걸리는 군(b = 8의 T24 전체는 80분쯤)을 나누어 돌리거나 한도에 걸린 실행의 뒤를 이을 때 쓴다. 나눈 실행마다 같은 궤도 분할을 한 번만 보는 규칙이 따로 적용된다. 번호 범위를 주고 VERBOSE := true로 돌리면 류마다 한 줄이 나온다.
+SizeScreen([1000, 24]);
+SetInfoLevel(InfoWarning, 0);
+SetInfoLevel(InfoPerformance, 0);
+if not IsBound(MODE) then MODE := "SUB"; fi;
+if not IsBound(MNAME) then MNAME := "T"; fi;
+if not IsBound(KMAX) then KMAX := 18; fi;
+if not IsBound(RTRY) then RTRY := 300; fi;
+if not IsBound(EXLIM) then EXLIM := 400000; fi;
+if not IsBound(STRICT) then STRICT := false; fi;
+if not IsBound(KBIG) then KBIG := false; fi;
+if not IsBound(KONLY) then KONLY := false; fi;
+if not IsBound(BIGTRY) then BIGTRY := 300; fi;
+if not IsBound(LIBPATH) then LIBPATH := "scripts/check_linear_recount.g"; fi;
+LIBONLY := true;
+if not IsBound(RBB) then RBB := 6; fi;
+RB := RBB;
+Read(LIBPATH);
+Kr := KroneckerProduct;
+I2 := IdentityMat(2, F);
+I3 := IdentityMat(3, F);
+
+BlockDiag := function(a, b)
+  local n, m, M, i, j;
+  n := Length(a); m := Length(b);
+  M := NullMat(n + m, n + m, F);
+  for i in [1 .. n] do for j in [1 .. n] do M[i][j] := a[i][j]; od; od;
+  for i in [1 .. m] do for j in [1 .. m] do M[n + i][n + j] := b[i][j]; od; od;
+  return M;
+end;
+
+# 행렬 목록 -> 점 63개 위의 순열군
+PermGroupOf := function(mats)
+  return Group(List(mats, m -> Permutation(m, vecs, OnRight)));
+end;
+
+MGroup := function(name)
+  local gens, bas, fr, sw, i, j, mats, idx, mx, I4, a, b, g, sg, bv, sp, bs, v;
+  if name = "T24" then
+    I4 := IdentityMat(4, F);
+    gens := Concatenation(List(GeneratorsOfGroup(GL(4, 2)), g -> Kr(g, I2)), List(GeneratorsOfGroup(GL(2, 2)), g -> Kr(I4, g)));
+    return PermGroupOf(gens);
+  elif name = "T222" then
+    # F_2^2 (x) F_2^2 (x) F_2^2의 텐서 분해의 안정자군 (GL(2,2) wr S_3 꼴: 인자별 GL(2,2)와 인자 자리 바꿈)
+    gens := [];
+    for i in [1 .. 3] do
+      for g in GeneratorsOfGroup(GL(2, 2)) do
+        mats := [I2, I2, I2]; mats[i] := g;
+        Add(gens, Kr(Kr(mats[1], mats[2]), mats[3]));
+      od;
+    od;
+    for sw in [[2, 1, 3], [1, 3, 2]] do
+      mx := NullMat(8, 8, F);
+      for i in [0 .. 7] do
+        idx := [QuoInt(i, 4), QuoInt(i, 2) mod 2, i mod 2];
+        idx := idx{sw};
+        mx[i + 1][4 * idx[1] + 2 * idx[2] + idx[3] + 1] := One(F);
+      od;
+      Add(gens, mx);
+    od;
+    return PermGroupOf(gens);
+  elif name = "WR24" then
+    # GL(2,2) wr S_4: 2차원 부분공간 넷의 직합 분해의 안정자군
+    gens := [];
+    for i in [1 .. 4] do
+      for g in GeneratorsOfGroup(GL(2, 2)) do
+        mx := IdentityMat(8, F);
+        for a in [1 .. 2] do for b in [1 .. 2] do mx[2 * (i - 1) + a][2 * (i - 1) + b] := g[a][b]; od; od;
+        Add(gens, mx);
+      od;
+    od;
+    for sg in GeneratorsOfGroup(SymmetricGroup(4)) do
+      mx := NullMat(8, 8, F);
+      for i in [1 .. 4] do for a in [1 .. 2] do mx[2 * (i - 1) + a][2 * (i ^ sg - 1) + a] := One(F); od; od;
+      Add(gens, mx);
+    od;
+    return PermGroupOf(gens);
+  elif name = "GL216" then
+    bas := Basis(GF(16));
+    fr := List(bas, x -> Coefficients(bas, x ^ 2));
+    gens := Concatenation(List(GeneratorsOfGroup(GL(2, 16)), g -> BlownUpMat(bas, g)), [BlockDiag(fr, fr)]);
+    return PermGroupOf(gens);
+  elif name = "GU4" then
+    bas := Basis(GF(4));
+    gens := List(GeneratorsOfGroup(GU(4, 2)), g -> BlownUpMat(bas, g));
+    return PermGroupOf(gens);
+  elif name = "S9M" then
+    # S_9가 F_2^9의 짝수 무게 부분공간(8차원)에 작용
+    bv := List([1 .. 8], i -> (IdentityMat(9, F)[i] + IdentityMat(9, F)[9]));
+    sp := Subspace(F ^ 9, bv);
+    bs := Basis(sp, bv);
+    gens := List(GeneratorsOfGroup(SymmetricGroup(9)), sg -> List(bv, v -> Coefficients(bs, v * PermutationMat(sg, 9, F))));
+    return PermGroupOf(gens);
+  elif name = "SN" then
+    return PermGroupOf(List(GeneratorsOfGroup(SymmetricGroup(RB)), s -> PermutationMat(s, RB, F)));
+  elif name = "AN" then
+    return PermGroupOf(List(GeneratorsOfGroup(AlternatingGroup(RB)), s -> PermutationMat(s, RB, F)));
+  elif name = "GAML" then
+    bas := Basis(GF(2 ^ RB));
+    fr := List(bas, x -> Coefficients(bas, x ^ 2));
+    gens := [BlownUpMat(bas, [[Z(2 ^ RB)]]), fr];
+    return PermGroupOf(gens);
+  elif name = "GOO" then
+    return PermGroupOf(GeneratorsOfGroup(GO(0, RB, 2)));
+  elif name = "T" then
+    gens := Concatenation(List(GeneratorsOfGroup(GL(3, 2)), g -> Kr(g, I2)), List(GeneratorsOfGroup(GL(2, 2)), g -> Kr(I3, g)));
+    return PermGroupOf(gens);
+  elif name = "D2" then
+    sw := NullMat(6, 6, F);
+    for i in [1 .. 3] do sw[i][i + 3] := One(F); sw[i + 3][i] := One(F); od;
+    gens := Concatenation(List(GeneratorsOfGroup(GL(3, 2)), g -> BlockDiag(g, I3)), List(GeneratorsOfGroup(GL(3, 2)), g -> BlockDiag(I3, g)), [sw]);
+    return PermGroupOf(gens);
+  elif name = "GL28" then
+    bas := Basis(GF(8));
+    fr := List(bas, x -> Coefficients(bas, x ^ 2));
+    gens := Concatenation(List(GeneratorsOfGroup(GL(2, 8)), g -> BlownUpMat(bas, g)), [BlockDiag(fr, fr)]);
+    return PermGroupOf(gens);
+  elif name = "GL64" then
+    bas := Basis(GF(64));
+    fr := List(bas, x -> Coefficients(bas, x ^ 2));
+    gens := [BlownUpMat(bas, [[Z(64)]]), fr];
+    return PermGroupOf(gens);
+  elif name = "GL34" then
+    bas := Basis(GF(4));
+    fr := List(bas, x -> Coefficients(bas, x ^ 2));
+    gens := Concatenation(List(GeneratorsOfGroup(GL(3, 4)), g -> BlownUpMat(bas, g)), [BlockDiag(BlockDiag(fr, fr), fr)]);
+    return PermGroupOf(gens);
+  elif name = "GU3" then
+    bas := Basis(GF(4));
+    gens := List(GeneratorsOfGroup(GU(3, 2)), g -> BlownUpMat(bas, g));
+    return PermGroupOf(gens);
+  elif name = "W3" then
+    # GL(2,2) wr S_3: 2차원 부분공간 셋의 직합 분해의 안정자군(순서 있는 분해를 자리 바꿈까지)
+    mats := List(GeneratorsOfGroup(GL(2, 2)), g -> BlockDiag(BlockDiag(g, I2), I2));
+    Append(mats, List(GeneratorsOfGroup(GL(2, 2)), g -> BlockDiag(BlockDiag(I2, g), I2)));
+    Append(mats, List(GeneratorsOfGroup(GL(2, 2)), g -> BlockDiag(BlockDiag(I2, I2), g)));
+    sw := NullMat(6, 6, F);
+    for i in [1 .. 2] do sw[i][i + 2] := One(F); sw[i + 2][i] := One(F); sw[i + 4][i + 4] := One(F); od;
+    Add(mats, sw);
+    sw := NullMat(6, 6, F);
+    for i in [1 .. 2] do sw[i][i + 2] := One(F); sw[i + 2][i + 4] := One(F); sw[i + 4][i] := One(F); od;
+    Add(mats, sw);
+    return PermGroupOf(mats);
+  elif name = "S6" then
+    return PermGroupOf([PermutationMat((1, 2), 6, F), PermutationMat((1, 2, 3, 4, 5, 6), 6, F)]);
+  elif name = "L24" then
+    gens := Concatenation(List(GeneratorsOfGroup(GL(2, 2)), g -> BlockDiag(g, IdentityMat(4, F))), List(GeneratorsOfGroup(GL(4, 2)), g -> BlockDiag(I2, g)));
+    return PermGroupOf(gens);
+  elif name = "L123" then
+    gens := Concatenation(List(GeneratorsOfGroup(GL(2, 2)), g -> BlockDiag([[One(F)]], BlockDiag(g, I3))), List(GeneratorsOfGroup(GL(3, 2)), g -> BlockDiag([[One(F)]], BlockDiag(I2, g))));
+    return PermGroupOf(gens);
+  elif name = "OP" then
+    return PermGroupOf(GeneratorsOfGroup(GO(1, 6, 2)));
+  elif name = "OM" then
+    return PermGroupOf(GeneratorsOfGroup(GO(-1, 6, 2)));
+  elif name = "SP" then
+    return PermGroupOf(GeneratorsOfGroup(Sp(6, 2)));
+  elif Length(name) = 4 and name{[1 .. 3]} = "GOM" then
+    idx := Int(name{[4]});
+    mx := MaximalSubgroupClassReps(PermGroupOf(GeneratorsOfGroup(GO(0, RB, 2))));
+    if idx = fail or idx < 1 or idx > Length(mx) then return fail; fi;
+    return mx[idx];
+  elif Length(name) = 4 and name{[1 .. 3]} = "SPM" then
+    # Sp(6,2)의 극대부분군 켤레류 대표(번호 1..8; 번호 순서는 GAP의 MaximalSubgroupClassReps가 준다). Sp(6,2)의 진부분군은 모두 이 중 하나 안에 든다.
+    idx := Int(name{[4]});
+    mx := MaximalSubgroupClassReps(PermGroupOf(GeneratorsOfGroup(Sp(6, 2))));
+    if idx = fail or idx < 1 or idx > Length(mx) then return fail; fi;
+    return mx[idx];
+  fi;
+  return fail;
+end;
+
+# 닫힌 군 C(부류 parts)의 평가: N, N/H, D, c
+EvalClosed := function(C, parts)
+  local k, N, A, D, c, szs, t0;
+  t0 := Runtime();
+  k := Length(parts);
+  szs := SortedList(List(parts, Length));
+  N := Stabilizer(G, parts, OnSetsDisjointSets);
+  A := Action(N, parts, OnSets);
+  if Size(N) <> Size(A) * Size(C) then return fail; fi;
+  D := DistNum(A, k);
+  if D = fail then c := fail; else c := ClinNum(C, parts, A, D); fi;
+  return rec(order := Size(C), k := k, sizes := szs, nh := Size(A), D := D, c := c, ms := Runtime() - t0);
+end;
+
+seenParts := [];
+keySet := [];
+bigKeys := [];
+nbig := 0; nbigsame := 0; nbigD2 := 0; nbigD1 := 0; nbigfound := 0; nbigmiss := 0; nbigD2c2 := 0; nbigD2c3 := 0; nbigD2miss := 0;
+# 궤도 수가 KMAX를 넘는 류의 평가(무작위 탐색만; 찾으면 정확하고 못 찾으면 "미정"이다):
+#   N/H가 자명(D = 1): 부류의 합집합(2-색칠) 중 G 안 안정화군이 H인 것을 BIGTRY개까지 뽑아 찾는다. 찾으면 c = 2이다.
+#   N/H가 자명하지 않음(D >= 2): N/H에서 안정자군이 자명하고 G 안 안정화군이 H인 d-색칠을 d = 2, 3에서 BIGTRY개까지 뽑아 찾는다.
+#     d = 2에서 찾으면 c = D = 2이고, d = 3에서 찾으면 D <= c <= 3이므로 c <= D + 1이다(D >= 2이므로). 못 찾으면 "미정"이다(c가 크다는 뜻이 아니다).
+BigOne := function(parts, tag)
+  local k, C, N, A, key, hs, t, d, col, found, szs, dfound;
+  k := Length(parts);
+  C := FixAll(parts);
+  N := Stabilizer(G, parts, OnSetsDisjointSets);
+  szs := SortedList(List(parts, Length));
+  key := [Size(C), Size(N), SortedList(List(parts, o -> [Length(o), Size(Stabilizer(G, o, OnSets))]))];
+  if key in bigKeys then nbigsame := nbigsame + 1; return; fi;
+  AddSet(bigKeys, key);
+  nbig := nbig + 1;
+  hs := Size(C);
+  if Size(N) = hs then
+    nbigD1 := nbigD1 + 1;
+    found := false;
+    for t in [1 .. BIGTRY] do
+      col := List([1 .. k], i -> Random([1, 2]));
+      if Size(GStabCol(parts, col, 2, hs)) = hs then found := true; break; fi;
+    od;
+    if found then nbigfound := nbigfound + 1;
+    else
+      nbigmiss := nbigmiss + 1;
+      Print("B6 BIG ", MODE, " ", tag, " |H|=", hs, " k=", k, " 궤도크기=", szs, " |N/H|=1 D=1 합집합 ", BIGTRY, "개에서 c=2인 것을 못 찾음 미정\n");
+    fi;
+    return;
+  fi;
+  nbigD2 := nbigD2 + 1;
+  A := Action(N, parts, OnSets);
+  if Size(N) <> Size(A) * hs then Print("B6 오류: 핵 불일치(큰 k) ", tag, "\n"); return; fi;
+  dfound := fail;
+  for d in [2, 3] do
+    if dfound = fail then
+      for t in [1 .. BIGTRY] do
+        col := List([1 .. k], i -> Random([1 .. d]));
+        if Size(StabCol(A, col, d)) = 1 and Size(GStabCol(parts, col, d, hs)) = hs then dfound := d; break; fi;
+      od;
+    fi;
+  od;
+  if dfound = 2 then nbigD2c2 := nbigD2c2 + 1;
+  elif dfound = 3 then nbigD2c3 := nbigD2c3 + 1;
+  else
+    nbigD2miss := nbigD2miss + 1;
+    Print("B6 BIG ", MODE, " ", tag, " |H|=", hs, " k=", k, " 궤도크기=", szs, " |N/H|=", Size(A), " D>=2 2색과 3색 ", BIGTRY, "개씩에서 정확한 안정화군 H인 것을 못 찾음 미정\n");
+  fi;
+end;
+nclass := 0; nclosed := 0; nskip := 0; nnew := 0; nflag := 0; nsamekey := 0;
+dist := rec();
+cd := rec();
+if not IsBound(VERBOSE) then VERBOSE := false; fi;
+# L의 궤도 분할이 처음이면 닫힘 C = cl(L)을 만들고, 열쇠가 새로우면 평가한다
+ProcessOne := function(L, tag, isclosed)
+  local parts, C, ev, key, ks, p, found, flag, s, dc;
+  parts := SortedList(List(Orbits(L, [1 .. npts]), Set));
+  if parts in seenParts then return; fi;
+  AddSet(seenParts, parts);
+  nclosed := nclosed + 1;
+  if Length(parts) = 1 then return; fi;
+  if Length(parts) > KMAX then nskip := nskip + 1; if KBIG then BigOne(parts, tag); fi; return; fi;
+  if KONLY then return; fi;
+  if isclosed then C := L; else C := FixAll(parts); fi;
+  # 열쇠: C의 위수와, 부류마다 (크기, 그 부류의 G 안 안정자군의 위수)의 정렬 목록. 열쇠가 같은 닫힌 군은 같은 류로 센다(켤레 시험은 너무 느리다).
+  key := [Size(C), SortedList(List(parts, o -> [Length(o), Size(Stabilizer(G, o, OnSets))]))];
+  # STRICT := true이면 열쇠에 N_G(H)의 위수(궤도 분할의 안정자군의 위수)를 더한다(같은 열쇠 건너뜀의 위험을 줄인다; 더 느리다)
+  if STRICT then Add(key, Size(Stabilizer(G, parts, OnSetsDisjointSets))); fi;
+  if key in keySet then nsamekey := nsamekey + 1; return; fi;
+  AddSet(keySet, key);
+  ev := EvalClosed(C, parts);
+  if ev = fail then Print("B6 오류: 핵 불일치 ", tag, "\n"); return; fi;
+  nnew := nnew + 1;
+  flag := "";
+  if ev.D = fail or ev.c = fail then flag := " 미정";
+  elif ev.D = 1 and ev.c >= 3 then flag := " 주의:D=1,c>=3";
+  elif ev.c > ev.D + 1 then flag := " 주의:c>=D+2";
+  fi;
+  s := Concatenation(String(ev.D), ",", String(ev.c));
+  if not IsBound(dist.(s)) then dist.(s) := 0; fi;
+  dist.(s) := dist.(s) + 1;
+  if ev.D <> fail and ev.c <> fail then
+    dc := String(ev.c - ev.D);
+    if not IsBound(cd.(dc)) then cd.(dc) := 0; fi;
+    cd.(dc) := cd.(dc) + 1;
+  fi;
+  if flag <> "" then nflag := nflag + 1; fi;
+  if flag <> "" or VERBOSE then
+    Print("B6 ", MODE, " ", tag, " |H|=", ev.order, " k=", ev.k, " 궤도크기=", ev.sizes, " |N/H|=", ev.nh, " D=", ev.D, " c=", ev.c, flag, " ", ev.ms, " ms\n");
+  fi;
+end;
+
+if MODE = "SUB" then
+  M := MGroup(MNAME);
+  if IsBound(MCONJ) then Reset(GlobalMersenneTwister, MCONJ); M := M ^ Random(G); fi;
+  Print("B6 SUB ", MNAME, ": |M|=", Size(M), " 궤도=", SortedList(List(Orbits(M, [1 .. npts]), Length)), "\n");
+  t0 := Runtime();
+  cls := ConjugacyClassesSubgroups(M);
+  Print("B6 SUB ", MNAME, ": 부분군 류 ", Length(cls), "개 (", Runtime() - t0, " ms)\n");
+  if not IsBound(CLFROM) then CLFROM := 1; fi;
+  if not IsBound(CLTO) then CLTO := Length(cls); fi;
+  for i in [CLFROM .. Minimum(CLTO, Length(cls))] do
+    nclass := nclass + 1;
+    ProcessOne(Representative(cls[i]), Concatenation(MNAME, "#", String(i)), false);
+  od;
+  if KBIG then Print("B6 BIG 끝 ", MNAME, ": k > KMAX인 서로 다른 열쇠 ", nbig, "개(열쇠가 같아 건너뜀 ", nbigsame, "개): N/H 자명(D=1) ", nbigD1, "개 중 c=2를 찾음 ", nbigfound, "개, 못 찾음(미정) ", nbigmiss, "개; N/H 비자명(D>=2) ", nbigD2, "개 중 2색에서 찾음(c=D=2) ", nbigD2c2, "개, 3색에서 찾음(c<=3, c<=D+1) ", nbigD2c3, "개, 못 찾음(미정) ", nbigD2miss, "개\n"); fi;
+  Print("B6 SUB 끝 ", MNAME, ": 부분군 류 ", nclass, "개, 서로 다른 궤도 분할 ", nclosed, "개, k > KMAX로 건너뜀 ", nskip, "개, 평가한 류 ", nnew, "개(열쇠가 같아 건너뜀 ", nsamekey, "개), 주의 ", nflag, "개; (D,c) 분포 ", dist, "; c-D 분포 ", cd, "\n");
+fi;
+
+# ---- 방법 RAND ----
+# 점 집합 라이브러리: 좌표 고정 위치의 부분공간, 부분공간 두 개의 합집합, 이차 영점집합, 세그레 다양체, 싱어 군 부분군의 잉여류 합
+PtsOfSpan := function(vs)
+  local V;
+  V := Subspace(F ^ 6, vs);
+  return SortedList(List(Filtered(Elements(V), x -> not IsZero(x)), x -> Position(vecs, x)));
+end;
+
+QuadSet := function(f)   # f: 함수 x -> GF(2) 값
+  return SortedList(Filtered([1 .. npts], i -> IsZero(f(vecs[i]))));
+end;
+
+BuildLibrary := function()
+  local lib, E, a, b, t, A, B, bas, z, ord, d, h, cos, j, S, seg, x, y, e, v, i, k;
+  lib := [];
+  E := IdentityMat(6, F);
+  for a in [1 .. 5] do Add(lib, rec(name := Concatenation("부분공간", String(a)), set := PtsOfSpan(E{[1 .. a]}))); od;
+  for a in [1 .. 5] do for b in [a .. 5] do for t in [0 .. a] do
+    if a - t + b <= 6 and b >= t and not (t = a and a = b) then
+      A := E{[1 .. a]};
+      B := E{[a - t + 1 .. a - t + b]};
+      Add(lib, rec(name := Concatenation("합집합(", String(a), ",", String(b), ",", String(t), ")"), set := Union(PtsOfSpan(A), PtsOfSpan(B))));
+    fi;
+  od; od; od;
+  Add(lib, rec(name := "이차+", set := QuadSet(x -> x[1] * x[2] + x[3] * x[4] + x[5] * x[6])));
+  Add(lib, rec(name := "이차-", set := QuadSet(x -> x[1] * x[2] + x[3] * x[4] + x[5] ^ 2 + x[5] * x[6] + x[6] ^ 2)));
+  Add(lib, rec(name := "이차원뿔", set := QuadSet(x -> x[1] * x[2] + x[3] * x[4] + x[5] ^ 2)));
+  Add(lib, rec(name := "이차원뿔2", set := QuadSet(x -> x[1] * x[2] + x[3] ^ 2 + x[4] ^ 2)));
+  seg := [];
+  for x in [[1, 0], [0, 1], [1, 1]] do
+    for y in [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]] do
+      v := Concatenation(x[1] * y, x[2] * y) * One(F);
+      Add(seg, Position(vecs, v));
+    od;
+  od;
+  Add(lib, rec(name := "세그레", set := SortedList(seg)));
+  bas := Basis(GF(64));
+  z := Z(64);
+  for d in [3, 7, 9, 21] do
+    h := z ^ (63 / d);
+    for k in [1, 2] do
+      S := [];
+      for j in [0 .. k - 1] do
+        cos := List([0 .. d - 1], i -> z ^ j * h ^ i);
+        Append(S, List(cos, c -> Position(vecs, Coefficients(bas, c))));
+      od;
+      if Length(S) < 63 then Add(lib, rec(name := Concatenation("싱어", String(d), "x", String(k)), set := SortedList(S))); fi;
+    od;
+  od;
+  return lib;
+end;
+
+if MODE = "RAND" then
+  if not IsBound(SEED) then SEED := 1; fi;
+  if not IsBound(TBUDGET) then TBUDGET := 900; fi;
+  Reset(GlobalMersenneTwister, SEED);
+  lib := BuildLibrary();
+  Print("B6 RAND 라이브러리 ", Length(lib), "개: ", List(lib, r -> Concatenation(r.name, ":", String(Length(r.set)))), "\n");
+  t0 := Runtime();
+  iter := 0;
+  while Runtime() - t0 < TBUDGET * 1000 do
+    iter := iter + 1;
+    dep := Random([2, 2, 3]);
+    H := G;
+    tag := "";
+    for i in [1 .. dep] do
+      r := Random(lib);
+      g := Random(G);
+      if Size(H) > 1 then H := Stabilizer(H, OnSets(r.set, g), OnSets); fi;
+      tag := Concatenation(tag, r.name, "/");
+    od;
+    nclass := nclass + 1;
+    if Size(H) > 1 then ProcessOne(H, Concatenation("R", String(iter), ":", tag), true); fi;
+    if iter mod 500 = 0 then Print("B6 RAND 진행: 시도 ", iter, "번, 류 ", nnew, "개(열쇠가 같아 건너뜀 ", nsamekey, "개), 주의 ", nflag, "개, ", QuoInt(Runtime() - t0, 1000), "초\n"); fi;
+  od;
+  if KBIG then Print("B6 BIG 끝 RAND: k > KMAX인 서로 다른 열쇠 ", nbig, "개(열쇠가 같아 건너뜀 ", nbigsame, "개): N/H 자명(D=1) ", nbigD1, "개 중 c=2를 찾음 ", nbigfound, "개, 못 찾음(미정) ", nbigmiss, "개; N/H 비자명(D>=2) ", nbigD2, "개 중 2색에서 찾음(c=D=2) ", nbigD2c2, "개, 3색에서 찾음(c<=3, c<=D+1) ", nbigD2c3, "개, 못 찾음(미정) ", nbigD2miss, "개\n"); fi;
+  Print("B6 RAND 끝: 시도 ", iter, "번, 서로 다른 궤도 분할 ", nclosed, "개, k > KMAX로 건너뜀 ", nskip, "개, 평가한 류 ", nnew, "개(열쇠가 같아 건너뜀 ", nsamekey, "개), 주의 ", nflag, "개; (D,c) 분포 ", dist, "; c-D 분포 ", cd, "\n");
+fi;
