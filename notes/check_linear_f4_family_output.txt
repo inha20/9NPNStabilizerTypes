@@ -1,0 +1,34 @@
+# scripts/check_linear_f4_family.g의 출력 (GAP 4.12.1, 2026-12-28). 노트 3절 (23)의 (11): H = GammaL(r, q) (x) GL(2,2) <= GL(4 r e, 2)를 직접 구성해 명제 GQ(q = 4)의 증명이 쓰는 사실을 보고 q = 8의 값을 본 점검이다(코드는 Claude가 썼고 저자 검토 전이다).
+# 줄 "FAM ...": |H|, H의 궤도(크기와 Seg, dep, Gen과의 일치), G = GL(b,2) 안에서 Stab_G(Seg)의 위수와 H를 품는지, 닫힘(Stab_G(Seg) 안에서 dep을 제자리에 두는 원소 전체)의 위수,
+#   그리고 DOSTABDEP이 true인 실행에서는 dep과 Gen의 G 안 집합 안정자군의 위수와 |H|의 비이다. 비가 1보다 크면 그 집합의 2색칠은 안정화군이 H가 아니다.
+# q = 8, r = 2: dep의 안정자군 계산(DOSTABDEP := true)을 같은 코드로 돌렸으나 한도(1500초)에서 끝나지 않았다. 그래서 DOSTABDEP := false로 닫힘까지만 보았고 dep의 안정자군은 notes/check_linear_dep_aut_output.txt(nauty)로 정했다.
+#   Gen의 안정자군은 q = 8에서 계산하지 않았다.
+# 명령(저장소 맨 위 폴더; 실행마다 1초에서 20초): gap -q -o 3g -c 'FE := 2; FR := 2;' scripts/check_linear_f4_family.g < /dev/null (그리고 'FE := 2; FR := 3;', 'FE := 3; FR := 2; DOSTABDEP := false;')
+### FE := 2; FR := 2;
+FAM q=4 r=2 b=8 점 255개, |H| = 2160 (|GL(r,q)| * e * 6 = 2160: true)
+FAM H의 궤도 크기 [ 30, 45, 180 ], 예상 [ 30, 45, 180 ]
+FAM Seg 45개 = 한 궤도: true, dep 30개 = 한 궤도: true
+FAM 나머지(Gen) 180개 = 한 궤도: true
+FAM |G| = |GL(8,2)|, 점 255개
+FAM Seg의 G 안 안정자군 위수 120960 = |GL(4,2)| * 6: true, H 안에 듦: true (40 ms)
+FAM 닫힘(Seg와 dep을 모두 제자리에 두는 원소) 위수 2160, |H| = 2160, 닫혔는가: true (3 ms)
+FAM dep의 G 안 안정자군 위수 812851200, |H|의 376320배, H 안에 듦: true (32 ms)
+FAM Gen의 G 안 안정자군 위수 43200, |H|의 20배, H 안에 듦: true (15 ms)
+### FE := 2; FR := 3;
+FAM q=4 r=3 b=12 점 4095개, |H| = 2177280 (|GL(r,q)| * e * 6 = 2177280: true)
+FAM H의 궤도 크기 [ 126, 189, 3780 ], 예상 [ 126, 189, 3780 ]
+FAM Seg 189개 = 한 궤도: true, dep 126개 = 한 궤도: true
+FAM 나머지(Gen) 3780개 = 한 궤도: true
+FAM |G| = |GL(12,2)|, 점 4095개
+FAM Seg의 G 안 안정자군 위수 120952258560 = |GL(6,2)| * 6: true, H 안에 듦: true (2369 ms)
+FAM 닫힘(Seg와 dep을 모두 제자리에 두는 원소) 위수 2177280, |H| = 2177280, 닫혔는가: true (38 ms)
+FAM dep의 G 안 안정자군 위수 812747158375838515200, |H|의 373285548195840배, H 안에 듦: true (355 ms)
+FAM Gen의 G 안 안정자군 위수 21772800, |H|의 10배, H 안에 듦: true (14653 ms)
+### FE := 3; FR := 2; DOSTABDEP := false;
+FAM q=8 r=2 b=12 점 4095개, |H| = 63504 (|GL(r,q)| * e * 6 = 63504: true)
+FAM H의 궤도 크기 [ 189, 378, 3528 ], 예상 [ 189, 378, 3528 ]
+FAM Seg 189개 = 한 궤도: true, dep 378개 = 한 궤도: true
+FAM 나머지(Gen) 3528개 = 한 궤도: true
+FAM |G| = |GL(12,2)|, 점 4095개
+FAM Seg의 G 안 안정자군 위수 120952258560 = |GL(6,2)| * 6: true, H 안에 듦: true (2584 ms)
+FAM 닫힘(Seg와 dep을 모두 제자리에 두는 원소) 위수 63504, |H| = 63504, 닫혔는가: true (171 ms)
