@@ -1,0 +1,135 @@
+# scripts/sample_closed_gl5.g 의 출력 (GAP 4.12.1, 2026-12-27). GL(5,2)의 닫힌 부분군 켤레류를 무작위로 모은 두 번의 실행이다. 노트 3절 (23)의 점검 (2)이다.
+# 실행 1: SEED := 11; TBUDGET := 900;  시도 140,983번에서 닫힌 류 210개와 G 자신을 얻었다. 이 210개가 notes/linear_closed_classes_b5.g이다.
+#   류의 수는 시도 30,006번에서 209개, 50,006번에서 210개에 처음 이르렀고(2,000번마다 찍은 줄 기준) 그 뒤 새 류가 없었다.
+# 실행 2: SEED := 29; TBUDGET := 600; MEETFRAC := 5; INITFILE := (실행 1의 목록)  실행 1의 목록에서 시작해 닫힌 군 둘의 교집합 A 교 B^g(g는 무작위)를 시도 열 번 가운데 다섯 번의 원천으로 더했다. 시도 100,270번에서 새 류가 0개였다.
+# 줄 "표본 N개 시도, 닫힌 류 M개(경로별 새로 찾은 수 rec(...))": 2,000번마다 찍은 진행이다. 경로 sub, subsp, quad, ref, subset, meet는 스크립트 머리말에 있다.
+# 두 실행은 이 스크립트와 같은 코드(기본 OUTFILE만 다르다)로 돌렸다. 표본은 완전성을 주지 않는다. 목록의 완전성은 scripts/verify_closed_list.g가 따로 확인한다(notes/verify_closed_list_output.txt).
+
+### 실행 1
+표본 2003개 시도, 닫힌 류 166개(경로별 새로 찾은 수 rec(quad := 3, ref := 89, sub := 29, subset := 15, subsp := 30)), 9초
+표본 4003개 시도, 닫힌 류 188개(경로별 새로 찾은 수 rec(quad := 3, ref := 105, sub := 32, subset := 15, subsp := 33)), 21초
+표본 6003개 시도, 닫힌 류 199개(경로별 새로 찾은 수 rec(quad := 3, ref := 114, sub := 32, subset := 15, subsp := 35)), 37초
+표본 8003개 시도, 닫힌 류 204개(경로별 새로 찾은 수 rec(quad := 4, ref := 118, sub := 32, subset := 15, subsp := 35)), 51초
+표본 10003개 시도, 닫힌 류 205개(경로별 새로 찾은 수 rec(quad := 4, ref := 118, sub := 33, subset := 15, subsp := 35)), 67초
+표본 12003개 시도, 닫힌 류 205개(경로별 새로 찾은 수 rec(quad := 4, ref := 118, sub := 33, subset := 15, subsp := 35)), 78초
+표본 14004개 시도, 닫힌 류 205개(경로별 새로 찾은 수 rec(quad := 4, ref := 118, sub := 33, subset := 15, subsp := 35)), 89초
+표본 16004개 시도, 닫힌 류 205개(경로별 새로 찾은 수 rec(quad := 4, ref := 118, sub := 33, subset := 15, subsp := 35)), 102초
+표본 18004개 시도, 닫힌 류 205개(경로별 새로 찾은 수 rec(quad := 4, ref := 118, sub := 33, subset := 15, subsp := 35)), 116초
+표본 20004개 시도, 닫힌 류 207개(경로별 새로 찾은 수 rec(quad := 4, ref := 120, sub := 33, subset := 15, subsp := 35)), 130초
+표본 22004개 시도, 닫힌 류 207개(경로별 새로 찾은 수 rec(quad := 4, ref := 120, sub := 33, subset := 15, subsp := 35)), 143초
+표본 24005개 시도, 닫힌 류 207개(경로별 새로 찾은 수 rec(quad := 4, ref := 120, sub := 33, subset := 15, subsp := 35)), 157초
+표본 26005개 시도, 닫힌 류 208개(경로별 새로 찾은 수 rec(quad := 5, ref := 120, sub := 33, subset := 15, subsp := 35)), 170초
+표본 28006개 시도, 닫힌 류 208개(경로별 새로 찾은 수 rec(quad := 5, ref := 120, sub := 33, subset := 15, subsp := 35)), 187초
+표본 30006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 202초
+표본 32006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 215초
+표본 34006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 231초
+표본 36006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 245초
+표본 38006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 256초
+표본 40006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 271초
+표본 42006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 284초
+표본 44006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 296초
+표본 46006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 307초
+표본 48006개 시도, 닫힌 류 209개(경로별 새로 찾은 수 rec(quad := 5, ref := 121, sub := 33, subset := 15, subsp := 35)), 318초
+표본 50006개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 329초
+표본 52006개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 341초
+표본 54006개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 355초
+표본 56007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 367초
+표본 58008개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 379초
+표본 60008개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 391초
+표본 62008개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 404초
+표본 64009개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 418초
+표본 66009개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 431초
+표본 68009개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 440초
+표본 70009개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 451초
+표본 72009개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 463초
+표본 74009개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 477초
+표본 76010개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 489초
+표본 78012개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 500초
+표본 80013개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 511초
+표본 82013개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 522초
+표본 84013개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 536초
+표본 86013개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 551초
+표본 88013개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 568초
+표본 90014개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 580초
+표본 92014개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 592초
+표본 94015개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 607초
+표본 96015개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 621초
+표본 98015개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 637초
+표본 100017개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 651초
+표본 102017개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 667초
+표본 104017개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 680초
+표본 106017개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 693초
+표본 108018개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 706초
+표본 110019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 716초
+표본 112019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 728초
+표본 114019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 739초
+표본 116019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 752초
+표본 118019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 768초
+표본 120019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 779초
+표본 122019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 792초
+표본 124019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 804초
+표본 126019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 816초
+표본 128019개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 826초
+표본 130021개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 839초
+표본 132022개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 849초
+표본 134022개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 860초
+표본 136022개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 871초
+표본 138022개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 882초
+표본 140022개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)), 893초
+표본 끝: 시도 140983개, 닫힌 류 210개 + G 자신, 900초; 경로별 rec(quad := 5, ref := 122, sub := 33, subset := 15, subsp := 35)
+SAVED(목록 파일)
+
+### 실행 2
+초기 목록 210개 읽음
+표본 2001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 11초
+표본 4001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 22초
+표본 6001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 36초
+표본 8001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 50초
+표본 10001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 64초
+표본 12001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 75초
+표본 14001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 86초
+표본 16001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 96초
+표본 18001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 108초
+표본 20001개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 119초
+표본 22002개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 131초
+표본 24002개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 146초
+표본 26002개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 158초
+표본 28003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 172초
+표본 30003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 185초
+표본 32003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 198초
+표본 34003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 211초
+표본 36003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 226초
+표본 38003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 241초
+표본 40003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 255초
+표본 42003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 268초
+표본 44003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 277초
+표본 46003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 288초
+표본 48003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 300초
+표본 50003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 309초
+표본 52003개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 318초
+표본 54004개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 328초
+표본 56004개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 337초
+표본 58005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 348초
+표본 60005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 358초
+표본 62005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 369초
+표본 64005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 387초
+표본 66005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 401초
+표본 68005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 416초
+표본 70005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 429초
+표본 72005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 440초
+표본 74005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 450초
+표본 76005개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 459초
+표본 78006개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 471초
+표본 80006개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 484초
+표본 82007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 496초
+표본 84007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 509초
+표본 86007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 521초
+표본 88007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 531초
+표본 90007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 542초
+표본 92007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 553초
+표본 94007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 567초
+표본 96007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 578초
+표본 98007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 588초
+표본 100007개 시도, 닫힌 류 210개(경로별 새로 찾은 수 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)), 599초
+표본 끝: 시도 100270개, 닫힌 류 210개 + G 자신, 600초; 경로별 rec(meet := 0, quad := 0, ref := 0, sub := 0, subset := 0, subsp := 0)
+SAVED(목록 파일)
