@@ -1,0 +1,1039 @@
+=== scripts/check_linear_gstab_nauty.py selftest ===
+SELFTEST b=6 |Aut|=20158709760 |GL(6,2)|=20158709760 상대 오차 0.0e+00 일치
+SELFTEST b=8 |Aut|=5.3480637692117e+18 |GL(8,2)|=5348063769211699200 상대 오차 1.9e-16 일치
+SELFTEST b=10 |Aut|=3.66440137299948e+29 |GL(10,2)|=366440137299948128422802227200 상대 오차 1.9e-16 일치
+=== scripts/check_linear_gstab_nauty.py verify (m, w) = (3, 2) ===
+VERIFY b=6: 증명서 색칠 9개 가운데 |Stab| = |H| 9개, 더 큰 것 0개, 작은 것 0개
+VERIFY 어긋난 류: []
+=== scripts/check_linear_gstab_nauty.py exact (m, w) = (3, 2) --ids 1,2,3,6,7,11,12,14,15 --maxd 4 ===
+EX 류 1 |Y|=168 k=2 |H|=1008 궤도크기=[21, 42]
+EX   궤도마다 다른 색: |Stab|=1008 (|H|=1008) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 2 |Y|=24 k=4 |H|=144 궤도크기=[3, 18, 18, 24]
+EX   궤도마다 다른 색: |Stab|=144 (|H|=144) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 3 |Y|=24 k=4 |H|=144 궤도크기=[6, 9, 12, 36]
+EX   궤도마다 다른 색: |Stab|=144 (|H|=144) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 6 |Y|=8 k=6 |H|=48 궤도크기=[3, 6, 6, 12, 12, 24]
+EX   궤도마다 다른 색: |Stab|=48 (|H|=48) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 7 |Y|=6 k=6 |H|=36 궤도크기=[3, 6, 9, 9, 18, 18]
+EX   궤도마다 다른 색: |Stab|=36 (|H|=36) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 11 |Y|=4 k=8 |H|=24 궤도크기=[3, 6, 6, 6, 6, 6, 6, 24]
+EX   궤도마다 다른 색: |Stab|=24 (|H|=24) 닫힘
+EX   2색 전수: 시험 127개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 12 |Y|=4 k=8 |H|=24 궤도크기=[3, 3, 3, 6, 12, 12, 12, 12]
+EX   궤도마다 다른 색: |Stab|=24 (|H|=24) 닫힘
+EX   2색 전수: 시험 127개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 14 |Y|=2 k=10 |H|=12 궤도크기=[3, 3, 3, 6, 6, 6, 6, 6, 12, 12]
+EX   궤도마다 다른 색: |Stab|=12 (|H|=12) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 15 |Y|=1 k=14 |H|=6 궤도크기=[3, 3, 3, 3, 3, 3, 3, 6, 6, 6, 6, 6, 6, 6]
+EX   궤도마다 다른 색: |Stab|=6 (|H|=6) 닫힘
+EX   2색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 2 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+=== scripts/check_linear_gstab_nauty.py norm (m, w) = (3, 2) ===
+NORM 류 1 |Y|=168 k=2 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 2 |Y|=24 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 3 |Y|=24 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 6 |Y|=8 k=6 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 7 |Y|=6 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 11 |Y|=4 k=8 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=3 
+NORM 류 12 |Y|=4 k=8 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=3 
+NORM 류 14 |Y|=2 k=10 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 15 |Y|=1 k=14 |N_G/H|=168 |N_T/H|=168 D_T=2 D_lin=2 
+NORM b=6: 류 9개 가운데 |N_G(H)| = |N_T(H)| 5개, 다른 것 4개
+NORM (D_lin, 별표)의 분포: [((1, False), 4), ((2, False), 3), ((3, False), 2)]
+=== scripts/check_linear_gstab_nauty.py verify (m, w) = (4, 2) ===
+VERIFY b=8: 증명서 색칠 81개 가운데 |Stab| = |H| 81개, 더 큰 것 0개, 작은 것 0개
+VERIFY 어긋난 류: []
+=== scripts/check_linear_gstab_nauty.py exact (m, w) = (4, 2) --ids 2,3,8,10,30,32,36,40,50,58,72,80,95 --maxd 4 ===
+EX 류 2 |Y|=360 k=3 |H|=2160 궤도크기=[30, 45, 180]
+EX   궤도마다 다른 색: |Stab|=2160 (|H|=2160) 닫힘
+EX   2색 전수: 시험 3개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 3 |Y|=720 k=3 |H|=4320 궤도크기=[45, 90, 120]
+EX   궤도마다 다른 색: |Stab|=4320 (|H|=4320) 닫힘
+EX   2색 전수: 시험 3개 가운데 |Stab| = |H|인 색칠 1개 예: [0, 1, 0]
+EX   => c_lin = 2
+EX 류 8 |Y|=120 k=4 |H|=720 궤도크기=[30, 45, 60, 120]
+EX   궤도마다 다른 색: |Stab|=720 (|H|=720) 닫힘
+EX   2색 전수: 시험 7개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 10 |Y|=36 k=7 |H|=216 궤도크기=[12, 18, 18, 18, 27, 54, 108]
+EX   궤도마다 다른 색: |Stab|=216 (|H|=216) 닫힘
+EX   2색 전수: 시험 63개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 30 |Y|=60 k=5 |H|=360 궤도크기=[30, 45, 60, 60, 60]
+EX   궤도마다 다른 색: |Stab|=360 (|H|=360) 닫힘
+EX   2색 전수: 시험 15개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 전수: 시험 25개 가운데 |Stab| = |H|인 색칠 6개 예: [0, 0, 1, 2, 1]
+EX   => c_lin = 3
+EX 류 32 |Y|=24 k=8 |H|=144 궤도크기=[6, 9, 24, 24, 36, 36, 48, 72]
+EX   궤도마다 다른 색: |Stab|=144 (|H|=144) 닫힘
+EX   2색 전수: 시험 127개 가운데 |Stab| = |H|인 색칠 12개 예: [0, 0, 0, 1, 0, 0, 1, 1]
+EX   => c_lin = 2
+EX 류 36 |Y|=30 k=4 |H|=180 궤도크기=[30, 45, 90, 90]
+EX   궤도마다 다른 색: |Stab|=180 (|H|=180) 닫힘
+EX   2색 전수: 시험 7개 가운데 |Stab| = |H|인 색칠 4개 예: [0, 0, 0, 1]
+EX   => c_lin = 2
+EX 류 40 |Y|=24 k=7 |H|=144 궤도크기=[6, 9, 24, 36, 36, 72, 72]
+EX   궤도마다 다른 색: |Stab|=144 (|H|=144) 닫힘
+EX   2색 전수: 시험 63개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 50 |Y|=24 k=8 |H|=144 궤도크기=[6, 9, 36, 36, 36, 36, 48, 48]
+EX   궤도마다 다른 색: |Stab|=144 (|H|=144) 닫힘
+EX   2색 전수: 시험 127개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 58 |Y|=96 k=6 |H|=576 궤도크기=[6, 9, 36, 36, 72, 96]
+EX   궤도마다 다른 색: |Stab|=576 (|H|=576) 닫힘
+EX   2색 전수: 시험 31개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 72 |Y|=12 k=10 |H|=72 궤도크기=[6, 9, 24, 24, 24, 24, 36, 36, 36, 36]
+EX   궤도마다 다른 색: |Stab|=72 (|H|=72) 닫힘
+EX   2색 전수: 시험 511개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 80 |Y|=12 k=8 |H|=72 궤도크기=[6, 9, 24, 36, 36, 36, 36, 72]
+EX   궤도마다 다른 색: |Stab|=72 (|H|=72) 닫힘
+EX   2색 전수: 시험 127개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 전수: 시험 966개 가운데 |Stab| = |H|인 색칠 0개
+EX   4색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 4 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 95 |Y|=48 k=7 |H|=288 궤도크기=[6, 9, 36, 36, 36, 36, 96]
+EX   궤도마다 다른 색: |Stab|=288 (|H|=288) 닫힘
+EX   2색 전수: 시험 63개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 전수: 시험 301개 가운데 |Stab| = |H|인 색칠 0개
+EX   4색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 4 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+=== scripts/check_linear_gstab_nauty.py norm (m, w) = (4, 2) ===
+NORM 류 1 |Y|=20160 k=2 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 2 |Y|=360 k=3 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 3 |Y|=720 k=3 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 5 |Y|=576 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 6 |Y|=1344 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 7 |Y|=1344 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 8 |Y|=120 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 10 |Y|=36 k=7 |N_G/H|=6 |N_T/H|=2 D_T=2 D_lin=3 
+NORM 류 11 |Y|=72 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 14 |Y|=120 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 15 |Y|=72 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 16 |Y|=48 k=8 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 17 |Y|=48 k=7 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 23 |Y|=192 k=7 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 24 |Y|=192 k=7 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 25 |Y|=36 k=9 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 26 |Y|=168 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 27 |Y|=192 k=7 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 30 |Y|=60 k=5 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 31 |Y|=12 k=11 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 32 |Y|=24 k=8 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 33 |Y|=20 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 36 |Y|=30 k=4 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 37 |Y|=18 k=10 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 38 |Y|=24 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 39 |Y|=24 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 40 |Y|=24 k=7 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 45 |Y|=12 k=14 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 46 |Y|=24 k=10 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 47 |Y|=8 k=15 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 49 |Y|=16 k=12 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 50 |Y|=24 k=8 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 53 |Y|=96 k=9 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 58 |Y|=96 k=6 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 59 |Y|=96 k=9 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 61 |Y|=64 k=10 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 62 |Y|=48 k=10 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 63 |Y|=48 k=10 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 64 |Y|=24 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 65 |Y|=24 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 71 |Y|=6 k=15 |N_G/H|=12 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 72 |Y|=12 k=10 |N_G/H|=24 |N_T/H|=24 D_T=3 D_lin=3 
+NORM 류 73 |Y|=10 k=10 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 74 |Y|=6 k=12 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 75 |Y|=4 k=20 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 76 |Y|=8 k=13 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 77 |Y|=4 k=16 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 79 |Y|=12 k=10 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 80 |Y|=12 k=8 |N_G/H|=24 |N_T/H|=6 D_T=3 D_lin=4 
+NORM 류 81 |Y|=12 k=10 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 83 |Y|=6 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 86 |Y|=6 k=19 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 87 |Y|=4 k=24 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 88 |Y|=8 k=16 |N_G/H|=192 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 89 |Y|=8 k=18 |N_G/H|=96 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 91 |Y|=7 k=8 |N_G/H|=3 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 92 |Y|=3 k=20 |N_G/H|=12 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 95 |Y|=48 k=7 |N_G/H|=24 |N_T/H|=6 D_T=3 D_lin=4 
+NORM 류 96 |Y|=32 k=13 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 97 |Y|=32 k=11 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 101 |Y|=32 k=13 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 102 |Y|=32 k=13 |N_G/H|=12 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 106 |Y|=16 k=16 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 107 |Y|=16 k=16 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 109 |Y|=8 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 112 |Y|=8 k=22 |N_G/H|=1344 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 113 |Y|=8 k=22 |N_G/H|=1344 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 114 |Y|=3 k=20 |N_G/H|=120 |N_T/H|=120 D_T=2 D_lin=2 
+NORM 류 115 |Y|=2 k=30 |N_G/H|=96 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 116 |Y|=4 k=20 |N_G/H|=288 |N_T/H|=72 D_T=2 D_lin=2 
+NORM 류 118 |Y|=2 k=34 |N_G/H|=192 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 119 |Y|=4 k=22 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 120 |Y|=1 k=50 |N_G/H|=20160 |N_T/H|=20160 D_T=2 D_lin=None 
+NORM 류 121 |Y|=16 k=17 |N_G/H|=576 |N_T/H|=36 D_T=2 D_lin=2 
+NORM 류 123 |Y|=16 k=14 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 126 |Y|=8 k=17 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 127 |Y|=8 k=17 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 130 |Y|=8 k=20 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 133 |Y|=4 k=26 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 134 |Y|=4 k=26 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 135 |Y|=4 k=20 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM b=8: 류 81개 가운데 |N_G(H)| = |N_T(H)| 36개, 다른 것 45개
+NORM (D_lin, 별표)의 분포: [((1, False), 16), ((2, False), 59), ((3, False), 3), ((4, False), 2), ((None, False), 1)]
+=== scripts/check_linear_gstab_nauty.py verify (m, w) = (5, 2) ===
+VERIFY b=10: 증명서 색칠 792개 가운데 |Stab| = |H| 792개, 더 큰 것 0개, 작은 것 0개
+VERIFY 어긋난 류: []
+=== scripts/check_linear_gstab_nauty.py exact (m, w) = (5, 2) --ids 25,212,1248,464 --maxd 4 ===
+EX 류 25 |Y|=31 k=6 |H|=186 궤도크기=[93, 186, 186, 186, 186, 186]
+EX   궤도마다 다른 색: |Stab|=186 (|H|=186) 닫힘
+EX   2색 전수: 시험 31개 가운데 |Stab| = |H|인 색칠 30개 예: [0, 0, 0, 0, 0, 1]
+EX   => c_lin = 2
+EX 류 212 |Y|=1536 k=9 |H|=9216 궤도크기=[6, 9, 12, 36, 72, 72, 144, 288, 384]
+EX   궤도마다 다른 색: |Stab|=9216 (|H|=9216) 닫힘
+EX   2색 전수: 시험 255개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 1248 |Y|=96 k=11 |H|=576 궤도크기=[6, 9, 12, 36, 72, 72, 72, 72, 192, 192, 288]
+EX   궤도마다 다른 색: |Stab|=576 (|H|=576) 닫힘
+EX   2색 전수: 시험 1023개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 3 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+EX 류 464 |Y|=768 k=10 |H|=4608 궤도크기=[6, 9, 12, 36, 72, 72, 72, 72, 288, 384]
+EX   궤도마다 다른 색: |Stab|=4608 (|H|=4608) 닫힘
+EX   2색 전수: 시험 511개 가운데 |Stab| = |H|인 색칠 0개
+EX   3색 전수: 시험 9330개 가운데 |Stab| = |H|인 색칠 0개
+EX   4색 증명서 색칠: |Stab|/|H| = 1
+EX   => c_lin = 4 (이전 색 수는 모두 전수로 배제, 증명서 색칠이 좋다)
+=== scripts/check_linear_gstab_nauty.py pairs (m, w) = (5, 2) --ids 25,212,1248 ===
+PR 류 25 |Y|=31 k=6 |H|=186 궤도크기=[93, 186, 186, 186, 186, 186]
+PR   병합 그래프의 변 0개: []
+PR   이분 그래프인가: True, 삼각형 []
+PR 류 212 |Y|=1536 k=9 |H|=9216 궤도크기=[6, 9, 12, 36, 72, 72, 144, 288, 384]
+PR   병합 그래프의 변 3개: [((5, 6), 8.0), ((5, 7), 6.0), ((6, 7), 6.0)]
+PR   이분 그래프인가: False, 삼각형 [(5, 6, 7)]
+PR 류 1248 |Y|=96 k=11 |H|=576 궤도크기=[6, 9, 12, 36, 72, 72, 72, 72, 192, 192, 288]
+PR   병합 그래프의 변 3개: [((5, 6), 2.0), ((7, 8), 2.0), ((9, 10), 8.0)]
+PR   이분 그래프인가: True, 삼각형 []
+=== scripts/check_linear_gstab_nauty.py norm (m, w) = (5, 2) ===
+NORM 류 1 |Y|=9999360 k=2 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 2 |Y|=322560 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 3 |Y|=64512 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 4 |Y|=64512 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 5 |Y|=322560 k=4 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 7 |Y|=20160 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 8 |Y|=5760 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 9 |Y|=11520 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 11 |Y|=9216 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 12 |Y|=21504 k=7 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 13 |Y|=21504 k=7 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 15 |Y|=1008 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 16 |Y|=9216 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 17 |Y|=9216 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 20 |Y|=21504 k=7 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 22 |Y|=5760 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 23 |Y|=11520 k=5 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 25 |Y|=31 k=6 |N_G/H|=5 |N_T/H|=5 D_T=2 D_lin=2 
+NORM 류 26 |Y|=5 k=38 |N_G/H|=12 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 27 |Y|=360 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 28 |Y|=720 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 30 |Y|=576 k=14 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 31 |Y|=1344 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 32 |Y|=1344 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 33 |Y|=1920 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 35 |Y|=576 k=10 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 36 |Y|=1152 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 38 |Y|=720 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 40 |Y|=1920 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 41 |Y|=1152 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 42 |Y|=768 k=12 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 43 |Y|=768 k=10 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 49 |Y|=3072 k=11 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 50 |Y|=3072 k=11 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 51 |Y|=2304 k=11 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 52 |Y|=576 k=13 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 53 |Y|=10752 k=9 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 54 |Y|=2688 k=10 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 55 |Y|=3072 k=11 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 57 |Y|=2688 k=10 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 64 |Y|=336 k=14 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 65 |Y|=144 k=17 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 66 |Y|=144 k=17 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 70 |Y|=3072 k=11 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 71 |Y|=2304 k=11 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 74 |Y|=576 k=13 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 77 |Y|=10752 k=9 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 83 |Y|=1920 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 85 |Y|=576 k=10 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 86 |Y|=1152 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 88 |Y|=720 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 90 |Y|=1920 k=8 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 91 |Y|=1152 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 92 |Y|=768 k=10 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 93 |Y|=768 k=12 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 94 |Y|=1 k=186 |N_G/H|=9999360 |N_T/H|=9999360 D_T=2 D_lin=None 
+NORM 류 95 |Y|=120 k=10 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 97 |Y|=36 k=19 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 98 |Y|=72 k=16 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 99 |Y|=60 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 101 |Y|=120 k=15 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 102 |Y|=72 k=17 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 103 |Y|=48 k=19 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 104 |Y|=48 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 110 |Y|=192 k=21 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 111 |Y|=192 k=21 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 112 |Y|=36 k=26 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 113 |Y|=168 k=19 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 114 |Y|=192 k=21 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 117 |Y|=120 k=10 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 118 |Y|=960 k=7 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 119 |Y|=192 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 120 |Y|=384 k=11 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 121 |Y|=320 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 124 |Y|=480 k=6 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 125 |Y|=288 k=14 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 126 |Y|=384 k=12 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 127 |Y|=384 k=10 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 128 |Y|=384 k=12 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 129 |Y|=288 k=12 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 132 |Y|=48 k=24 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 133 |Y|=48 k=19 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 137 |Y|=192 k=20 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 138 |Y|=384 k=15 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 139 |Y|=128 k=21 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 140 |Y|=384 k=15 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 145 |Y|=256 k=17 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 146 |Y|=384 k=11 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 147 |Y|=192 k=14 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 148 |Y|=192 k=11 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 154 |Y|=1536 k=14 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 158 |Y|=1536 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 162 |Y|=1536 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 164 |Y|=1536 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 168 |Y|=1024 k=15 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 169 |Y|=768 k=15 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 170 |Y|=768 k=15 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 171 |Y|=768 k=15 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 172 |Y|=768 k=17 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 173 |Y|=1536 k=14 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 176 |Y|=384 k=18 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 177 |Y|=384 k=18 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 182 |Y|=384 k=18 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 183 |Y|=384 k=18 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 185 |Y|=384 k=12 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 191 |Y|=63 k=10 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 200 |Y|=48 k=28 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 201 |Y|=48 k=28 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 204 |Y|=72 k=18 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 205 |Y|=48 k=26 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 207 |Y|=72 k=18 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 208 |Y|=42 k=11 |N_G/H|=3 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 209 |Y|=18 k=27 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 210 |Y|=1536 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 212 |Y|=1536 k=9 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 214 |Y|=1536 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 218 |Y|=768 k=17 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 219 |Y|=1536 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 220 |Y|=288 k=14 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 221 |Y|=192 k=20 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 222 |Y|=384 k=23 |N_G/H|=168 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 228 |Y|=384 k=12 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 231 |Y|=384 k=23 |N_G/H|=168 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 232 |Y|=120 k=10 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 233 |Y|=960 k=7 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 234 |Y|=192 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 235 |Y|=384 k=11 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 236 |Y|=320 k=9 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 239 |Y|=480 k=6 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 240 |Y|=384 k=10 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 241 |Y|=288 k=12 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 244 |Y|=48 k=24 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 245 |Y|=48 k=19 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 248 |Y|=384 k=15 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 249 |Y|=128 k=21 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 250 |Y|=384 k=11 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 251 |Y|=256 k=17 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 252 |Y|=192 k=14 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 253 |Y|=192 k=11 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 254 |Y|=384 k=15 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 259 |Y|=60 k=12 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 260 |Y|=12 k=32 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 261 |Y|=24 k=21 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 262 |Y|=20 k=19 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 263 |Y|=18 k=20 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 265 |Y|=30 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 266 |Y|=18 k=28 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 267 |Y|=24 k=24 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 268 |Y|=24 k=20 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 269 |Y|=24 k=24 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 270 |Y|=12 k=22 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 274 |Y|=12 k=45 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 275 |Y|=24 k=32 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 276 |Y|=8 k=49 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 277 |Y|=24 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 278 |Y|=16 k=37 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 280 |Y|=21 k=20 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 282 |Y|=96 k=28 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 286 |Y|=96 k=17 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 287 |Y|=96 k=28 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 289 |Y|=64 k=31 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 290 |Y|=48 k=31 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 291 |Y|=48 k=31 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 292 |Y|=24 k=39 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 293 |Y|=24 k=39 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 295 |Y|=56 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 296 |Y|=24 k=32 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 297 |Y|=56 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 298 |Y|=24 k=32 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 299 |Y|=60 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 300 |Y|=24 k=21 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 301 |Y|=96 k=20 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 302 |Y|=192 k=13 |N_G/H|=24 |N_T/H|=24 D_T=3 D_lin=3 
+NORM 류 303 |Y|=160 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 304 |Y|=96 k=16 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 305 |Y|=64 k=27 |N_G/H|=24 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 306 |Y|=48 k=20 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 307 |Y|=128 k=18 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 308 |Y|=96 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 309 |Y|=96 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 310 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 312 |Y|=192 k=15 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 313 |Y|=192 k=11 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 314 |Y|=192 k=15 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 317 |Y|=96 k=21 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 318 |Y|=96 k=16 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 319 |Y|=96 k=13 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 320 |Y|=96 k=14 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 321 |Y|=192 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 323 |Y|=96 k=18 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 327 |Y|=16 k=37 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 328 |Y|=24 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 332 |Y|=96 k=24 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 333 |Y|=96 k=27 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 338 |Y|=64 k=33 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 339 |Y|=192 k=18 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 341 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 343 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 344 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 346 |Y|=128 k=21 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 347 |Y|=96 k=20 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 350 |Y|=128 k=22 |N_G/H|=48 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 351 |Y|=128 k=18 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 352 |Y|=96 k=13 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 354 |Y|=128 k=25 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 355 |Y|=128 k=18 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 358 |Y|=96 k=16 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 360 |Y|=96 k=12 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 361 |Y|=64 k=26 |N_G/H|=32 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 362 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 363 |Y|=112 k=12 |N_G/H|=6 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 364 |Y|=48 k=28 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 366 |Y|=48 k=20 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 371 |Y|=768 k=10 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 372 |Y|=512 k=19 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 373 |Y|=384 k=19 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 378 |Y|=512 k=16 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 379 |Y|=384 k=13 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 389 |Y|=512 k=19 |N_G/H|=12 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 391 |Y|=512 k=19 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 392 |Y|=384 k=19 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 393 |Y|=512 k=16 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 399 |Y|=512 k=19 |N_G/H|=12 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 400 |Y|=512 k=16 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 407 |Y|=256 k=23 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 411 |Y|=256 k=23 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 412 |Y|=192 k=16 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 416 |Y|=256 k=23 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 417 |Y|=192 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 421 |Y|=48 k=20 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 426 |Y|=128 k=27 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 429 |Y|=96 k=24 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 430 |Y|=96 k=20 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 433 |Y|=128 k=31 |N_G/H|=1344 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 437 |Y|=128 k=27 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 438 |Y|=96 k=27 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 440 |Y|=192 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 443 |Y|=112 k=12 |N_G/H|=6 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 444 |Y|=48 k=28 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 445 |Y|=192 k=15 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 446 |Y|=128 k=18 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 447 |Y|=96 k=21 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 448 |Y|=96 k=16 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 452 |Y|=128 k=31 |N_G/H|=336 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 460 |Y|=21 k=12 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 461 |Y|=21 k=14 |N_G/H|=3 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 462 |Y|=9 k=30 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 464 |Y|=768 k=10 |N_G/H|=24 |N_T/H|=6 D_T=3 D_lin=4 
+NORM 류 468 |Y|=768 k=10 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 471 |Y|=192 k=15 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 472 |Y|=168 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 475 |Y|=24 k=29 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 476 |Y|=16 k=45 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 478 |Y|=24 k=29 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 479 |Y|=14 k=20 |N_G/H|=6 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 480 |Y|=6 k=48 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 481 |Y|=24 k=35 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 482 |Y|=24 k=27 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 483 |Y|=24 k=26 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 484 |Y|=24 k=35 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 485 |Y|=24 k=27 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 486 |Y|=24 k=27 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 487 |Y|=24 k=27 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 488 |Y|=24 k=26 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 489 |Y|=6 k=65 |N_G/H|=168 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 493 |Y|=384 k=13 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 498 |Y|=96 k=20 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 502 |Y|=64 k=33 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 503 |Y|=192 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 507 |Y|=192 k=15 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 508 |Y|=168 k=6 |N_G/H|=1 |N_T/H|=1 D_T=1 D_lin=1 
+NORM 류 509 |Y|=192 k=15 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 511 |Y|=128 k=31 |N_G/H|=1344 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 513 |Y|=60 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 514 |Y|=24 k=21 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 515 |Y|=192 k=13 |N_G/H|=24 |N_T/H|=24 D_T=3 D_lin=3 
+NORM 류 516 |Y|=160 k=14 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 517 |Y|=96 k=16 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 518 |Y|=64 k=27 |N_G/H|=24 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 519 |Y|=48 k=20 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 520 |Y|=96 k=15 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 521 |Y|=96 k=12 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 522 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 523 |Y|=192 k=11 |N_G/H|=6 |N_T/H|=6 D_T=3 D_lin=3 
+NORM 류 525 |Y|=96 k=14 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 526 |Y|=96 k=18 |N_G/H|=2 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 530 |Y|=16 k=37 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 531 |Y|=24 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 532 |Y|=192 k=18 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 534 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 535 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 537 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 538 |Y|=128 k=25 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 539 |Y|=96 k=16 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 540 |Y|=96 k=12 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 542 |Y|=128 k=21 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 543 |Y|=128 k=22 |N_G/H|=48 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 544 |Y|=128 k=18 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 545 |Y|=128 k=18 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 550 |Y|=64 k=26 |N_G/H|=32 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 551 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 554 |Y|=6 k=46 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 555 |Y|=12 k=26 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 556 |Y|=10 k=32 |N_G/H|=6 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 557 |Y|=6 k=38 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 558 |Y|=4 k=66 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 559 |Y|=8 k=41 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 560 |Y|=4 k=56 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 561 |Y|=12 k=32 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 562 |Y|=12 k=24 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 563 |Y|=12 k=32 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 564 |Y|=15 k=14 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 565 |Y|=6 k=49 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 567 |Y|=4 k=82 |N_G/H|=512 |N_T/H|=128 D_T=2 D_lin=2 
+NORM 류 568 |Y|=8 k=58 |N_G/H|=1536 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 569 |Y|=8 k=50 |N_G/H|=768 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 570 |Y|=8 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 571 |Y|=7 k=30 |N_G/H|=18 |N_T/H|=18 D_T=2 D_lin=2 
+NORM 류 572 |Y|=3 k=72 |N_G/H|=336 |N_T/H|=336 D_T=2 D_lin=2 
+NORM 류 575 |Y|=48 k=20 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 576 |Y|=32 k=41 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 577 |Y|=32 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 581 |Y|=32 k=41 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 582 |Y|=32 k=41 |N_G/H|=48 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 583 |Y|=32 k=32 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 585 |Y|=32 k=32 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 586 |Y|=16 k=52 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 587 |Y|=16 k=52 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 588 |Y|=12 k=40 |N_G/H|=48 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 589 |Y|=8 k=64 |N_G/H|=192 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 590 |Y|=12 k=40 |N_G/H|=48 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 591 |Y|=24 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 592 |Y|=8 k=74 |N_G/H|=21504 |N_T/H|=2688 D_T=2 D_lin=None 
+NORM 류 593 |Y|=8 k=74 |N_G/H|=21504 |N_T/H|=2688 D_T=2 D_lin=None 
+NORM 류 594 |Y|=12 k=26 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 595 |Y|=8 k=41 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 596 |Y|=48 k=26 |N_G/H|=120 |N_T/H|=120 D_T=2 D_lin=2 
+NORM 류 597 |Y|=32 k=40 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 598 |Y|=64 k=27 |N_G/H|=288 |N_T/H|=72 D_T=2 D_lin=2 
+NORM 류 599 |Y|=48 k=18 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 600 |Y|=48 k=14 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 602 |Y|=24 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 603 |Y|=32 k=32 |N_G/H|=48 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 604 |Y|=32 k=28 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 605 |Y|=16 k=38 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 606 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 607 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 608 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 610 |Y|=32 k=27 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 611 |Y|=32 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 612 |Y|=32 k=26 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 613 |Y|=32 k=24 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 614 |Y|=48 k=20 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 615 |Y|=48 k=16 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 616 |Y|=48 k=16 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 617 |Y|=96 k=18 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 618 |Y|=48 k=24 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 619 |Y|=48 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 622 |Y|=48 k=17 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 623 |Y|=32 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 624 |Y|=16 k=32 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 625 |Y|=8 k=50 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 626 |Y|=8 k=58 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 627 |Y|=8 k=40 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 631 |Y|=32 k=39 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 633 |Y|=32 k=46 |N_G/H|=768 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 636 |Y|=32 k=35 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 638 |Y|=32 k=38 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 639 |Y|=32 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 640 |Y|=32 k=34 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 641 |Y|=48 k=17 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 642 |Y|=32 k=31 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 644 |Y|=32 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 646 |Y|=64 k=27 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 648 |Y|=48 k=16 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 649 |Y|=64 k=30 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 652 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 655 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 659 |Y|=64 k=30 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 660 |Y|=64 k=23 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 661 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 662 |Y|=64 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 664 |Y|=64 k=19 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 666 |Y|=32 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 668 |Y|=64 k=26 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 670 |Y|=32 k=40 |N_G/H|=1536 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 671 |Y|=24 k=18 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 673 |Y|=32 k=28 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 674 |Y|=32 k=27 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 675 |Y|=32 k=32 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 676 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 678 |Y|=32 k=28 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 679 |Y|=32 k=20 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 680 |Y|=16 k=66 |N_G/H|=322560 |N_T/H|=20160 D_T=2 D_lin=None 
+NORM 류 681 |Y|=12 k=36 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 682 |Y|=16 k=33 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 683 |Y|=12 k=37 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 684 |Y|=24 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 685 |Y|=24 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 686 |Y|=16 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 687 |Y|=12 k=29 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 688 |Y|=24 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 689 |Y|=256 k=24 |N_G/H|=144 |N_T/H|=36 D_T=2 D_lin=2 
+NORM 류 693 |Y|=256 k=24 |N_G/H|=576 |N_T/H|=36 D_T=2 D_lin=2 
+NORM 류 694 |Y|=256 k=20 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 699 |Y|=128 k=29 |N_G/H|=384 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 704 |Y|=256 k=20 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 705 |Y|=256 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 706 |Y|=256 k=17 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 708 |Y|=256 k=17 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 712 |Y|=128 k=25 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 713 |Y|=96 k=14 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 717 |Y|=128 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 722 |Y|=128 k=24 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 724 |Y|=256 k=20 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 727 |Y|=256 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 731 |Y|=256 k=24 |N_G/H|=144 |N_T/H|=36 D_T=2 D_lin=2 
+NORM 류 735 |Y|=128 k=29 |N_G/H|=384 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 736 |Y|=256 k=20 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 738 |Y|=256 k=17 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 740 |Y|=128 k=25 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 756 |Y|=128 k=28 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 764 |Y|=128 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 766 |Y|=128 k=24 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 767 |Y|=128 k=28 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 768 |Y|=128 k=24 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 769 |Y|=128 k=24 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 775 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 778 |Y|=128 k=24 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 782 |Y|=64 k=33 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 785 |Y|=64 k=39 |N_G/H|=64512 |N_T/H|=1008 D_T=2 D_lin=None 
+NORM 류 786 |Y|=56 k=10 |N_G/H|=3 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 787 |Y|=48 k=20 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 788 |Y|=24 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 789 |Y|=16 k=33 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 790 |Y|=12 k=37 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 791 |Y|=64 k=36 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 792 |Y|=64 k=28 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 793 |Y|=64 k=29 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 794 |Y|=64 k=36 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 795 |Y|=64 k=28 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 796 |Y|=64 k=28 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 803 |Y|=48 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 806 |Y|=32 k=39 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 807 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 811 |Y|=64 k=36 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 813 |Y|=64 k=28 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 815 |Y|=64 k=36 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 816 |Y|=64 k=33 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 817 |Y|=64 k=29 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 818 |Y|=64 k=28 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 821 |Y|=64 k=28 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 823 |Y|=32 k=46 |N_G/H|=768 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 826 |Y|=16 k=66 |N_G/H|=322560 |N_T/H|=20160 D_T=2 D_lin=None 
+NORM 류 827 |Y|=12 k=36 |N_G/H|=48 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 828 |Y|=64 k=27 |N_G/H|=288 |N_T/H|=72 D_T=2 D_lin=2 
+NORM 류 829 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 830 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 831 |Y|=64 k=19 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 834 |Y|=32 k=40 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 836 |Y|=32 k=27 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 839 |Y|=64 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 842 |Y|=48 k=16 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 843 |Y|=32 k=34 |N_G/H|=192 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 845 |Y|=12 k=34 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 846 |Y|=12 k=28 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 847 |Y|=12 k=34 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 848 |Y|=3 k=66 |N_G/H|=120 |N_T/H|=120 D_T=2 D_lin=2 
+NORM 류 850 |Y|=96 k=18 |N_G/H|=4 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 852 |Y|=48 k=26 |N_G/H|=120 |N_T/H|=120 D_T=2 D_lin=2 
+NORM 류 853 |Y|=48 k=24 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 854 |Y|=48 k=16 |N_G/H|=24 |N_T/H|=6 D_T=2 D_lin=2 
+NORM 류 855 |Y|=48 k=16 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 856 |Y|=24 k=18 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 857 |Y|=48 k=18 |N_G/H|=24 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 858 |Y|=8 k=62 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 859 |Y|=8 k=54 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 860 |Y|=8 k=62 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 861 |Y|=8 k=48 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 862 |Y|=8 k=54 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 863 |Y|=8 k=48 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 864 |Y|=2 k=122 |N_G/H|=21504 |N_T/H|=10752 D_T=2 D_lin=None 
+NORM 류 866 |Y|=96 k=14 |N_G/H|=2 |N_T/H|=1 D_T=1 D_lin=2 
+NORM 류 867 |Y|=192 k=10 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 873 |Y|=32 k=35 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 875 |Y|=32 k=38 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 876 |Y|=32 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 877 |Y|=32 k=34 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 878 |Y|=64 k=39 |N_G/H|=64512 |N_T/H|=1008 D_T=2 D_lin=None 
+NORM 류 879 |Y|=56 k=10 |N_G/H|=3 |N_T/H|=3 D_T=2 D_lin=2 
+NORM 류 880 |Y|=48 k=16 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 882 |Y|=12 k=26 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 883 |Y|=8 k=41 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 884 |Y|=48 k=14 |N_G/H|=8 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 886 |Y|=24 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 887 |Y|=32 k=32 |N_G/H|=48 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 888 |Y|=32 k=28 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 889 |Y|=16 k=38 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 890 |Y|=32 k=20 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 891 |Y|=32 k=26 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 892 |Y|=32 k=24 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 893 |Y|=16 k=32 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 894 |Y|=8 k=50 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 895 |Y|=8 k=58 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 896 |Y|=8 k=40 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 897 |Y|=32 k=31 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 900 |Y|=32 k=24 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 901 |Y|=64 k=30 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 902 |Y|=64 k=30 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 903 |Y|=64 k=26 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 907 |Y|=64 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 908 |Y|=32 k=40 |N_G/H|=1536 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 909 |Y|=32 k=28 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 911 |Y|=64 k=27 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 915 |Y|=64 k=22 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 916 |Y|=64 k=23 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 919 |Y|=64 k=19 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 922 |Y|=32 k=32 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 923 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 925 |Y|=32 k=27 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 926 |Y|=32 k=28 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 927 |Y|=32 k=20 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 928 |Y|=2 k=106 |N_G/H|=1536 |N_T/H|=768 D_T=2 D_lin=2 
+NORM 류 929 |Y|=4 k=66 |N_G/H|=4608 |N_T/H|=1152 D_T=2 D_lin=2 
+NORM 류 930 |Y|=4 k=74 |N_G/H|=1024 |N_T/H|=256 D_T=2 D_lin=2 
+NORM 류 931 |Y|=16 k=54 |N_G/H|=9216 |N_T/H|=576 D_T=2 D_lin=None 
+NORM 류 932 |Y|=16 k=42 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 933 |Y|=16 k=44 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 934 |Y|=16 k=35 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 935 |Y|=16 k=36 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 936 |Y|=8 k=56 |N_G/H|=64 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 937 |Y|=8 k=56 |N_G/H|=64 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 938 |Y|=16 k=42 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 939 |Y|=16 k=42 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 940 |Y|=8 k=66 |N_G/H|=1024 |N_T/H|=128 D_T=2 D_lin=2 
+NORM 류 941 |Y|=8 k=54 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 942 |Y|=8 k=54 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 943 |Y|=4 k=90 |N_G/H|=9216 |N_T/H|=2304 D_T=2 D_lin=None 
+NORM 류 944 |Y|=4 k=90 |N_G/H|=9216 |N_T/H|=2304 D_T=2 D_lin=None 
+NORM 류 945 |Y|=4 k=70 |N_G/H|=384 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 946 |Y|=8 k=44 |N_G/H|=96 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 947 |Y|=4 k=66 |N_G/H|=384 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 948 |Y|=16 k=46 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 949 |Y|=16 k=42 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 950 |Y|=32 k=32 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 951 |Y|=32 k=28 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 952 |Y|=16 k=42 |N_G/H|=4608 |N_T/H|=288 D_T=2 D_lin=2 
+NORM 류 953 |Y|=16 k=30 |N_G/H|=384 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 954 |Y|=8 k=58 |N_G/H|=1536 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 955 |Y|=16 k=34 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 956 |Y|=8 k=46 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 957 |Y|=8 k=42 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 958 |Y|=32 k=23 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 959 |Y|=16 k=29 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 960 |Y|=16 k=26 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 961 |Y|=16 k=30 |N_G/H|=384 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 962 |Y|=16 k=26 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 963 |Y|=4 k=74 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 964 |Y|=16 k=54 |N_G/H|=3072 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 965 |Y|=16 k=41 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 966 |Y|=16 k=50 |N_G/H|=512 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 967 |Y|=16 k=40 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 968 |Y|=16 k=42 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 969 |Y|=16 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 970 |Y|=16 k=48 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 973 |Y|=16 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 975 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 976 |Y|=16 k=36 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 978 |Y|=16 k=26 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 979 |Y|=16 k=33 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 980 |Y|=16 k=30 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 981 |Y|=32 k=36 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 982 |Y|=32 k=28 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 983 |Y|=16 k=42 |N_G/H|=3072 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 984 |Y|=16 k=30 |N_G/H|=384 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 985 |Y|=32 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 988 |Y|=32 k=35 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 989 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 990 |Y|=32 k=31 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 992 |Y|=16 k=33 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 993 |Y|=16 k=46 |N_G/H|=256 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 994 |Y|=16 k=32 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 996 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1000 |Y|=32 k=31 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1001 |Y|=32 k=32 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1002 |Y|=32 k=28 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1003 |Y|=32 k=20 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1004 |Y|=32 k=20 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1006 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1007 |Y|=16 k=34 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1008 |Y|=16 k=26 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1010 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1011 |Y|=16 k=46 |N_G/H|=1024 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1012 |Y|=16 k=42 |N_G/H|=384 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 1013 |Y|=8 k=46 |N_G/H|=1344 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 1014 |Y|=16 k=36 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1015 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1016 |Y|=16 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1017 |Y|=16 k=28 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1018 |Y|=16 k=34 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1019 |Y|=16 k=42 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1020 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1021 |Y|=16 k=38 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1022 |Y|=16 k=30 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1023 |Y|=8 k=50 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 1024 |Y|=8 k=38 |N_G/H|=96 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 1025 |Y|=8 k=38 |N_G/H|=96 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 1026 |Y|=8 k=34 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1027 |Y|=4 k=66 |N_G/H|=128 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1029 |Y|=128 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1039 |Y|=64 k=30 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1040 |Y|=64 k=34 |N_G/H|=256 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1043 |Y|=32 k=44 |N_G/H|=3072 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 1050 |Y|=48 k=15 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1052 |Y|=128 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1056 |Y|=128 k=21 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1059 |Y|=128 k=21 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1061 |Y|=128 k=18 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1065 |Y|=128 k=17 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1067 |Y|=64 k=30 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1068 |Y|=64 k=26 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1073 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1075 |Y|=64 k=29 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1076 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1077 |Y|=64 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1078 |Y|=64 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1080 |Y|=64 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1081 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1082 |Y|=64 k=21 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1085 |Y|=64 k=30 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1086 |Y|=64 k=26 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1089 |Y|=32 k=35 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1090 |Y|=128 k=21 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1094 |Y|=128 k=21 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1112 |Y|=64 k=30 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1125 |Y|=128 k=17 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1130 |Y|=64 k=29 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1132 |Y|=64 k=29 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1137 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1145 |Y|=64 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1148 |Y|=64 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1149 |Y|=64 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1150 |Y|=64 k=25 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1151 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1155 |Y|=64 k=29 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1161 |Y|=32 k=35 |N_G/H|=32 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1162 |Y|=32 k=30 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1163 |Y|=32 k=30 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1164 |Y|=32 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1165 |Y|=32 k=26 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1166 |Y|=32 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1168 |Y|=32 k=26 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1172 |Y|=32 k=42 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1173 |Y|=32 k=34 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1176 |Y|=32 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1177 |Y|=32 k=35 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1180 |Y|=8 k=46 |N_G/H|=1344 |N_T/H|=168 D_T=2 D_lin=2 
+NORM 류 1181 |Y|=16 k=42 |N_G/H|=4608 |N_T/H|=288 D_T=2 D_lin=2 
+NORM 류 1182 |Y|=8 k=50 |N_G/H|=384 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 1183 |Y|=4 k=74 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1184 |Y|=32 k=37 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1186 |Y|=32 k=37 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1188 |Y|=32 k=30 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1189 |Y|=32 k=29 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1190 |Y|=32 k=38 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1192 |Y|=32 k=30 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1193 |Y|=32 k=30 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1195 |Y|=16 k=54 |N_G/H|=3072 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 1196 |Y|=16 k=42 |N_G/H|=3072 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 1198 |Y|=16 k=46 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1199 |Y|=16 k=33 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1200 |Y|=16 k=41 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1201 |Y|=16 k=50 |N_G/H|=512 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1202 |Y|=16 k=40 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1203 |Y|=16 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1204 |Y|=16 k=46 |N_G/H|=256 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1205 |Y|=16 k=32 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1207 |Y|=64 k=21 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1211 |Y|=32 k=37 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1212 |Y|=32 k=38 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1215 |Y|=32 k=37 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1216 |Y|=32 k=30 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1217 |Y|=32 k=30 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1218 |Y|=32 k=29 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1219 |Y|=16 k=48 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1220 |Y|=32 k=44 |N_G/H|=3072 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 1222 |Y|=32 k=35 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1223 |Y|=32 k=34 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1226 |Y|=32 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1228 |Y|=32 k=30 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1231 |Y|=32 k=32 |N_G/H|=192 |N_T/H|=48 D_T=2 D_lin=2 
+NORM 류 1232 |Y|=32 k=28 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1233 |Y|=32 k=23 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1234 |Y|=16 k=42 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1235 |Y|=16 k=29 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1237 |Y|=32 k=33 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1240 |Y|=16 k=34 |N_G/H|=48 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 1241 |Y|=16 k=44 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1242 |Y|=16 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1243 |Y|=16 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1244 |Y|=16 k=36 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1245 |Y|=16 k=38 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1246 |Y|=16 k=38 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1248 |Y|=96 k=11 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1251 |Y|=16 k=42 |N_G/H|=384 |N_T/H|=24 D_T=2 D_lin=2 
+NORM 류 1252 |Y|=48 k=15 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1253 |Y|=64 k=17 |N_G/H|=8 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1260 |Y|=16 k=40 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1262 |Y|=16 k=36 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1264 |Y|=4 k=66 |N_G/H|=384 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 1265 |Y|=16 k=30 |N_G/H|=384 |N_T/H|=96 D_T=2 D_lin=2 
+NORM 류 1266 |Y|=8 k=58 |N_G/H|=1536 |N_T/H|=192 D_T=2 D_lin=2 
+NORM 류 1267 |Y|=8 k=42 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1268 |Y|=8 k=46 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1269 |Y|=16 k=33 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1270 |Y|=32 k=36 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1272 |Y|=32 k=31 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1273 |Y|=32 k=32 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1274 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1276 |Y|=32 k=31 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1277 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1278 |Y|=32 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1280 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1283 |Y|=32 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1287 |Y|=16 k=46 |N_G/H|=1024 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1288 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1289 |Y|=16 k=36 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1291 |Y|=16 k=34 |N_G/H|=256 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1292 |Y|=16 k=34 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1293 |Y|=16 k=28 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1294 |Y|=16 k=38 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1295 |Y|=16 k=30 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1296 |Y|=8 k=46 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1297 |Y|=8 k=50 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1298 |Y|=16 k=34 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1299 |Y|=8 k=58 |N_G/H|=1024 |N_T/H|=128 D_T=2 D_lin=2 
+NORM 류 1300 |Y|=8 k=54 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1301 |Y|=8 k=46 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1302 |Y|=16 k=38 |N_G/H|=512 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1303 |Y|=8 k=58 |N_G/H|=1024 |N_T/H|=128 D_T=2 D_lin=2 
+NORM 류 1304 |Y|=8 k=50 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1305 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1306 |Y|=8 k=50 |N_G/H|=512 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1307 |Y|=16 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1308 |Y|=16 k=22 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1309 |Y|=8 k=46 |N_G/H|=32 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1310 |Y|=8 k=42 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1317 |Y|=64 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1320 |Y|=32 k=30 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1326 |Y|=32 k=35 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1329 |Y|=32 k=35 |N_G/H|=64 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1333 |Y|=64 k=18 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1337 |Y|=32 k=22 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1339 |Y|=64 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1343 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1344 |Y|=32 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1346 |Y|=32 k=26 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1347 |Y|=32 k=27 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1348 |Y|=16 k=29 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1351 |Y|=32 k=30 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1352 |Y|=32 k=26 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1353 |Y|=16 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1354 |Y|=16 k=44 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1355 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1361 |Y|=64 k=18 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1363 |Y|=32 k=31 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1364 |Y|=64 k=16 |N_G/H|=4 |N_T/H|=2 D_T=2 D_lin=2 
+NORM 류 1371 |Y|=32 k=30 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1377 |Y|=32 k=26 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1378 |Y|=16 k=36 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1379 |Y|=16 k=27 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1384 |Y|=16 k=36 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1385 |Y|=16 k=31 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1386 |Y|=16 k=31 |N_G/H|=32 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1389 |Y|=16 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1391 |Y|=32 k=30 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1393 |Y|=16 k=37 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1394 |Y|=32 k=25 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1396 |Y|=16 k=44 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1397 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1399 |Y|=8 k=50 |N_G/H|=512 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1400 |Y|=8 k=54 |N_G/H|=128 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1401 |Y|=32 k=22 |N_G/H|=16 |N_T/H|=8 D_T=2 D_lin=2 
+NORM 류 1403 |Y|=16 k=38 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1404 |Y|=16 k=34 |N_G/H|=128 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1405 |Y|=8 k=46 |N_G/H|=256 |N_T/H|=64 D_T=2 D_lin=2 
+NORM 류 1406 |Y|=8 k=48 |N_G/H|=64 |N_T/H|=32 D_T=2 D_lin=2 
+NORM 류 1407 |Y|=32 k=25 |N_G/H|=96 |N_T/H|=12 D_T=2 D_lin=2 
+NORM 류 1408 |Y|=32 k=19 |N_G/H|=16 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1409 |Y|=16 k=32 |N_G/H|=64 |N_T/H|=16 D_T=2 D_lin=2 
+NORM 류 1410 |Y|=32 k=21 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM 류 1411 |Y|=32 k=21 |N_G/H|=8 |N_T/H|=4 D_T=2 D_lin=2 
+NORM b=10: 류 792개 가운데 |N_G(H)| = |N_T(H)| 179개, 다른 것 613개
+NORM (D_lin, 별표)의 분포: [((1, False), 55), ((2, False), 717), ((3, False), 8), ((4, False), 1), ((None, False), 11)]
