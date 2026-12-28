@@ -1,0 +1,128 @@
+# scripts/check_linear_xlevel_nauty.py의 출력 (Python 3 + pynauty 2.8.8.1, 2026-12-28). 노트 3절 (23)의 (14)이다(코드는 Claude가 썼고 저자 검토 전이다).
+# scripts/check_linear_xlevel.py가 --dump로 쓴 색칠 증명서를 pynauty로 다시 검산한다. 증명서의 색칠 chi로 V = X (x) W의 점을 칠하고, 한 색을 뺀 점집합 S(V를 생성하는 것 가운데 가장 작은 것)와 S 안의 직선 {a, b, a + b}로
+#   색칠된 점-직선 구조를 만들어 자기동형군 Aut의 위수를 센다. H <= Stab_G(chi) <= Aut(구조)이므로 |Aut| = |H|이면 Stab_G(chi) = H이다(증명서가 G = GL(m w, 2) 안에서 선다). |Aut| > |H|이면 이 방법으로는 모른다.
+#   이것은 scripts/check_linear_xlevel_direct.g의 GAP 직접 검산(notes/check_linear_xlevel_output.txt의 3, 4절 끝)과 독립인 두 번째 점검이다. 직접 검산이 끝난 류에서 두 점검이 어긋나는 류는 없다.
+# 입력: 내보낸 파일 exp_m_k.txt(만드는 명령은 notes/check_linear_xlevel_output.txt의 머리에 있다)와 덤프 파일 cols_m_w.g(각 절의 첫 명령). |H| = |Y| |GL(w,2)|이다(|Y|는 닫힘의 위수).
+# 줄 읽는 법: "NAUTY 류 <번호> |Y|=<닫힘의 위수> 색 <색 수> 점 <|S|> 직선 <수> |Aut|=<위수> |H|=<위수> <판정>". 판정 "같다"는 Stab_G(chi) = H, "크다"는 모름, "오류"는 |Aut| < |H|(일어나면 안 된다)이다.
+# 증명서가 없는 류(m = 2의 Y = 1, w = 2의 몇 류)는 덤프에 없어 줄이 없다. 이 방법은 m w <= 10에서만 쓴다.
+
+## (m, w) = (2, 3), b = 6
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 8 --dump cols_2_3.g > /dev/null
+# 명령: python3 -I scripts/check_linear_xlevel_nauty.py exp_2_2.txt cols_2_3.g 2 3
+NAUTY 류 2 |Y|=2 색 3 점 21 직선 28 |Aut|=336 |H|=336 같다
+NAUTY 류 3 |Y|=6 색 2 점 21 직선 28 |Aut|=1008 |H|=1008 같다
+NAUTY 끝: |Aut| = |H|인 류(증명서가 선다) 2개, |Aut| > |H|인 류(모름) 0개, |Aut| < |H|인 류(오류) 0개, 건너뜀 0개
+
+## (m, w) = (2, 4), b = 8
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 16 --dump cols_2_4.g > /dev/null
+# 명령: python3 -I scripts/check_linear_xlevel_nauty.py exp_2_2.txt cols_2_4.g 2 4
+NAUTY 류 2 |Y|=2 색 3 점 45 직선 120 |Aut|=40320 |H|=40320 같다
+NAUTY 류 3 |Y|=6 색 2 점 45 직선 120 |Aut|=120960 |H|=120960 같다
+NAUTY 끝: |Aut| = |H|인 류(증명서가 선다) 2개, |Aut| > |H|인 류(모름) 0개, |Aut| < |H|인 류(오류) 0개, 건너뜀 0개
+
+## (m, w) = (2, 5), b = 10
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 32 --dump cols_2_5.g > /dev/null
+# 명령: python3 -I scripts/check_linear_xlevel_nauty.py exp_2_2.txt cols_2_5.g 2 5
+NAUTY 류 2 |Y|=2 색 3 점 93 직선 496 |Aut|=19998720 |H|=19998720 같다
+NAUTY 류 3 |Y|=6 색 2 점 93 직선 496 |Aut|=59996160 |H|=59996160 같다
+NAUTY 끝: |Aut| = |H|인 류(증명서가 선다) 2개, |Aut| > |H|인 류(모름) 0개, |Aut| < |H|인 류(오류) 0개, 건너뜀 0개
+
+## (m, w) = (3, 2), b = 6
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_3_2.txt 3 4 --dump cols_3_2.g > /dev/null
+# 명령: python3 -I scripts/check_linear_xlevel_nauty.py exp_3_2.txt cols_3_2.g 3 2
+NAUTY 류 1 |Y|=1 색 2 점 24 직선 35 |Aut|=6 |H|=6 같다
+NAUTY 류 2 |Y|=2 색 2 점 21 직선 25 |Aut|=12 |H|=12 같다
+NAUTY 류 3 |Y|=4 색 3 점 27 직선 45 |Aut|=24 |H|=24 같다
+NAUTY 류 4 |Y|=4 색 3 점 12 직선 4 |Aut|=5184 |H|=24 크다
+NAUTY 류 5 |Y|=6 색 2 점 24 직선 47 |Aut|=36 |H|=36 같다
+NAUTY 류 6 |Y|=8 색 2 점 15 직선 11 |Aut|=48 |H|=48 같다
+NAUTY 류 7 |Y|=24 색 2 점 21 직선 16 |Aut|=288 |H|=144 크다
+NAUTY 류 8 |Y|=24 색 2 점 12 직선 4 |Aut|=31104 |H|=144 크다
+NAUTY 류 9 |Y|=168 색 2 점 21 직선 28 |Aut|=1008 |H|=1008 같다
+NAUTY 끝: |Aut| = |H|인 류(증명서가 선다) 6개, |Aut| > |H|인 류(모름) 3개, |Aut| < |H|인 류(오류) 0개, 건너뜀 0개
+
+## (m, w) = (4, 2), b = 8
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_4_2.txt 4 4 --dump cols_4_2.g > /dev/null
+# 명령: python3 -I scripts/check_linear_xlevel_nauty.py exp_4_2.txt cols_4_2.g 4 2
+NAUTY 류 1 |Y|=1 색 2 점 123 직선 1172 |Aut|=6 |H|=6 같다
+NAUTY 류 2 |Y|=2 색 2 점 111 직선 946 |Aut|=12 |H|=12 같다
+NAUTY 류 3 |Y|=2 색 2 점 114 직선 875 |Aut|=12 |H|=12 같다
+NAUTY 류 4 |Y|=3 색 2 점 123 직선 1211 |Aut|=18 |H|=18 같다
+NAUTY 류 5 |Y|=3 색 2 점 93 직선 535 |Aut|=18 |H|=18 같다
+NAUTY 류 6 |Y|=4 색 2 점 36 직선 48 |Aut|=24 |H|=24 같다
+NAUTY 류 7 |Y|=4 색 2 점 120 직선 1108 |Aut|=24 |H|=24 같다
+NAUTY 류 8 |Y|=4 색 2 점 120 직선 1102 |Aut|=24 |H|=24 같다
+NAUTY 류 9 |Y|=4 색 2 점 102 직선 694 |Aut|=24 |H|=24 같다
+NAUTY 류 10 |Y|=4 색 2 점 111 직선 919 |Aut|=24 |H|=24 같다
+NAUTY 류 11 |Y|=4 색 2 점 105 직선 755 |Aut|=24 |H|=24 같다
+NAUTY 류 12 |Y|=4 색 2 점 96 직선 500 |Aut|=24 |H|=24 같다
+NAUTY 류 13 |Y|=4 색 2 점 99 직선 723 |Aut|=24 |H|=24 같다
+NAUTY 류 14 |Y|=6 색 2 점 84 직선 358 |Aut|=36 |H|=36 같다
+NAUTY 류 15 |Y|=6 색 2 점 27 직선 24 |Aut|=36 |H|=36 같다
+NAUTY 류 16 |Y|=6 색 2 점 39 직선 58 |Aut|=10368 |H|=36 크다
+NAUTY 류 17 |Y|=6 색 2 점 126 직선 1308 |Aut|=36 |H|=36 같다
+NAUTY 류 18 |Y|=7 색 2 점 84 직선 427 |Aut|=42 |H|=42 같다
+NAUTY 류 19 |Y|=8 색 2 점 51 직선 101 |Aut|=48 |H|=48 같다
+NAUTY 류 20 |Y|=8 색 2 점 18 직선 6 |Aut|=33592320 |H|=48 크다
+NAUTY 류 21 |Y|=8 색 2 점 84 직선 388 |Aut|=48 |H|=48 같다
+NAUTY 류 22 |Y|=8 색 2 점 102 직선 745 |Aut|=48 |H|=48 같다
+NAUTY 류 23 |Y|=8 색 2 점 105 직선 794 |Aut|=48 |H|=48 같다
+NAUTY 류 24 |Y|=8 색 2 점 117 직선 1032 |Aut|=48 |H|=48 같다
+NAUTY 류 25 |Y|=8 색 2 점 111 직선 1075 |Aut|=48 |H|=48 같다
+NAUTY 류 26 |Y|=8 색 2 점 120 직선 1072 |Aut|=48 |H|=48 같다
+NAUTY 류 27 |Y|=8 색 2 점 126 직선 1290 |Aut|=48 |H|=48 같다
+NAUTY 류 28 |Y|=8 색 2 점 93 직선 592 |Aut|=48 |H|=48 같다
+NAUTY 류 29 |Y|=10 색 2 점 30 직선 10 |Aut|=219419659468800 |H|=60 크다
+NAUTY 류 31 |Y|=12 색 2 점 63 직선 171 |Aut|=72 |H|=72 같다
+NAUTY 류 32 |Y|=12 색 2 점 72 직선 264 |Aut|=72 |H|=72 같다
+NAUTY 류 33 |Y|=12 색 3 점 156 직선 2404 |Aut|=72 |H|=72 같다
+NAUTY 류 34 |Y|=12 색 2 점 48 직선 118 |Aut|=72 |H|=72 같다
+NAUTY 류 35 |Y|=12 색 2 점 18 직선 9 |Aut|=93312 |H|=72 크다
+NAUTY 류 36 |Y|=16 색 2 점 81 직선 354 |Aut|=96 |H|=96 같다
+NAUTY 류 37 |Y|=16 색 2 점 54 직선 90 |Aut|=96 |H|=96 같다
+NAUTY 류 38 |Y|=16 색 2 점 36 직선 39 |Aut|=384 |H|=96 크다
+NAUTY 류 39 |Y|=16 색 2 점 30 직선 34 |Aut|=3456 |H|=96 크다
+NAUTY 류 40 |Y|=16 색 2 점 84 직선 448 |Aut|=96 |H|=96 같다
+NAUTY 류 41 |Y|=18 색 2 점 51 직선 140 |Aut|=108 |H|=108 같다
+NAUTY 류 42 |Y|=20 색 2 점 45 직선 90 |Aut|=120 |H|=120 같다
+NAUTY 류 43 |Y|=24 색 3 점 147 직선 2065 |Aut|=144 |H|=144 같다
+NAUTY 류 44 |Y|=24 색 2 점 60 직선 152 |Aut|=144 |H|=144 같다
+NAUTY 류 45 |Y|=24 색 2 점 48 직선 88 |Aut|=144 |H|=144 같다
+NAUTY 류 46 |Y|=24 색 3 점 132 직선 1400 |Aut|=144 |H|=144 같다
+NAUTY 류 47 |Y|=24 색 3 점 120 직선 1120 |Aut|=144 |H|=144 같다
+NAUTY 류 48 |Y|=24 색 2 점 30 직선 10 |Aut|=219419659468800 |H|=144 크다
+NAUTY 류 49 |Y|=24 색 2 점 21 직선 7 |Aut|=1410877440 |H|=144 크다
+NAUTY 류 50 |Y|=24 색 2 점 27 직선 9 |Aut|=3656994324480 |H|=144 크다
+NAUTY 류 51 |Y|=30 색 3 점 135 직선 1575 |Aut|=180 |H|=180 같다
+NAUTY 류 52 |Y|=32 색 2 점 60 직선 116 |Aut|=192 |H|=192 같다
+NAUTY 류 53 |Y|=32 색 2 점 51 직선 65 |Aut|=442368 |H|=192 크다
+NAUTY 류 54 |Y|=32 색 2 점 36 직선 36 |Aut|=27648 |H|=192 크다
+NAUTY 류 55 |Y|=32 색 2 점 51 직선 161 |Aut|=384 |H|=192 크다
+NAUTY 류 56 |Y|=36 색 3 점 90 직선 510 |Aut|=216 |H|=216 같다
+NAUTY 류 57 |Y|=36 색 2 점 33 직선 29 |Aut|=93312 |H|=216 크다
+NAUTY 류 58 |Y|=48 색 2 점 84 직선 412 |Aut|=288 |H|=288 같다
+NAUTY 류 60 |Y|=48 색 2 점 114 직선 950 |Aut|=288 |H|=288 같다
+NAUTY 류 61 |Y|=48 색 2 점 18 직선 6 |Aut|=33592320 |H|=288 크다
+NAUTY 류 62 |Y|=48 색 2 점 33 직선 23 |Aut|=165888 |H|=288 크다
+NAUTY 류 64 |Y|=64 색 2 점 33 직선 26 |Aut|=23040 |H|=384 크다
+NAUTY 류 65 |Y|=72 색 2 점 66 직선 238 |Aut|=432 |H|=432 같다
+NAUTY 류 66 |Y|=72 색 2 점 57 직선 178 |Aut|=432 |H|=432 같다
+NAUTY 류 67 |Y|=96 색 3 점 108 직선 612 |Aut|=576 |H|=576 같다
+NAUTY 류 68 |Y|=96 색 2 점 39 직선 31 |Aut|=276480 |H|=576 크다
+NAUTY 류 69 |Y|=96 색 2 점 48 직선 112 |Aut|=4478976 |H|=576 크다
+NAUTY 류 70 |Y|=120 색 3 점 105 직선 770 |Aut|=720 |H|=720 같다
+NAUTY 류 71 |Y|=120 색 2 점 15 직선 5 |Aut|=933120 |H|=720 크다
+NAUTY 류 72 |Y|=168 색 2 점 21 직선 7 |Aut|=1410877440 |H|=1008 크다
+NAUTY 류 73 |Y|=192 색 2 점 36 직선 12 |Aut|=1.043e+18 |H|=1152 크다
+NAUTY 류 74 |Y|=192 색 2 점 27 직선 21 |Aut|=2304 |H|=1152 크다
+NAUTY 류 75 |Y|=192 색 2 점 30 직선 10 |Aut|=219419659468800 |H|=1152 크다
+NAUTY 류 76 |Y|=360 색 3 점 75 직선 325 |Aut|=2160 |H|=2160 같다
+NAUTY 류 77 |Y|=576 색 2 점 36 직선 60 |Aut|=3456 |H|=3456 같다
+NAUTY 류 78 |Y|=720 색 3 점 135 직선 1575 |Aut|=4320 |H|=4320 같다
+NAUTY 류 79 |Y|=1344 색 2 점 42 직선 14 |Aut|=6.832e+21 |H|=8064 크다
+NAUTY 류 80 |Y|=1344 색 2 점 24 직선 8 |Aut|=67722117120 |H|=8064 크다
+NAUTY 류 81 |Y|=20160 색 2 점 45 직선 120 |Aut|=120960 |H|=120960 같다
+NAUTY 끝: |Aut| = |H|인 류(증명서가 선다) 53개, |Aut| > |H|인 류(모름) 25개, |Aut| < |H|인 류(오류) 0개, 건너뜀 0개
+
+## 합계
+# 다섯 설정에서 증명서가 선 것으로 확인된 류 65개, 모르는 류 28개, 오류 0개

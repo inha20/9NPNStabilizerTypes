@@ -1,0 +1,185 @@
+# scripts/compare_linear_xlevel_gap.py의 출력 (Python 3, 2026-12-28). 노트 3절 (23)의 (14)이다(코드는 Claude가 썼고 저자 검토 전이다).
+# 두 계산을 류마다 견준다. 하나는 scripts/check_linear_xlevel.py가 X의 부분공간 격자만으로 찾은 색칠 증명서이고(상계: c_lin <= 색 수; D_T는 N_T(H)/H의 구별수라 D_lin의 하계), 다른 하나는 scripts/search_linear_b6.g(방법 YZ)가 G = GL(m w, 2) 안에서 GAP으로 센 |N/H|, D_lin, c_lin이다.
+#   모순: GAP의 c가 증명서의 색 수보다 크거나, GAP의 D가 D_T보다 작거나, GAP의 |N/H|가 T 안의 |N/Y|보다 작은 류. 하나라도 있으면 증명서나 GAP 계산 어느 한쪽이 틀린 것이다.
+#   증명서가 약한 류: 증명서가 없거나 색이 GAP의 c보다 많은 류. 모순이 아니다(증명서는 한 방향이라 못 찾았다고 c가 큰 것이 아니다).
+#   류 짝짓기: (|H| / |GL(w,2)|, 정렬한 H-궤도 크기 목록)이 같은 것끼리. GAP 줄의 "|Y|"는 GAP이 고른 대표 군의 위수이고 닫힘의 위수가 아니므로 쓰지 않는다.
+# 입력. 내보낸 파일 exp_m_k.txt를 만드는 명령은 notes/check_linear_xlevel_output.txt의 머리에 있다(k = min(m, w), w >= m이면 k = m). 증명서 출력 xl_m_w.txt는 각 절의 첫 명령으로 만든다.
+#   GAP 출력은 notes/search_linear_yz_shapes_output.txt의 절(첫 줄 "절 A", "절 B", "절 C"의 (m, w))이거나 notes/search_linear_yz_output.txt(절 없이)이다. 대조 명령의 마지막 인자는 쓸 절을 고르는 문자열이다.
+# 읽는 법. "(D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수"가 표이다. 증명서의 색 수와 GAP의 c가 같은 류에서는 c_lin이 그 값으로 확정된다.
+#   (3, 2), (4, 2), (4, 3)의 GAP 줄은 N_G(H)를 T 안에서만 구한 류(줄에 "N은T안")를 포함하므로 그런 류의 D와 |N/H|는 하계이고 c는 정확하다. 그래서 이 절들의 D = D_T는 T 안의 값을 센 것이고 G 안의 D가 더 클 수 있다.
+#   절 "(4, 2) 절 D"는 (4, 2)에서 N은T안이라 D가 하한이고 c가 max(D_T, 2)보다 컸던 여섯 류를 N을 G 안에서 다시 센 것이다. 여섯 류 모두 증명서와 모순이 없고, GAP의 |N/H|가 T 안의 값보다 큰 류가 여섯(D_T = 1인 둘은 D = 2, c = 3; D_T = 2인 둘은 D = 2, 3이고 c = 3; D_T = 3인 둘은 증명서 없이 D = 4, c = 4)이다.
+#   (4, 3)의 NTONLY 실행은 19류에서 멈춘 것이다. 닫힌 81류 가운데 나머지는 GAP 줄이 없고 "GAP 줄이 없는 류"로 센다(모순 검사에 쓰지 않았다). 이른 G 안 실행(31류)은 6류의 c를 한도 안에 못 끝내 "미정"으로 두었다.
+
+## m = 2, w = 3
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 8 > xl_2_3.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_2_2.txt xl_2_3.txt 2 3 notes/search_linear_yz_shapes_output.txt "(2, 3)"
+# 비교: 내보낸 류 3개, 증명서 줄 3개, GAP 줄 3개 (m = 2, w = 3)
+# 짝지은 류 3개 / 3개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 1개
+#   류 1 |Y|=1 k=4 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 4
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 1
+#   D_T=1, GAP의 D=1, 증명서 3색, GAP의 c=3: 1
+#   D_T=3, GAP의 D=3, 증명서 없음, GAP의 c=4: 1
+
+## m = 2, w = 4
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 16 > xl_2_4.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_2_2.txt xl_2_4.txt 2 4 notes/search_linear_yz_shapes_output.txt "(2, 4)"
+# 비교: 내보낸 류 3개, 증명서 줄 3개, GAP 줄 3개 (m = 2, w = 4)
+# 짝지은 류 3개 / 3개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 1개
+#   류 1 |Y|=1 k=4 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 4
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 1
+#   D_T=1, GAP의 D=1, 증명서 3색, GAP의 c=3: 1
+#   D_T=3, GAP의 D=3, 증명서 없음, GAP의 c=4: 1
+
+## m = 2, w = 5
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 32 > xl_2_5.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_2_2.txt xl_2_5.txt 2 5 notes/search_linear_yz_shapes_output.txt "(2, 5)"
+# 비교: 내보낸 류 3개, 증명서 줄 3개, GAP 줄 3개 (m = 2, w = 5)
+# 짝지은 류 3개 / 3개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 1개
+#   류 1 |Y|=1 k=4 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 4
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 1
+#   D_T=1, GAP의 D=1, 증명서 3색, GAP의 c=3: 1
+#   D_T=3, GAP의 D=3, 증명서 없음, GAP의 c=4: 1
+
+## m = 2, w = 6
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_2_2.txt 2 64 > xl_2_6.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_2_2.txt xl_2_6.txt 2 6 notes/search_linear_yz_shapes_output.txt "(2, 6)"
+# 비교: 내보낸 류 3개, 증명서 줄 3개, GAP 줄 3개 (m = 2, w = 6)
+# 짝지은 류 3개 / 3개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 1개
+#   류 1 |Y|=1 k=4 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 4
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 1
+#   D_T=1, GAP의 D=1, 증명서 3색, GAP의 c=3: 1
+#   D_T=3, GAP의 D=3, 증명서 없음, GAP의 c=4: 1
+
+## m = 3, w = 4
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_3_3.txt 3 16 > xl_3_4.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_3_3.txt xl_3_4.txt 3 4 notes/search_linear_yz_shapes_output.txt "(3, 4)"
+# 비교: 내보낸 류 9개, 증명서 줄 9개, GAP 줄 9개 (m = 3, w = 4)
+# 짝지은 류 9개 / 9개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 0개
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 5
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=2: 4
+
+## m = 3, w = 5
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_3_3.txt 3 32 > xl_3_5.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_3_3.txt xl_3_5.txt 3 5 notes/search_linear_yz_shapes_output.txt "(3, 5)"
+# 비교: 내보낸 류 9개, 증명서 줄 9개, GAP 줄 9개 (m = 3, w = 5)
+# 짝지은 류 9개 / 9개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 0개
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 5
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=2: 4
+
+## m = 3, w = 2 (GAP은 NTONLY)
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_3_2.txt 3 4 > xl_3_2.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_3_2.txt xl_3_2.txt 3 2 notes/search_linear_yz_shapes_output.txt "(3, 2)"
+# 비교: 내보낸 류 9개, 증명서 줄 9개, GAP 줄 9개 (m = 3, w = 2)
+# 짝지은 류 9개 / 9개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 0개
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 5
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=2: 2
+#   D_T=2, GAP의 D=2, 증명서 3색, GAP의 c=3: 2
+
+## m = 4, w = 2 (GAP은 NTONLY)
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_4_2.txt 4 4 > xl_4_2.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_4_2.txt xl_4_2.txt 4 2 notes/search_linear_yz_shapes_output.txt "(m, w) = (4, 2), NTONLY"
+# 비교: 내보낸 류 81개, 증명서 줄 81개, GAP 줄 81개 (m = 4, w = 2)
+# 짝지은 류 81개 / 81개
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 6개
+#   류 30 |Y|=12 k=8 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 4
+#   류 46 |Y|=24 k=8 |N/Y|=2 D_T=2: 증명서 3색, GAP의 D = 2, c = 2
+#   류 51 |Y|=30 k=4 |N/Y|=2 D_T=2: 증명서 3색, GAP의 D = 2, c = 2
+#   류 59 |Y|=48 k=7 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 4
+#   류 63 |Y|=60 k=5 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 3, c = 3
+#   류 78 |Y|=720 k=3 |N/Y|=1 D_T=1: 증명서 3색, GAP의 D = 1, c = 2
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 19
+#   D_T=1, GAP의 D=1, 증명서 3색, GAP의 c=2: 1
+#   D_T=1, GAP의 D=1, 증명서 3색, GAP의 c=3: 4
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=2: 49
+#   D_T=2, GAP의 D=2, 증명서 3색, GAP의 c=2: 2
+#   D_T=2, GAP의 D=2, 증명서 3색, GAP의 c=3: 2
+#   D_T=3, GAP의 D=3, 증명서 3색, GAP의 c=3: 1
+#   D_T=3, GAP의 D=3, 증명서 없음, GAP의 c=3: 1
+#   D_T=3, GAP의 D=3, 증명서 없음, GAP의 c=4: 2
+
+## m = 4, w = 2 (절 D: N을 G 안에서 다시 센 여섯 류)
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_4_2.txt 4 4 > xl_4_2.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_4_2.txt xl_4_2.txt 4 2 notes/search_linear_yz_shapes_output.txt "절 D"
+# 비교: 내보낸 류 81개, 증명서 줄 81개, GAP 줄 6개 (m = 4, w = 2)
+# 짝지은 류 6개 / 81개
+# GAP 줄이 없는 류 75개(실행이 끝나지 않았거나 범위 밖): 번호 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 2개
+#   류 30 |Y|=12 k=8 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 4, c = 4
+#   류 59 |Y|=48 k=7 |N/Y|=6 D_T=3: 증명서 없음, GAP의 D = 4, c = 4
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 6개
+#   류 30 |Y|=12: |N/Y| = 6, GAP의 |N/H| = 24
+#   류 43 |Y|=24: |N/Y| = 1, GAP의 |N/H| = 2
+#   류 47 |Y|=24: |N/Y| = 4, GAP의 |N/H| = 8
+#   류 56 |Y|=36: |N/Y| = 2, GAP의 |N/H| = 6
+#   류 59 |Y|=48: |N/Y| = 6, GAP의 |N/H| = 24
+#   류 67 |Y|=96: |N/Y| = 1, GAP의 |N/H| = 2
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=2, 증명서 3색, GAP의 c=3: 2
+#   D_T=2, GAP의 D=2, 증명서 3색, GAP의 c=3: 1
+#   D_T=2, GAP의 D=3, 증명서 3색, GAP의 c=3: 1
+#   D_T=3, GAP의 D=4, 증명서 없음, GAP의 c=4: 2
+
+## m = 4, w = 3 (GAP은 NTONLY, 19류에서 멈춘 실행)
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_4_3.txt 4 8 > xl_4_3.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_4_3.txt xl_4_3.txt 4 3 notes/search_linear_yz_shapes_output.txt "NTONLY(19류"
+# 비교: 내보낸 류 81개, 증명서 줄 81개, GAP 줄 19개 (m = 4, w = 3)
+# 짝지은 류 19개 / 81개
+# GAP 줄이 없는 류 62개(실행이 끝나지 않았거나 범위 밖): 번호 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 0개
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 1
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=2: 18
+
+## m = 4, w = 3 (GAP은 G 안에서 센 이른 실행; 닫힌 류 가운데 k <= 12인 31류)
+# 명령: python3 -I scripts/check_linear_xlevel.py run exp_4_3.txt 4 8 > xl_4_3.txt
+# 명령: python3 -I scripts/compare_linear_xlevel_gap.py exp_4_3.txt xl_4_3.txt 4 3 notes/search_linear_yz_output.txt
+# 비교: 내보낸 류 81개, 증명서 줄 81개, GAP 줄 31개 (m = 4, w = 3)
+# 짝지은 류 31개 / 81개
+# GAP 줄이 없는 류 50개(실행이 끝나지 않았거나 범위 밖): 번호 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 48, 49, 50, 52, 53, 54, 55, 61, 62, 64, 68, 69
+# 모순 0개
+# 증명서가 GAP의 c보다 약한 류(증명서 없음 또는 색이 더 많음) 0개
+# GAP의 |N/H|가 T 안의 |N/Y|보다 큰 류 0개
+# (D_T, GAP의 D, 증명서의 색 수, GAP의 c)별 류 수
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=2: 19
+#   D_T=1, GAP의 D=1, 증명서 2색, GAP의 c=미정: 1
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=2: 3
+#   D_T=2, GAP의 D=2, 증명서 2색, GAP의 c=미정: 4
+#   D_T=3, GAP의 D=3, 증명서 3색, GAP의 c=3: 3
+#   D_T=3, GAP의 D=3, 증명서 3색, GAP의 c=미정: 1
+
+## 합계
+# 절 11개에서 짝지은 류 176개(같은 류가 여러 절에 나온다: 절마다 센다), 모순 0개, 증명서가 GAP의 c보다 약한 류 12개

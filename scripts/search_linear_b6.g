@@ -16,10 +16,13 @@
 #   MCONJ(옵션): 정수를 주면 그 시드로 M을 GL(RBB,2)의 무작위 켤레로 바꾼다(GAP 라이브러리가 M의 부분군 격자에서 오류를 낼 때 쓴다. 켤레는 같은 값을 준다). 출력은 notes/search_linear_b78_output.txt에 있다.
 #   CLFROM, CLTO(옵션, 방법 SUB): 부분군 류 번호 범위만 훑는다(기본 1과 류의 수). 번호는 위수가 커지는 순서이고 같은 위수 안의 순서는 실행마다 다를 수 있다. 시간이 오래 걸리는 군(b = 8의 T24 전체는 80분쯤)을 나누어 돌리거나 한도에 걸린 실행의 뒤를 이을 때 쓴다. 나눈 실행마다 같은 궤도 분할을 한 번만 보는 규칙이 따로 적용된다. 번호 범위를 주고 VERBOSE := true로 돌리면 류마다 한 줄이 나온다.
 # b = 9, 12 확장(2026-12-28): MNAME := "T33"은 GL(3,2)와 GL(3,2)의 텐서곱에 두 인자를 맞바꾸는 전치를 더한 군이다(b = 9, 위수 56448). 예: gap -q -o 7g -c "RBB := 9; MODE := \"SUB\"; MNAME := \"T33\"; KMAX := 9; CLFROM := 205; CLTO := 273; VERBOSE := true;" scripts/search_linear_b6.g < /dev/null (출력은 notes/search_linear_b9_output.txt).
-# 방법 YZ(b = 12, RBB := 12; 노트 3절 (23)의 (13)): GL(4,2)의 부분군 켤레류 Y마다 H = Y (x) GL(3,2) <= GL(12,2)(V = F_2^4 (x) F_2^3)를 만들어 평가한다. 옵션 YM(기본 4), ZN(기본 3)(b = YM * ZN과 맞아야 한다),
-#   YFROM, YTO, YLIST(부분군 류 번호; 같은 위수 안의 번호는 실행마다 다를 수 있다), YORD와 YSIZES(Y의 위수와 H의 궤도 크기 목록을 주면 번호 대신 이것으로 류를 고른다), KMAX(기본 18; 이 방법에서는 12를 썼다).
+# 방법 YZ(b = 12, RBB := 12; 노트 3절 (23)의 (13)): GL(4,2)의 부분군 켤레류 Y마다 H = Y (x) GL(3,2) <= GL(12,2)(V = F_2^4 (x) F_2^3)를 만들어 평가한다. 옵션 YM(기본 4), ZN(기본 3)(b = YM * ZN과 맞아야 한다; YM != ZN이고 둘 다 2 이상이면 된다. (14)에서는 YM < ZN인 (2, 3..6), (3, 4..6)과 ZN = 2인 (3, 2), (4, 2)도 썼다),
+#   YFROM, YTO, YLIST(부분군 류 번호; 같은 위수 안의 번호는 실행마다 다를 수 있다), YORD와 YSIZES(Y의 위수와 H의 궤도 크기 목록을 주면 번호 대신 이것으로 류를 고른다), KMAX(기본 18; 이 방법에서는 12, 16, 70을 썼다).
 #   닫힘, N_G(H), 색칠의 안정화군은 보조정리 TS′(w = 2이면 보조정리 TS)와 OW에 따라 T = GL(4,2) (x) GL(3,2) 안에서 먼저 구하고 G = GL(12,2) 안의 직접 계산은 "정련 증명서"(색의 쌍 개수로 분할을 거듭 정련해 H-궤도가 모두 갈리면 G 안 안정화군이 H이다)로 줄인다. 증명서가 안 나오는 색칠(G 안 직접 계산이 필요한 것)은 같은 색 수의 다른 색칠을 먼저 시험한 뒤로 미룬다(값은 바뀌지 않는다).
 #   CSKIP(옵션, 기본 false): true이면 c를 세지 않고 |N/H|와 D만 센다(줄에 c=fail과 "미정"이 나온다).
+#   NTONLY(옵션, 기본 false; 노트 3절 (23)의 (14)): true이면 궤도 크기 집합이 계수끼리 겹치는 류에서도 N_G(H)를 G 안이 아니라 T 안에서 구한다(G 안 계산은 k가 크면 몇 분에서 끝나지 않는 데까지 걸린다).
+#     그 줄은 "N은T안"이 붙고 |N/H|와 D는 N_T(H)의 값이라 D_lin의 하한이다. c는 증명서가 보인 색칠에서 나온 상계이고 c = max(D, 2)이면 c_lin = c이다(c_lin >= D_lin >= D).
+#   (23)의 (14)의 예: gap -q -o 6g -c "RBB := 12; MODE := \"YZ\"; YM := 3; ZN := 4; KMAX := 16; VERBOSE := true;" scripts/search_linear_b6.g < /dev/null (YM < ZN; 몇 초; 출력은 notes/search_linear_yz_shapes_output.txt).
 #   예: gap -q -o 7g -c "RBB := 12; MODE := \"YZ\"; YM := 4; ZN := 3; YORD := 576; YSIZES := [21,42,84,504,672,756,2016]; KMAX := 12; VERBOSE := true;" scripts/search_linear_b6.g < /dev/null (출력은 notes/search_linear_yz_output.txt; 류 하나가 몇 초에서 한도 300초 넘게까지 걸린다).
 SizeScreen([1000, 24]);
 SetInfoLevel(InfoWarning, 0);
@@ -326,10 +329,14 @@ if MODE = "SUB" then
 fi;
 
 if MODE = "YZ" then
-  # 실험용: Y <= GL(YM,2)의 부분군 류 대표마다 H = Y (x) GL(ZN,2)를 만들어 평가한다(V = F_2^YM (x) F_2^ZN, b = YM * ZN, YM > ZN >= 2).
-  # 보조정리 TS′(i)(ZN = 2이면 보조정리 TS(i)): Stab_G(Seg) = T = GL(YM,2) (x) GL(ZN,2)이다(YM > ZN >= 2). H <= T이면 Seg는 H-궤도의 합이므로 닫힘은 T 안에서 구해도 같다.
+  # 실험용: Y <= GL(YM,2)의 부분군 류 대표마다 H = Y (x) GL(ZN,2)를 만들어 평가한다(V = F_2^YM (x) F_2^ZN, b = YM * ZN, YM != ZN, 둘 다 2 이상).
+  # 보조정리 TS′(i)(YM > ZN; ZN = 2이면 보조정리 TS(i)), TS″(YM < ZN): Stab_G(Seg) = T = GL(YM,2) (x) GL(ZN,2)이다(YM != ZN). H <= T이면 Seg는 H-궤도의 합이므로 닫힘은 T 안에서 구해도 같다.
   # 또 G 안의 안정자군은 T 안의 안정자군을 품으므로, T 안의 안정자군이 H보다 크면 G 안에서 따로 셀 필요가 없다.
   if not IsBound(CSKIP) then CSKIP := false; fi;
+  # NTONLY := true이면 N_G(H)를 G 안에서 구하지 않고(궤도 크기 집합이 계수끼리 겹치는 류에서 G 안 계산은 k가 크면 끝나지 않는다) 언제나 T 안에서 구한다.
+  #   그 류의 |N/H|와 D는 N_G(H) 대신 N_T(H) = N_G(H) 내 T 부분의 값이므로 D_lin의 하한이고(N_T(H) <= N_G(H)), 줄에 " N은T안"을 붙인다.
+  #   c는 정련 증명서나 G 안 직접 계산이 보인 색칠에서 나온 상계이고, c = max(D, 2)가 나오면 c_lin = c이다(c_lin >= D_lin >= D).
+  if not IsBound(NTONLY) then NTONLY := false; fi;
   if not IsBound(YM) then YM := 4; fi;
   if not IsBound(ZN) then ZN := 3; fi;
   IY := IdentityMat(YM, F); IZ := IdentityMat(ZN, F);
@@ -472,17 +479,18 @@ if MODE = "YZ" then
     od;
     return Length(parts);
   end;
-  # 계수(텐서 계수) 1, 3인 점의 T-궤도: 계수 1 = Seg, 계수 3 = 가장 큰 궤도(YM > ZN이면 계수는 1, ..., ZN)
+  # 계수(텐서 계수) 1, 3인 점의 T-궤도: 계수 1 = Seg, 계수 3 = 가장 큰 궤도(계수는 1, ..., Minimum(YM, ZN))
   TOrbs := SortedList(List(Orbits(TT, [1 .. npts]), Set));
   RankOfPart := function(part)
     local i;
     for i in [1 .. Length(TOrbs)] do if part[1] in TOrbs[i] then return i; fi; od;
     return fail;
   end;
-  nTN := 0; nGN := 0;
+  nTN := 0; nGN := 0; nNT := 0;
   EvalClosed := function(C, parts)
-    local k, N, A, D, c, szs, t0, types, bytype, sepr, i, t;
+    local k, N, A, D, c, szs, t0, types, bytype, sepr, i, t, ntflag;
     t0 := Runtime();
+    ntflag := false;
     k := Length(parts);
     szs := SortedList(List(parts, Length));
     if Length(Set(szs)) = k then
@@ -498,8 +506,13 @@ if MODE = "YZ" then
       for i in [1 .. Length(bytype)] do for t in [i + 1 .. Length(bytype)] do
         if Length(Intersection(bytype[i], bytype[t])) > 0 then sepr := false; fi;
       od; od;
+      ntflag := false;
       if sepr then
         nTN := nTN + 1;
+        N := Stabilizer(TT, parts, OnSetsDisjointSets);
+      elif NTONLY then
+        nNT := nNT + 1;
+        ntflag := true;
         N := Stabilizer(TT, parts, OnSetsDisjointSets);
       else
         nGN := nGN + 1;
@@ -510,7 +523,7 @@ if MODE = "YZ" then
       D := DistNum(A, k);
       if D = fail or CSKIP then c := fail; else c := ClinNumYZ(C, parts, A, D); fi;
     fi;
-    return rec(order := Size(C), k := k, sizes := szs, nh := Size(A), D := D, c := c, ms := Runtime() - t0);
+    return rec(order := Size(C), k := k, sizes := szs, nh := Size(A), D := D, c := c, nt := ntflag, ms := Runtime() - t0);
   end;
   ProcessOne := function(L, tag, isclosed)
     local parts, C, ev, key, flag, s, dc;
@@ -541,6 +554,7 @@ if MODE = "YZ" then
       cd.(dc) := cd.(dc) + 1;
     fi;
     if flag <> "" then nflag := nflag + 1; fi;
+    if ev.nt then flag := Concatenation(flag, " N은T안"); fi;
     if flag <> "" or VERBOSE then
       Print("B6 ", MODE, " ", tag, " |H|=", ev.order, " k=", ev.k, " 궤도크기=", ev.sizes, " |N/H|=", ev.nh, " D=", ev.D, " c=", ev.c, flag, " ", ev.ms, " ms\n");
     fi;
@@ -565,7 +579,9 @@ if MODE = "YZ" then
     fi;
   od;
   Print("B6 YZ 정련 증명서로 G 안 안정화군이 H임을 보인 색칠 ", nref, "개, 정련이 못 갈라 G에서 직접 센 색칠 ", nheavy, "개, 같은 색칠이라 다시 세지 않은 횟수 ", ncache, "회\n");
-  Print("B6 YZ N(H)를 T 안에서 구한 류 ", nTN, "개, G 안에서 구한 류 ", nGN, "개\n");
+  Print("B6 YZ N(H)를 T 안에서 구한 류 ", nTN, "개, G 안에서 구한 류 ", nGN, "개");
+  if NTONLY then Print(", 겹치는데 T 안에서만 구한 류(D는 하한) ", nNT, "개"); fi;
+  Print("\n");
   Print("B6 YZ 끝: 류 ", nclass, "개, 서로 다른 궤도 분할 ", nclosed, "개, k > KMAX로 건너뜀 ", nskip, "개, 평가한 류 ", nnew, "개(열쇠가 같아 건너뜀 ", nsamekey, "개), 주의 줄 ", nflag, "개, (D,c) 분포 ", dist, "; c-D 분포 ", cd, "\n");
 fi;
 
